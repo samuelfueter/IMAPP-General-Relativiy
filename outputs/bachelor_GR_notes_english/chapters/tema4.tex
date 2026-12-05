@@ -1,1 +1,1615 @@
+\chapter{Physics in a curved space-time}
+
+\section{Minkowski space-time and inertial reference frames.}
+
+\begin{points}
+\item Einstein's equivalence principle tells us that the laws of physics are equivalent, locally, in an inertial reference frame and in a freely falling one.
+
+\item Alternatively, it asserts that an accelerated reference frame is locally equivalent to a gravitational field.
+
+\item We can start developing a theory of gravitation from this postulate by means of the physical description that would be made from an accelerated reference frame in the absence of gravitation.
+
+\item We know that in the absence of gravitation the laws of physics are framed in the context of special relativity, which in turn is based on two postulates.
+\begin{points}
+\item \textbf{Principle of relativity:} The laws of physics are the same in all inertial reference frames.
+\item \textbf{Principle of the constancy of the speed of light:} The speed of propagation of light in vacuum is $c$, independent of the inertial reference frame that measures it.
+\end{points}
+
+\item Special relativity also includes the hypothesis that the space of any inertial observer is Cartesian. That is, an inertial reference frame can use as coordinates to describe the set of events the time $t$ measured by its clocks and the Cartesian coordinates $\{x,y,z\}$ of space.
+
+\item The set of coordinates $\{t,x,y,z\}$ is known as Minkowskian coordinates.
+\end{points}
+
+The postulates of special relativity lead to various consequences:
+
+\begin{points}
+\item Two Minkowskian coordinate systems $\{t,\vec x\}$ and $\{t',\vec x'\}$ associated with two inertial reference frames $S$ and $S'$ are related by the following transformations (provided that the axes of $S$ and $S'$ are parallel and the origins of time and space coincide)
+\[
+  \left\{\begin{array}{l}t'=\gamma\left(t-\frac{vx}{c^2}\right)\\ x'=\gamma\left(x-vt\right)\\ y'=y\\ z'=z\end{array}\right.
+\]
+where $v$ measures the velocity of the reference frame $S'$ with respect to $S$, and the axes have been chosen so that this velocity is directed along the $x$ axis, and $\gamma:=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}}$.
+
+\item In a Minkowskian coordinate system $\{x^\alpha=(c\,t,x,y,z)\}$, the space-time interval between two infinitesimally close events with coordinate differences $\{dt,dx,dy,dz\}$ is given by
+\begin{equation}
+  ds^2=-c^2dt^2+dx^2+dy^2+dz^2=\eta_{\alpha\beta}dx^\alpha dx^\beta,\qquad\eta_{\alpha\beta}=\mathrm{diag}(-1,+1+1+1).
+\end{equation}
+
+\item This quantity is independent of the inertial reference frame used to measure it.
+
+\item We can consider a trajectory $\{x^\alpha(\sigma)\}$, where $\sigma$ is the parameter of the curve. Its tangent vector is $V^\alpha=\frac{dx^\alpha}{d\sigma}$.
+
+\item The vectors $V^\alpha$ are divided into three types:
+\begin{align*}
+  &\text{Timelike:} && \eta_{\alpha\beta}V^\alpha V^\beta<0,\\
+  &\text{Null (lightlike):} && \eta_{\alpha\beta}V^\alpha V^\beta=0,\\
+  &\text{Spacelike:} && \eta_{\alpha\beta}V^\alpha V^\beta>0.
+\end{align*}
+
+\item The light cone at a point is defined as the set of null vectors. If we exclude the vector $V^\alpha=0$, the light cone splits into two connected components: the \textbf{future light cone}, which has the property that, in addition to $\eta_{\alpha\beta}V^\alpha V^\beta=0$, $V^0>0$ is satisfied, and the \textbf{past light cone}, defined by $\eta_{\alpha\beta}V^\alpha V^\beta=0$ and $V^0<0$.
+
+\item Timelike vectors lie in the interior of the light cone, and spacelike vectors lie in its exterior.
+\end{points}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \fill[red!25] (0,0) -- (-1.9,1.9) arc (180:360:1.9 and 0.45) -- cycle;
+  \fill[red!40] (0,1.9) ellipse (1.9 and 0.45);
+  \fill[red!25] (0,0) -- (-1.9,-1.9) arc (180:360:1.9 and 0.45) -- cycle;
+  \draw[teal] (-1.9,1.9) -- (1.9,-1.9) (1.9,1.9) -- (-1.9,-1.9);
+  \draw[teal] (0,1.9) ellipse (1.9 and 0.45);
+  \draw[teal] (-1.9,-1.9) arc (180:360:1.9 and 0.45);
+  \draw[teal,dashed] (1.9,-1.9) arc (0:180:1.9 and 0.45);
+  \draw[->] (0,-2.6) -- (0,2.9);
+  \draw[->] (-0.4,0) -- (3.2,0);
+  \draw[->] (0,0) -- (-1.8,-1.2);
+  \draw[->,thick,magenta!80!black] (0,0) -- (-1.25,1.55);
+  \draw[->,thick,magenta!80!black] (0,0) -- (-0.4,1.4);
+  \draw[->,thick,magenta!80!black] (0,0) -- (1.6,-0.35);
+  \draw[->,thin] (-2.6,1.1) node[left,font=\scriptsize] {Null} -- (-1.15,1.3);
+  \draw[->,thin] (-2.0,0.45) node[left,font=\scriptsize] {Timelike} -- (-0.35,0.95);
+  \draw[->,thin] (2.2,-0.75) node[right,font=\scriptsize] {Spacelike} -- (1.4,-0.35);
+  \draw[->,thin] (3.0,1.6) node[right,font=\scriptsize] {Future} -- (1.8,1.4);
+  \draw[->,thin] (3.0,-1.1) node[right,font=\scriptsize] {Past} -- (1.6,-1.5);
+\end{tikzpicture}
+\end{center}
+
+\begin{points}
+\item The light cone defines tangent vectors to trajectories with speed equal to that of light.
+
+\item The trajectories of massive particles must have speeds lower than $c$, and therefore their tangent vectors must lie in the interior of the light cone and therefore be timelike.
+
+\item The previous definition of timelike, null or spacelike vector has been given in terms of Minkowskian coordinates. However, if we define $g_{\mathrm{Mk}}$ as a metric on the manifold $\R^4$ such that in Minkowskian coordinates $\{x^\alpha\}$ it has components $g_{\mathrm{Mk}}=\eta_{\alpha\beta}dx^\alpha dx^\beta$, we are endowing $\R^4$ with a metric of Lorentzian signature.
+
+\item The Lorentzian manifold $\mathbb M^{1,3}:=(\R^4,g_{\mathrm{Mk}})$ is called Minkowski space-time, and $g_{\mathrm{Mk}}$ is the Minkowski metric. The form $\eta_{\alpha\beta}=\mathrm{diag}\{-1,+1,+1,+1\}$ is valid in Minkowskian coordinates, but if we use other coordinate systems in $\mathbb M^{1,3}$ the components of the metric will naturally be different.
+
+\item Analogously, the Levi-Civita connection of $\eta$ has Christoffel symbols that vanish identically when expressed in Minkowskian coordinate systems, but do not vanish in other coordinate systems.
+
+\item Once $\eta$ has been promoted to a 2-covariant tensor on the manifold, the condition of being a timelike, null or spacelike vector, which was initially defined in terms of Minkowskian coordinates, acquires a geometric meaning independent of the coordinates.
+
+\item At any point $p\in\mathbb M^{1,3}$ (i.e.\ at any event) let us consider a vector $V\in T_p\mathbb M^{1,3}$. This vector is timelike if $g_{\mathrm{Mk}}(V,V)<0$, null if $g_{\mathrm{Mk}}(V,V)=0$ and spacelike if $g_{\mathrm{Mk}}(V,V)>0$. These conditions can be expressed in any coordinate system, and their meaning is independent of them.
+\end{points}
+
+\section{Non-inertial reference frame.}
+
+\begin{points}
+\item To understand the concept of reference frame better, we must first think about the physical procedure we use to assign Minkowskian coordinates to events in an inertial reference frame.
+
+\item Let us consider a clock located, for example, at the origin of the reference frame. When an event occurs, we can measure the time marked by the clock at the moment we see that the event in question has occurred. We can call this time $\hat t$.
+
+\item Since in special relativity space is Euclidean, we have rulers and the classical concepts of orthogonality, so that we can assign Cartesian coordinates $\{x,y,z\}$ to the point where the event occurred by means of the usual procedures.
+
+\item We can likewise define the time at which the event occurred as $t=\hat t-\frac1c\sqrt{x^2+y^2+z^2}$.
+
+\item By the principle of the constancy of the speed of light, this value of $t$ coincides with the one that would be marked by a clock placed at rest at the point where the event occurs, provided that both clocks are identical and were synchronised before moving them (very slowly) from one place to the other.
+
+\item This way of proceeding is, in principle, viable, but it uses many essential properties of inertial reference frames (in particular, that space is Euclidean, that light trajectories are straight and that their speed of propagation is constant). Therefore, this procedure cannot easily be generalised to other reference frames.
+
+\item An alternative way of assigning Minkowskian coordinates, which will allow a generalisation to non-inertial cases or to situations with a gravitational field, is the following:
+
+\item We assume that at each point of space we have a clock at rest. All the clocks are identical and were initially synchronised before being moved, again very slowly, to their final position.
+
+\item To know the instant of time at which an event has occurred, we simply observe what is marked by the clock located at the same place where the event occurs, just at the moment at which the event occurs.
+
+\item To assign Cartesian coordinates to the event, we can assign to each clock the Cartesian coordinates of its position at a given instant and impose that their values remain constant. With this method we no longer need to determine each time the Cartesian coordinates of the events that interest us. We simply assign to the event in question the Cartesian labels that we have assigned to the clock placed at the same place where the event occurs.
+
+\item This second way of assigning space coordinates has the advantage that the labels we put on each clock need not be Cartesian coordinates. We could use any other set of coordinates (for example spherical ones, or any other) and the procedure would be the same. The only condition we require is that the labels of each clock remain unchanged as time goes by.
+
+\item Naturally, placing a clock at each point of space is not viable, but it would be possible to place a sufficiently large number of clocks in a sufficiently small region of space. And in any case, this construction is perfectly feasible from a theoretical point of view.
+\end{points}
+
+\section{Non-inertial reference frames.}
+
+\begin{points}
+\item The previous procedure for defining inertial reference frames has been designed in such a way that it admits an immediate generalisation that allows us to define accelerated reference frames in the space-time of special relativity.
+
+\item We allow each clock, which carries an identifying set of labels formed by three numbers, to move arbitrarily through space-time. The only condition we impose is that the trajectories of two different clocks do not intersect and that the set of clocks fills a region of space-time.
+
+\item To know the coordinates of any event that has occurred in the region covered by the clocks, we simply look at the clock that is at the same place as the event when it occurs, and write down the time $t$ that it marks as well as the labels $\{y^i\}$ ($i=1,2,3$) that it carries. Since these four quantities are unique (by the property that two clocks never cross), we can assign coordinates $\{t,y^i\}$ to the event in question.
+
+\item A set of clocks with their labels is called an \textbf{observer}.
+
+\item Each clock of an observer follows a trajectory $\gamma(\sigma)$ in Minkowski space-time, where $\sigma$ is the parameter along the curve.
+
+\item Let $V=\frac{d\gamma}{d\sigma}$ be the tangent vector to this curve. Since clocks are massive particles, they must move at speeds lower than that of light, so that the tangent vector must be timelike, $g_{\mathrm{Mk}}(V,V)<0$.
+
+\item We can ask at what rate the clocks of an arbitrary observer tick.
+
+\item Let us fix an observer and any point $p\in\mathbb M^{1,3}$. There exists an inertial reference frame $S'$ that moves exactly with the same velocity as the clock of the observer at $p$. This reference frame will see the clock instantaneously at rest. A fundamental hypothesis of special relativity is that the rate of the clocks of $S'$ and that of the observer's clock are identical when they meet at $p$.
+
+\item In other words, the rate at which a clock ticks depends on its velocity, but not on its acceleration.
+
+\item We can use this hypothesis to obtain a geometric expression (independent of the coordinate system) for the rate at which the observer's clock ticks.
+
+\item Let us fix an inertial reference frame $S$ and call $\vec v_0$ the velocity of the frame $S'$ with respect to $S$. We denote the Minkowskian coordinates of $S$ by $\{t,x,y,z\}$ and those of $S'$ by $\{t',x',y',z'\}$.
+
+\item Two infinitesimally close events at rest in $S'$ have coordinate differences $dx'=dy'=dz'=0$. From the frame $S$, the variation of the coordinates satisfies $d\vec x=\vec v_0dt$ (since the velocity of $S'$ is $\vec v_0$ with respect to $S$). The invariance of the space-time interval imposes the condition
+\[
+  ds^2=-c^2dt'^2=-c^2dt^2+d\vec x^{\,2}=dt^2\left(-c^2+\vec v_0^{\,2}\right)\qquad\Longrightarrow\qquad dt'=\sqrt{1-\frac{\vec v_0^{\,2}}{c^2}}\,dt .
+\]
+
+\item This is the usual time-dilation relation of special relativity.
+
+\item We now use $\vec v_0=\frac{d\vec x}{dt}=\frac{d\vec x/d\sigma}{dt/d\sigma}$, where we have used that, infinitesimally, the trajectories of $S'$ at $p$ and of the observer's clock are the same.
+
+\item Working out the algebra, we obtain a covariant expression for $dt'$:
+\begin{align*}
+  dt'&=\sqrt{1-\frac{1}{c^2}\frac{1}{\left(\frac{dt}{d\sigma}\right)^2}\left(\frac{d\vec x}{d\sigma}\right)^2}\,dt=\frac1c\sqrt{c^2\left(\frac{dt}{d\sigma}\right)^2-\left(\frac{d\vec x}{d\sigma}\right)^2}\,d\sigma=\frac1c\sqrt{-\eta_{\alpha\beta}V^\alpha V^\beta}\,d\sigma\\
+  &=\frac1c\sqrt{-g_{\mathrm{Mk}}(V,V)}\,d\sigma .
+\end{align*}
+
+\item If we denote by $\tau$ the time marked by the observer's clock (\textbf{proper time}), we arrive at the following expression in terms of the metric $g_{\mathrm{Mk}}$ and of the tangent vector to the trajectory $\gamma(\sigma)$ of the clock
+\[
+  d\tau=\frac1c\sqrt{-g_{\mathrm{Mk}}(V,V)}\,d\sigma,\qquad V=\frac{d\gamma}{d\sigma}
+\]
+
+\item This expression is independent of the coordinate system used to describe the trajectory, and also of the parameter $\sigma$ used to describe the trajectory.
+
+\item Since the tangent vector is timelike, we have $\frac{d\tau}{d\sigma}\neq0$ along the trajectory, and we can use, if we wish, $\tau$ as the parameter of the curve. The trajectory $\gamma(\tau)$ of the observer's clock in terms of $\tau$ has the property that its tangent vector $u:=\frac{d\gamma}{d\tau}$ has squared norm equal to $-c^2$ (the coordinates $\{x^\alpha\}$ used in the following calculation are arbitrary):
+\[
+  g_{\mathrm{Mk}\,\alpha\beta}u^\alpha u^\beta=g_{\mathrm{Mk}\,\alpha\beta}\frac{dx^\alpha}{d\tau}\frac{dx^\beta}{d\tau}=g_{\mathrm{Mk}\,\alpha\beta}\frac{dx^\alpha}{d\sigma}\frac{dx^\beta}{d\sigma}\left(\frac{d\sigma}{d\tau}\right)^2=-c^2 .
+\]
+
+\item Therefore, the condition for the parameter along a timelike trajectory to be the proper time is that its tangent vector is normalised by the condition
+\[
+  g_{\mathrm{Mk}}(u,u)=-c^2 .
+\]
+
+\item We will usually use $u$ to denote vectors satisfying this normalisation condition.
+
+\item It is worth stressing the analogy between the arc-length parameter in Riemannian geometry (defined by the condition that the tangent vector to a curve has modulus $+1$) and the proper-time parameter in Lorentzian geometry (defined by the condition that the tangent vector to the curve is normalised to $g_{\mathrm{Mk}}(u,u)=-c^2$).
+
+\item We said above that an observer is formed by clocks that never intersect. Therefore, the set of tangent vectors to the curves defines a unique vector at each point of space-time (or of the region we are interested in studying). An observer therefore defines a vector field. If the parameter used to describe the trajectories of the clocks is their own proper time, the vector field $u$ is normalised by $g_{\mathrm{Mk}}(u,u)=-c^2$.
+
+\item Conversely, given a vector field $u$ with the normalisation $g_{\mathrm{Mk}}(u,u)=-c^2$, we can construct a set of curves having $u$ as tangent vector by solving the equations
+\[
+  \frac{dx^\alpha}{d\tau}=u^\alpha(x(\tau)).
+\]
+The solutions of this equation are called \textbf{integral curves} of $u$. They define a set of curves that do not intersect anywhere (by the uniqueness of the solutions of differential equations).
+
+\item Since $u$ is normalised, the parameter $\tau$ of the trajectory is directly the proper time (hence the chosen name).
+
+\item We must note that if a curve $x^\alpha(\tau)$ satisfies the integral-curve equation of $u$, then $x^\alpha(\tau-\tau_0)$, where $\tau_0$ is a constant (which may depend on the curve), also satisfies the same equation. This fact reflects the property that we can modify the origin of times of the clock arbitrarily. This modification of the origin of times can be done independently for each clock. We are therefore not imposing any condition that the clocks be synchronised. In fact, we are not even assuming that a notion of synchronisation between the observer's clocks exists.
+
+\item The set of all these curves filling the region of space-time where $u$ is defined is called the \textbf{congruence of curves} associated with the field $u$.
+
+\item We can now define a concept of arbitrary reference frame in Minkowski space-time.
+\end{points}
+
+\textbf{Definition 1.} \emph{An accelerated reference frame in Minkowski space-time $\mathbb M^{1,3}$ is defined by the observer associated with the integral curves of a vector field $u$ normalised by $g_{\mathrm{Mk}}(u,u)=-c^2$.}
+
+\begin{points}
+\item We must note that this definition does not involve any specific coordinate system.
+
+\item To introduce coordinates adapted to the reference frame defined by $u$, we can distinguish events along the same trajectory by means of the proper time $\tau$ measured by the corresponding clock.
+
+\item It is important to stress that this coordinate depends on the origin of times that has been chosen for each clock.
+
+\item To distinguish points on different trajectories we assign three quantities $\{y^i\}$ to each of the trajectories (i.e.\ to each of the clocks). These quantities must remain constant on each clock in order to distinguish the clocks (i.e.\ different values of $\{y^i\}$ correspond to different clocks).
+
+\item Knowing the quantities $\{\tau,y^i\}$ we determine uniquely the event that occurs along the trajectory whose clock is identified by the labels $\{y^i\}$ and that occurs just when the proper time marked by that clock has the value $\tau$.
+
+\item Therefore the set $\{\tau,y^i\}$ defines a coordinate system associated with the observer defined by the field $u$. This set of coordinates is called \textbf{coordinates adapted to} $u$. We must note that they are not unique coordinates since, in addition to the freedom of choosing the origin of times of each clock, we can change the way of labelling the clocks.
+
+\item Given an arbitrary timelike vector field $u$ satisfying the normalisation condition $g_{\mathrm{Mk}}(u,u)=-c^2$, we can ask how we can determine the coordinate systems adapted to $u$.
+
+\item By construction we know that each of the coordinates $\{y^i\}$ remains constant along the integral curve of $u$. Therefore the directional derivative of $y^i$ along $u$ must vanish
+\[
+  u(y^i)=0,\qquad\Longleftrightarrow\qquad u^\alpha\partial_\alpha(y^i)=0 .
+\]
+
+\item Moreover, we have $u(\tau)=1$. Indeed, we can choose an arbitrary coordinate system $\{x^\alpha\}$ so that $\tau(x^\alpha)$. When we evaluate along an integral curve $x(\tau)$ of $u$, we have, by its very construction, $\tau=\tau(x(\tau))$. If we compute the derivative with respect to $\tau$ we obtain
+\[
+  1=\frac{d\tau}{d\tau}=\frac{dx^\alpha}{d\tau}\partial_\alpha\tau=u^\alpha\partial_\alpha\tau=u(\tau).
+\]
+
+\item Therefore, to determine $\{\tau,y^i\}$ we must solve the set of partial differential equations
+\[
+  u(\tau)=1,\qquad u(y^i)=0 .
+\]
+The theory of differential equations guarantees that we have three linearly independent functions $y^i$ ($n-1$ if the manifold has dimension $n$) solving the differential equation $u^\alpha\partial_\alpha y^i=0$. Moreover, $u(\tau)=1$ always admits a solution, and the general solution is $\tau=\bar\tau+f(y^i)$, where $\bar\tau$ is a particular solution of $u(\tau)=1$ and $f(y^i)$ is an arbitrary function. This function corresponds to changing the origin of times independently for each clock.
+
+\item In the adapted coordinates $\{\tau,y^i\}$ the form of the field $u$ is simply $u=\partial_\tau$.
+
+\item Indeed, since $\{\partial_\tau,\partial_{y^i}\}$ is a basis, we can write $u=u^\tau\partial_\tau+u^i\partial_{y^i}$. Imposing
+\begin{align*}
+  0&=u(y^j)=u^\tau\partial_\tau(y^j)+u^i\partial_{y^i}(y^j)=u^i\delta^j_i=u^j\\
+  1&=u(\tau)=u^\tau\partial_\tau(\tau)+u^i\partial_{y^i}(\tau)=u^\tau,
+\end{align*}
+i.e.\ $u^\tau=1$ and $u^i=0$, so that $u=\partial_\tau$. These coordinates adapted to a vector field exist for any vector field, provided that it does not vanish at any point.
+
+\item The vector fields associated with an observer are timelike everywhere and satisfy $g_{\mathrm{Mk}}(u,u)=-c^2$. Therefore they do not vanish at any point, and we can always construct adapted coordinates.
+
+\item We can express the Minkowski metric in the coordinates adapted to the observer defined by $u$. There exist coefficients $g_{00}$, $g_{0i}$ and $g_{ij}$, all of them functions of $\{\tau,y^i\}$, such that the metric $g_{\mathrm{Mk}}$ takes the form
+\[
+  g_{\mathrm{Mk}}=g_{00}d\tau^2+2g_{0i}d\tau dy^i+g_{ij}dy^idy^j .
+\]
+
+\item From the condition $g_{\mathrm{Mk}}(u,u)=-c^2$ and since $u=\partial_\tau$, it follows that $g_{00}=-c^2$, and the Minkowski metric in coordinates adapted to an observer takes the form
+\[
+  g_{\mathrm{Mk}}=-c^2d\tau^2+2g_{0i}d\tau dy^i+g_{ij}dy^idy^j .
+\]
+
+\item We now use Einstein's equivalence principle. Since the space-time interval measured in a non-inertial reference frame in Minkowski space-time is determined by a metric of Lorentzian signature, we can conclude that gravitational fields must be described by Lorentzian metrics $g$ defined on 4-dimensional manifolds $M$.
+\end{points}
+
+\section{Definition of space-time and the geodesic postulate.}
+
+\begin{points}
+\item A Lorentzian manifold $(M,g)$ describing a gravitational field is called a \textbf{space-time}.
+
+\item The points $p\in M$ are called \textbf{events}. In the tangent space $T_pM$ at a point $p\in M$ we define timelike vectors as those vectors $v\in T_pM$ satisfying $g(v,v)<0$, null vectors as those satisfying $g(v,v)=0$, and spacelike vectors as those with $g(v,v)>0$.
+
+\item The set of vectors that are either timelike or null are called \textbf{causal}. The reason for this name lies in the fact that cause--effect relations cannot propagate at speeds greater than that of light. Therefore, the trajectories they follow can be timelike or null, but not spacelike.
+
+\item Fixing a point $p\in M$, we can diagonalise the metric $g|_p$ in an orthonormal basis $\{e_\alpha\}$. In the corresponding dual basis $\{\theta^\alpha\}$, the components of $g|_p$ are (since $g$ has Lorentzian signature)
+\[
+  g|_p=-(\theta^0)^2+(\theta^1)^2+(\theta^2)^2+(\theta^3)^2
+\]
+i.e.\ in this basis $g_{\alpha\beta}|_p=\mathrm{diag}(-1,1,1,1)$.
+
+\item Therefore, the structure of timelike, null or spacelike vectors at each point of a space-time $(M,g)$ is identical to that of Minkowski space-time. In particular, the set of non-zero null vectors splits into two distinct components.
+\end{points}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \fill[red!25] (0,0) -- (-0.7,1.5) arc (160:340:0.75 and 0.25) -- cycle;
+  \draw (0,0) -- (-0.7,1.5); \draw (0,0) -- (0.71,1.25);
+  \draw[fill=red!10] (0,1.37) ellipse (0.75 and 0.25);
+  \fill[gray!50] (0,0) -- (-0.71,-1.25) arc (200:20:0.75 and 0.25) -- cycle;
+  \draw (0,0) -- (0.7,-1.5); \draw (0,0) -- (-0.71,-1.25);
+  \draw[fill=gray!20] (0,-1.37) ellipse (0.75 and 0.25);
+\end{tikzpicture}
+\end{center}
+
+\begin{points}
+\item Here we find the first difference between Minkowski space-time and an arbitrary space-time $(M,g)$. In the case of Minkowski, we can distinguish future causal vectors from past ones by evaluating the component $V^0$ of the vector in a Minkowskian coordinate system $\{t,x,y,z\}$. If a causal vector has $V^0>0$ in this reference frame, it lies either on or inside the light cone at $p$ and therefore defines a vector pointing towards the future. If, on the other hand, $V^0<0$ in the Minkowskian system $\{t,x,y,z\}$, the causal vector points towards the past.
+
+\item In an arbitrary space-time, at each point $p\in M$ we can distinguish the vectors lying in each of the connected components of the light cone. Let us further suppose that we can establish which connected component of the light cone at $p$ points towards the future and which connected component points towards the past.
+
+\item From this information we can move to points close to $p$. The choice of future and past light cone at all these points is uniquely determined by the condition that the choice of future and past must vary continuously.
+
+\item However, we face a difficulty. Suppose that we travel along a closed path in space-time. It may happen that the continuous assignment of future and past causal vectors that we make starting from the initial point has the property that, when we return to the starting point, it turns out to be the opposite of the one we started with:
+\end{points}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \foreach \x/\a/\tp/\bt in {0/0/red!30/gray!50, 2.2/-60/gray!50/red!30, 4.4/90/gray!50/red!30, 6.6/60/gray!50/red!30, 8.8/180/red!30/gray!50}{
+    \begin{scope}[shift={(\x,0)},rotate=\a]
+      \fill[\tp] (0,0) -- (-0.5,0.9) -- (0.5,0.9) -- cycle; \draw (0,0) -- (-0.5,0.9) -- (0.5,0.9) -- cycle; \draw (0,0.9) ellipse (0.5 and 0.15);
+      \fill[\bt] (0,0) -- (-0.5,-0.9) -- (0.5,-0.9) -- cycle; \draw (0,0) -- (-0.5,-0.9) -- (0.5,-0.9) -- cycle; \draw (0,-0.9) ellipse (0.5 and 0.15);
+    \end{scope}}
+  \draw[->] (0,-1.3) -- (0,1.5);
+  \draw[->] (8.8,-1.3) -- (8.8,1.5);
+\end{tikzpicture}
+\end{center}
+
+\begin{points}
+\item From a physical point of view this situation would clearly be pathological, since we would not be able to distinguish future from past.
+
+\item Therefore, it is necessary to impose the condition that a space-time admits a continuous assignment of future light cone and past light cone over the whole manifold. In these conditions we say that $(M,g)$ is \textbf{time-orientable} (causally orientable).
+
+\item We define a \textbf{space-time} as a time-orientable Lorentzian manifold $(M,g)$ in which a continuous assignment of future and past light cones has been chosen over the whole manifold.
+
+\item The previous construction of arbitrary reference frames in terms of the integral curves of a future-directed timelike field $u$ can be extended directly to arbitrary space-times.
+
+\item We therefore define a \textbf{reference frame} as the set of integral curves associated with a future-directed timelike vector field $u$ satisfying the normalisation condition $g(u,u)=-c^2$.
+
+\item In Minkowski space-time we have a notion of inertial reference frame. We have generalised this notion to accelerated frames in Minkowski and to arbitrary reference frames in space-times.
+
+\item Einstein's equivalence principle states that the laws of physics are equivalent, locally, in an inertial reference frame and in a freely falling reference frame in the presence of a gravitational field.
+
+\item To give content to this postulate in the context of space-times, it is necessary to define what a freely falling reference frame is, and what concrete meaning the word ``locally'' has.
+
+\item We must determine which are the free-fall trajectories in a space-time $(M,g)$.
+
+\item By Galileo's equivalence principle, we know that free-fall trajectories depend only on the initial conditions of the particle (position and velocity), but not on its physical properties (mass, composition, charge, etc.).
+
+\item We must ask ourselves whether on a Lorentzian manifold $(M,g)$ there exists some privileged set of curves that depend only on the initial conditions. The geodesic curves of the metric $g$ have precisely this property.
+
+\item Indeed, a geodesic trajectory $x^\alpha(\sigma)$ satisfies the equation
+\[
+  \nabla_v\dot v=0,\qquad v^\alpha(\sigma):=\frac{dx^\alpha}{d\sigma}
+\]
+which has a unique solution given an initial event $x^\alpha(\sigma_0)=x^\alpha_0$ and an initial tangent vector $\left.\frac{dx^\alpha}{d\sigma}\right|_{\sigma_0}=v^\alpha_0$.
+
+\item This property leads to one of the fundamental postulates of general relativity.
+\end{points}
+
+\textbf{Postulate 1} (Geodesic postulate)\textbf{.} \emph{A freely falling test particle in a gravitational field described by a space-time $(M,g)$ follows the trajectory of a geodesic of $(M,g)$. The geodesic is timelike if the particle is massive, and null if the particle is massless.}
+
+\begin{points}
+\item A test particle is a particle of sufficiently small size compared with the variations of the gravitational field that it can be considered point-like, and with a mass--energy small enough that the gravitational field it produces itself is negligible.
+
+\item For this postulate to make sense, we must recover the notion of free-falling particle in Minkowski space-time.
+
+\item Let us choose Minkowskian coordinates $\{t,x,y,z\}$ of Minkowski space-time $\mathbb M^{1,3}$. In these coordinates the Christoffel symbols vanish and the geodesic equation takes the form
+\[
+  \frac{d^2x^\alpha}{d\sigma^2}+\Gamma^\alpha_{\beta\gamma}\frac{dx^\beta}{d\sigma}\frac{dx^\gamma}{d\sigma}=\frac{d^2x^\alpha}{d\sigma^2}=0
+\]
+whose solution is
+\[
+  x^\alpha(\sigma)=x^\alpha_0+(\sigma-\sigma_0)\,v^\alpha_0
+\]
+where $x^\alpha_0$ and $v^\alpha_0$ are constants.
+
+\item The tangent vector is $v^\alpha=v^\alpha_0$. Therefore, if the particle has mass we must have $g_{\mathrm{Mk}}(v_0,v_0)<0$. The trajectory describes a straight line with constant velocity $\vec v$, smaller than that of light.
+
+\item These trajectories in Minkowski space-time are indeed those followed by freely moving particles, so that the geodesic postulate recovers the already known properties of Minkowski space-time.
+\end{points}
+
+\section{Observers and timelike congruences.}
+
+\begin{points}
+\item The geodesic postulate identifies the free-fall trajectories in an arbitrary space-time.
+
+\item To be able to define a freely falling reference frame, we must first select a geodesic. However, this is not enough to define a reference frame, since for that it is necessary to have a congruence of timelike curves filling a region of space-time.
+
+\item It is not enough to take an arbitrary set of geodesics, since not even in the Minkowski case does a construction of this kind define an inertial reference frame (the free-fall trajectories would in general have different velocities, so they would not define an inertial reference frame).
+
+\item To be able to define locally inertial reference frames in a space-time, we must study timelike congruences of curves (or, equivalently, observers) in more detail and be able to extract their physical properties.
+
+\item From now on we adopt units of length and time in which the speed of light $c$ is equal to $1$. In these conditions, a vector field $u$ defining an observer satisfies $g(u,u)=-1$ and therefore defines a timelike unit field.
+
+\item If the observer uses adapted coordinates $\{\tau,y^i\}$, where $\tau$ is the proper time measured by the clocks of the congruence, the metric takes the form
+\begin{equation}
+  g=-d\tau^2+2g_{0i}(\tau,y)d\tau dy^i+g_{ij}(\tau,y)dy^idy^j .
+\end{equation}
+
+\item The coordinate $\tau$ has the physical meaning of proper time of the clocks. However, the observer associated with $u$ is not obliged to use $\tau$ as the time coordinate to distinguish events along the trajectories of its clocks. It could decide, for example, to use clocks that do not directly mark proper time, but whose rate is not uniform. The only condition to be kept is that none of its clocks stops, so that different events along the trajectory of a clock still have different values of ``time''. These times are called \textbf{coordinate times}, and they free the observer from the need to use proper time, which adds flexibility and exploits the property of differentiable manifolds that any coordinate system is valid to study a phenomenon.
+
+\item The relation between the coordinates with proper time $\{\tau,y^i\}$ and some coordinates with coordinate time $\{t,y^i\}$ is necessarily of the form $t=t(\tau,y^i)$ with $\frac{\partial t}{\partial\tau}\neq0$. This condition expresses the property that the clocks can never stop and must tick continuously (although their rate is not necessarily uniform). The condition $\frac{\partial t}{\partial\tau}\neq0$ ensures that this relation can be inverted and that $\tau=\tau(t,y^i)$ exists.
+
+\item If we perform this change of coordinates in the metric (2), we obtain
+\begin{align*}
+  g&=-\left(\frac{\partial\tau}{\partial t}dt+\frac{\partial\tau}{\partial y^i}dy^i\right)^2+2g_{0i}\left(\frac{\partial\tau}{\partial t}dt+\frac{\partial\tau}{\partial y^i}dy^i\right)dy^i+g_{ij}dy^idy^j\\
+  &=-\left(\frac{\partial\tau}{\partial t}\right)^2dt^2+2\frac{\partial\tau}{\partial t}\left(g_{0i}-\frac{\partial\tau}{\partial y^i}\right)dt\,dy^i+\left(g_{ij}+g_{0i}\frac{\partial\tau}{\partial y^j}+g_{0j}\frac{\partial\tau}{\partial y^i}+\frac{\partial\tau}{\partial y^i}\frac{\partial\tau}{\partial y^j}\right)dy^idy^j
+\end{align*}
+where, moreover, in all the functions $g_{00}(\tau,y)$, $g_{0i}(\tau,y)$, $g_{ij}(\tau,y)$ we must substitute $\tau$ by $\tau(t,y)$.
+
+\item The result is a line element of the form
+\[
+  g=\hat g_{\alpha\beta}(y)dy^\alpha dy^\beta,\qquad y^\alpha:=\{t,y^i\}.
+\]
+
+\item Since in this metric $\hat g_{00}<0$, the vector $e_0=\partial_{y^0}$ is timelike. In fact, it is proportional to the vector $u$
+\[
+  e_0=\partial_{y^0}=\frac{\partial\tau}{\partial y^0}\partial_\tau+\frac{\partial y^i}{\partial y^0}\partial_{y^i}=\frac{\partial\tau}{\partial y^0}u
+\]
+since by construction we have only changed the parameter of the curves of the congruence. The set of paths followed by the congruence has not been modified; only the rate at which each trajectory is travelled has been modified.
+
+\item Whenever we have a coordinate system $\{x^\alpha\}$ in which the metric satisfies $g_{00}<0$, the corresponding vector field $e_0=\partial_{x^0}$ is timelike and defines an observer.
+
+\item However, there is no obligation to use coordinates with this restriction. We can use coordinates $\{x^\alpha\}$ in which no basis vector is timelike. These coordinates are simply not associated with any timelike congruence (or with an observer).
+
+\item Let us consider a timelike unit vector field $u$. We define the \textbf{space} associated with the observer $u$ at an event $p\in M$ as the set of vectors in $T_pM$ that are orthogonal to $u|_p$
+\[
+  E_u|_p:=\{w\in T_pM,\qquad g(w,u)|_p=0\}
+\]
+
+\item The name ``space'' comes from the fact that, infinitesimally close to $p$, the manifold coincides with Minkowski space (infinitesimally means precisely at the level of the tangent space). In Minkowski space-time, given a timelike unit vector $u|_p$, there exists a Minkowskian coordinate system $\{t,x,y,z\}$ satisfying $u|_p=\partial_t|_p$. The metric at $p$ is
+\[
+  \eta|_p=-dt^2+dx^2+dy^2+dz^2|_p .
+\]
+The set of vectors perpendicular to $u_p$ is formed by all the linear combinations of $\partial_x$, $\partial_y$ and $\partial_z$, i.e.\ the set of vectors in the space $t=\text{const}$.
+\end{points}
+
+\textbf{Exercise 1.} \emph{Let $u_p$ be a timelike vector at $p\in M$ in a space-time $(M,g)$. Prove that all the vectors in the space associated with $u$ are spacelike except the zero vector. Prove also that $u|_p^\perp$ is a vector subspace of $T_pM$ and find its dimension.}
+
+\begin{points}
+\item An important property of $E_u|_p$ is that it allows us to decompose any vector $v\in T_p$ uniquely into a vector pointing in the same direction as $u$ and a vector $v^\perp$ lying in the space associated with $u$.
+
+\item That is, for every $v\in T_pM$ there exists a unique real number $A\in\R$ and a vector $v^\perp\in E_u|_p$ such that
+\begin{equation}
+  v=Au+v^\perp .
+\end{equation}
+
+\item To prove it, we shall assume that this decomposition is possible and find explicit expressions for $A$ and $v^\perp$. We can then prove that, taking those expressions as definitions, the orthogonal decomposition (3) is valid.
+
+\item Let us multiply (3) scalarly by $u$ and use that $u\cdot v^\perp=0$ and that $u$ is unitary to obtain:
+\[
+  v\cdot u=-A
+\]
+
+\item Therefore $v^\perp=v-Au=v+(v\cdot u)u$. It is immediate to check that, if we define $A$ and $v^\perp$ with these expressions, we have on the one hand $v^\perp\in E_u|_p$ and that (3) is satisfied.
+
+\item Since in index notation $u\cdot v=g(u,v)=g_{\alpha\beta}u^\alpha v^\beta=u_\beta v^\beta$, we can write $v^\perp$ in the following way
+\[
+  v^{\perp\alpha}=v^\alpha+u^\beta v_\beta u^\alpha=\left(\delta^\alpha_\beta+u^\alpha u_\beta\right)v^\beta
+\]
+
+\item The relation between $v$ and $v^\perp$ is linear and can be expressed by means of a tensor $h^\alpha{}_\beta$:
+\[
+  v^{\perp\alpha}=h^\alpha{}_\beta v^\beta\qquad h^\alpha{}_\beta:=\delta^\alpha_\beta+u^\alpha u_\beta
+\]
+
+\item The tensor $h^\alpha{}_\beta$ is called the \textbf{orthogonal projector onto} $u$ and has the following properties.
+
+(i) $h^\alpha_\beta u^\beta=0$. The orthogonal projection of the vector $u$ itself vanishes. This property follows directly from
+\[
+  \left(\delta^\alpha_\beta+u^\alpha u_\beta\right)u^\beta=u^\alpha-u^\alpha=0,\qquad\text{since}\quad u^\beta u_\beta=-1
+\]
+
+(ii) $h_{\alpha\beta}=h_{\beta\alpha}$. This symmetry property is evident from the expression $h_{\alpha\beta}=g_{\alpha\beta}+u_\alpha u_\beta$.
+
+(iii) $h^\alpha{}_\beta h^\beta{}_\gamma=h^\alpha{}_\gamma$. Geometrically this property means that, if we project an already projected vector again, we do not modify the result. This property, together with (i), justifies the name \textbf{projector}. The proof is very simple
+\[
+  h^\alpha_\beta h^\beta_\gamma=h^\alpha_\beta\left(\delta^\beta_\gamma+u^\beta u_\gamma\right)=h^\alpha_\beta\delta^\beta_\gamma=h^\alpha_\gamma .
+\]
+
+(iv) $h^\alpha_\alpha=3$ (if the dimension of $(M,g)$ were $n$ we would have $h^\alpha_\alpha=n-1$). This property follows from
+\[
+  h^\alpha_\alpha=\delta^\alpha_\alpha+u^\alpha u_\alpha=4-1=3
+\]
+
+\item If we work with arbitrary units in which the speed of light is $c$, the expression of the projector is $h^\alpha{}_\beta=\delta^\alpha{}_\beta+\frac{1}{c^2}u^\alpha u_\beta$.
+
+\item We can compute the squared norm of $v^\perp$ and we obtain
+\[
+  v^\perp\cdot v^\perp=v^{\perp\alpha}v^{\perp\alpha}g_{\alpha\beta}=h^\alpha_\mu v^\mu h^\beta_\nu v^\nu g_{\alpha\beta}=h^\alpha_\mu h_{\alpha\nu}v^\mu v^\nu=h_{\mu\nu}v^\mu v^\nu
+\]
+By a previous exercise, the result is $\geq0$ and only vanishes if $v^\perp=0$, so that $h$ defines a Riemannian metric on the space $E_u$. This metric is called the \textbf{induced metric} on $E_u$ or the \textbf{spatial metric on} $E_u$.
+
+\item It is useful to know the explicit expression of this metric in coordinates adapted to the congruence, i.e.\ coordinates $(t,y^i)$ in which $u=F\partial_t$.
+
+\item We write the metric as
+\[
+  ds^2=g_{00}dt^2+2g_{0i}dt\,dy^i+g_{ij}dy^idy^j
+\]
+The normalisation of $u$ imposes $-1=g(u,u)=g(F\partial_t,F\partial_t)=F^2g(\partial_t,\partial_t)=F^2g_{00}$ (note that, since we are working with coordinates adapted to a congruence, we necessarily have $g_{00}<0$, so that this expression makes sense). Therefore $F=\frac{1}{\sqrt{-g_{00}}}$ and we conclude
+\[
+  u=\frac{1}{\sqrt{-g_{00}}}\partial_t\qquad\Longleftrightarrow\qquad u^\alpha=\frac{1}{\sqrt{-g_{00}}}\delta^\alpha_0
+\]
+
+\item We can compute $h_{\alpha\beta}$ in these coordinates. First,
+\[
+  u_\alpha=g_{\alpha\beta}u^\beta=\frac{1}{\sqrt{-g_{00}}}g_{\alpha\beta}\delta^\beta_0=\frac{1}{\sqrt{-g_{00}}}g_{\alpha0}\qquad\Longrightarrow\qquad u_0=\frac{g_{00}}{\sqrt{-g_{00}}}=-\sqrt{-g_{00}},\ u_i=\frac{g_{0i}}{\sqrt{-g_{00}}}
+\]
+(note that $u_\alpha$ can have all its components different from zero even though in these coordinates the vector $u$ has only one non-zero component).
+
+\item The components of $h_{\alpha\beta}=g_{\alpha\beta}+u_\alpha u_\beta$ are
+\begin{align*}
+  h_{00}&=g_{00}+u_0u_0=g_{00}-g_{00}=0,\\
+  h_{0i}&=g_{0i}+u_0u_i=g_{0i}-g_{0i}=0\\
+  h_{ij}&=g_{ij}+u_iu_j=g_{ij}-\frac{g_{0i}g_{0j}}{g_{00}}
+\end{align*}
+The first two could have been deduced directly from the fact that $h_{\alpha\beta}u^\alpha=0$, which in adapted coordinates forces $h_{\alpha0}=0$.
+
+\item We have interpreted $h_{\alpha\beta}$ as a way of measuring norms of vectors in the space orthogonal to $u$. We want to see whether this spatial metric allows us to measure distances between points.
+
+\item The clocks of the observer allow us to measure time intervals between events occurring on the same trajectory. We want to see whether the observer also has a procedure to measure distances.
+
+\item For example, we can ask at what distance the clock with labels $y^i+dy^i$ is from the clock with labels $y^i$ when the clock $\{y^i\}$ marks a certain amount $t$ (i.e.\ what the distance between the clocks is at a given moment).
+
+\item Measuring distances by the usual procedures of using rulers would be very complicated, because we know that rulers cannot be rigid. This property is an immediate consequence of the fact that the speed of propagation of interactions is finite, which prevents totally rigid objects from existing. Since $(M,g)$ describes a gravitational field, it will exert forces on the rulers, which would suffer deformations. Since the gravitational field itself is dynamical, we would have to know in detail the physics of these deformations before we could even start measuring distances between points. This way of tackling the question is, to say the least, extremely difficult.
+
+\item Fortunately, it is possible to avoid this difficulty by using an extension of the principle of the constancy of the speed of light in special relativity.
+\end{points}
+
+\textbf{Postulate 2.} \emph{The speed of propagation of light is $c$ in any reference frame (inertial or not) in any gravitational field.}
+
+\begin{points}
+\item This postulate allows us to define spatial distances in any reference frame in the following way.
+
+\item Suppose that the clock $B$ of the observer sends a light ray towards the clock $A$. The clock $B$ has labels $\{y^i+dy^i\}$ and the clock $A$ has labels $\{y^i\}$, so that both clocks are infinitesimally close.
+
+\item When the ray reaches $A$, $A$ reflects it and sends it back to $B$.
+
+\item Let us call $y^0$ the coordinate time marked by the clock $A$ when it receives the ray.
+
+\item The light ray left $B$ when the coordinate time was $y^0+dy^0_1$, and $B$ receives the reflected ray when its (coordinate) clock marks $y^0+dy^0_2$.
+
+\item Suppose that we know the values of $dy^0_1$ and $dy^0_2$ (we will determine them explicitly below). From these values we can already define the distance $dl$ between the clock $A$ and $B$ at the event $\{y^0,y^i\}$. Indeed, the proper-time interval between the emission and the reception at $B$ of the light rays is (using the general expression of $d\tau$ along the trajectory of the clock $B$ and using arbitrary units)
+\[
+  d\tau=\frac1c\sqrt{-g_{\alpha\beta}\delta x^\alpha\delta x^\beta} .
+\]
+
+\item In the adapted coordinates we have $\delta y^i=0$ and $\delta y^0=dy^0_2-dy^0_1$. Therefore the proper time between those events is
+\[
+  d\tau=\frac1c\sqrt{-g_{00}(\delta y^0)^2}=\frac1c\sqrt{-g_{00}}\,\delta y^0=\frac1c\sqrt{-g_{00}}\left(dy^0_2-dy^0_1\right).
+\]
+By the principle of the constancy of the speed of light, the distance between the clocks $A$ and $B$ at this instant is
+\[
+  dl=\frac12c\,d\tau=\frac12\sqrt{-g_{00}}\left(dy^0_2-dy^0_1\right).
+\]
+
+\item As we have already said, to have an explicit expression of $dl$ we must determine $dy^0_2$ and $dy^0_1$. We know that light moves along null geodesics. Therefore, along the light ray $ds^2=0$ is satisfied. In the coordinates $\{y^\alpha\}$ this condition takes the form
+\[
+  g_{00}(dy^0)^2+2g_{0i}dy^0dy^i+g_{ij}dy^idy^j=0 .
+\]
+This is a quadratic equation for $dy^0$, whose solution is
+\[
+  dy^0=\frac{1}{g_{00}}\left(-g_{0i}dy^i\pm\sqrt{\left(g_{0i}g_{0j}-g_{00}g_{ij}\right)dy^idy^j}\right).
+\]
+
+\item From the very definition we know that $dy^0_2$ corresponds to the solution with the $-$ sign and $dy^0_1$ corresponds to the solution with the $+$ sign (recall that $g_{00}$ is negative). Therefore
+\[
+  dy^0_2-dy^0_1=\frac{-2}{g_{00}}\sqrt{\left(g_{0i}g_{0j}-g_{00}g_{ij}\right)dy^idy^j}
+\]
+and we obtain the following expression for the infinitesimal distance
+\[
+  dl=\frac{1}{\sqrt{-g_{00}}}\sqrt{\left(g_{0i}g_{0j}-g_{00}g_{ij}\right)dy^idy^j}=\sqrt{\left(g_{ij}-\frac{g_{0i}g_{0j}}{g_{00}}\right)dy^idy^j} .
+\]
+We can write the result in a very elegant way by means of the orthogonal projector
+\[
+  dl^2=\left(g_{ij}-\frac{g_{0i}g_{0j}}{g_{00}}\right)dy^idy^j=h_{ij}dy^idy^j .
+\]
+and we conclude that, indeed, the spatial metric $h_{ij}$ allows us to measure distances between points of the congruence defined by the field $u$.
+\end{points}
+
+\section{Simultaneity}
+
+\begin{points}
+\item We can use this same construction to define the concept of simultaneous events for the clocks $A$ and $B$.
+
+\item Specifically, we can ask which event along the trajectory of the clock $B$ should be considered simultaneous with an event $p$ occurring on the trajectory of the clock $A$.
+
+\item Given the event $p$ with adapted coordinates $\{y^0,y^i\}$, we know that $B$ must send a light ray from $\{y^0+dy^0_1,y^i+dy^i\}$ for it to reach $p$. The reflected ray reaches $B$ at $\{y^0+dy^0_2,y^i+dy^i\}$.
+
+\item $B$ knows that light always moves at the same speed (by the previous postulate) and travels the same path on the way out as on the way back (all the events occurring along the trajectory of the clock $B$ are at the same point of space for that clock).
+
+\item Therefore $B$ concludes that the light ray took the same time to go from $B$ to $A$ as to return from $A$ to $B$.
+
+\item The intermediate instant of time between emission and observation is
+\[
+  y^0+\Delta y^0:=y^0+\frac12\left(dy^0_1+dy^0_2\right)
+\]
+
+\item Using the expressions of $dy^0_1$ and $dy^0_2$ we conclude that
+\[
+  \Delta y^0=-\frac{g_{0i}}{g_{00}}dy^i
+\]
+
+\item The event on $B$ simultaneous with the event $\{y^0,y^i\}$ is, therefore, $\{y^0-\frac{g_{0i}}{g_{00}}dy^i,y^i+dy^i\}$.
+
+\item This construction is dictated by the postulate of the constancy of the speed of light and is known as \textbf{Einstein's simultaneity convention} (Einstein synchronisation).
+
+\item An important property of this concept of simultaneity is that, in general, two events simultaneous with a given one need not be simultaneous with each other.
+
+\item Let us consider, for example, a closed path going through different clocks. If we fix an event on the trajectory of one of the clocks, we can find the events simultaneous with it as we move from clock to clock along the chosen curve. When we return to the initial clock, nothing guarantees that the last event we arrive at coincides with the event we started with.
+
+\item Therefore, the concept of simultaneity is only defined for pairs of infinitesimally close clocks, but not for sets of more than two clocks.
+
+\item An important consequence of this fact is that, in general, observers in general relativity cannot synchronise their clocks. Indeed, by definition, ``synchronising clocks'' means choosing simultaneous events and setting all the clocks to mark the same value at all those events. If we cannot define simultaneity for more than two clocks, there is no way of synchronising those clocks either.
+
+\item Generically, an observer has no possibility of synchronising its clocks. This difficulty does not prevent it from continuing to describe adequately the physical processes that are taking place. It simply must avoid phrases such as ``they occur at the same time'' or at a given instant in the sense of simultaneous events.
+
+\item Note, however, that the clocks of the congruence will take a fixed value at some moment. All these events occur at a ``given instant'' for that way of measuring times. What happens is that those events do not occur simultaneously in any physical sense of the term.
+
+\item There is a special kind of observers that do admit a global notion of simultaneity, and therefore also of synchronisation.
+
+\item To determine them, let us start by assuming that the space-time metric in some coordinates $\{y^\alpha\}$ adapted to the observer turns out to have the property that $g_{0i}=0$. Then the quantity $\Delta y^0$ relating simultaneous events for nearby clocks vanishes, $\Delta y^0=0$, and all the events with the same $y^0$ are simultaneous with each other.
+
+\item In other words, if $g_{0i}=0$, then the coordinate time $t=y^0$ has the same value at simultaneous events, so that the clocks are synchronised and remain synchronised. It is important to stress that the time measured by these synchronised clocks is not proper time, since the component $g_{00}$ need not be $g_{00}=-1$.
+
+\item Therefore, the condition that $g_{0i}$ vanishes in some coordinate system adapted to the observer is physically relevant, so it makes sense to ask whether there is some tensorial way of expressing it.
+
+\item To answer this question, it is convenient to return to the general case and study whether an arbitrary observer has a way of defining a proper-time interval between nearby events occurring on trajectories of different clocks.
+
+\item Let us therefore consider two clocks $A$ and $B$ with labels $y^i$ and $y^i+dy^i$, and two nearby events, one on each trajectory. Their coordinates are $p:=\{y^0,y^i\}$ and $q:=\{y^0+dy^0,y^i+dy^i\}$, and the quantities $\{dy^0,dy^i\}$ are arbitrary (but infinitesimal).
+
+\item The event on $B$ that is simultaneous with $q$ has time coordinate
+\[
+  y^0-\frac{g_{0i}}{g_{00}}dy^i
+\]
+so that the coordinate-time interval between $q$ and this event is
+\[
+  y^0+dy^0-(y^0-\frac{g_{0i}}{g_{00}}dy^i)=dy^0+\frac{g_{0i}}{g_{00}}dy^i .
+\]
+
+\item The proper-time interval $\delta\tau$ between $q$ and the event simultaneous with $p$ on the clock $B$ is, consequently,
+\[
+  \delta\tau=\frac1c\sqrt{-g_{00}}\left(dy^0+\frac{g_{0i}}{g_{00}}dy^i\right)=\frac{1}{c\sqrt{-g_{00}}}\left(-g_{00}dy^0-g_{0i}dy^i\right).
+\]
+This expression can be rewritten in tensorial form simply by noting that, in adapted coordinates, $u_\alpha=\frac{c}{\sqrt{-g_{00}}}g_{\alpha0}dy^\alpha$. We thus obtain
+\[
+  \delta\tau=-\frac{1}{c^2}u_\alpha dy^\alpha
+\]
+
+\item We conclude that the 1-form $u_\flat$ measures directly the proper-time interval between arbitrary nearby events as measured by the congruence defined by $u$.
+
+\item Next we want to study which conditions the following property imposes on $u_\flat$:
+\end{points}
+
+\emph{In coordinates adapted to the congruence, all the closed trajectories $y^i(s)$ with $s\in[s_0,s_1]$ that satisfy $\delta\tau=0$ along the curve also satisfy $y^0(s_1)=y^0(s_0)$.}
+
+\begin{points}
+\item Let us consider a curve $y^i(s)$. The trajectory $\{y^0(s),y^i(s)\}$ has the property that the events $s$ and $s+ds$ are simultaneous along the curve if and only if
+\[
+  -c^2\delta\tau=u_\alpha\frac{dy^\alpha}{ds}=0\qquad\Longrightarrow\qquad\frac{dy^0(s)}{ds}=-\frac{u_i}{u_0}\frac{dy^i}{ds} .
+\]
+
+\item Let us define $\omega_i=-\frac{u_i}{u_0}$, so that the differential equation is
+\[
+  \frac{dy^0(s)}{ds}=\omega_i(y^0(s),y^j(s))\frac{dy^i(s)}{ds} .
+\]
+
+\item We want to obtain necessary conditions for the trajectory to satisfy $y^0(s_0)=y^0(s_1)$ for any given closed curve $y^i(s)$ with $s\in[s_0,s_1]$ and $y^i(s_0)=y^i(s_1)$, since these are the conditions that must be satisfied for the congruence to admit a notion of simultaneity.
+
+\item Let us suppose that this property is satisfied. Let us fix a point $q$ with coordinates $y^i_p$. Given any point $q$ with coordinates $y^i$, we can consider a curve $y^i(s)$ joining both points. Let us also fix a value $y^0_p$ at $p$. We can assign a unique value of $y^0$ at $q$ by integrating the previous differential equation with initial value $y^0_p$. This value at $q$ does not depend on the trajectory $y^i(s)$, provided that the congruence admits a notion of simultaneity.
+
+\item Therefore, in these conditions we can define a function $Y^0(y^i)$ that assigns to each point $q=\{y^i\}$ the value $y^0$ described above.
+
+\item Since the trajectory $\{y^0(s):=Y^0(y^i(s)),y^i(s)\}$ satisfies the previous equation, we must have
+\[
+  \frac{dy^0}{ds}=\frac{\partial Y^0}{\partial y^i}\frac{dy^i}{ds}=\omega_i\frac{dy^i}{ds}
+\]
+Therefore $\frac{\partial Y^0}{\partial y^i}=\omega_i$. If we take the derivative with respect to $y^j$ we obtain
+\[
+  \frac{\partial^2Y^0}{\partial y^i\partial y^j}=\frac{\partial\omega_i}{\partial y^0}\frac{\partial Y^0}{\partial y^j}+\frac{\partial\omega_i}{\partial y^j}=\omega_j\partial_0\omega_i+\partial_j\omega_i
+\]
+
+\item Since the left-hand side is symmetric in $i,j$, the following equation must be satisfied
+\begin{equation}
+  \omega_j\partial_0\omega_i-\omega_i\partial_0\omega_j+\partial_j\omega_i-\partial_i\omega_j=0 .
+\end{equation}
+
+\item This expression can be written in covariant form by introducing the one-form $\Omega=-dy^0+\omega_i(y^\alpha)dy^i$. If we compute its exterior derivative we obtain
+\[
+  d\Omega=\partial_0\omega_idy^0\wedge dy^i+\partial_j\omega_idy^j\wedge dy^i
+\]
+
+\item We multiply exteriorly by $\Omega$ and arrive at
+\begin{align*}
+  \Omega\wedge d\Omega&=\left(-dy^0+\omega_kdy^k\right)\wedge\left(\partial_0\omega_idy^0\wedge dy^i+\partial_j\omega_idy^j\wedge dy^i\right)\\
+  &=\left(\partial_j\omega_i-\omega_i\partial_0\omega_j\right)dy^0\wedge dy^i\wedge dy^j+\left(\omega_k\partial_i\omega_j\right)dy^k\wedge dy^i\wedge dy^j
+\end{align*}
+The first factor vanishes immediately when (4) is satisfied. Moreover, from that same expression it follows easily that $\delta^{ijk}_{lmn}\omega_i\partial_j\omega_k=0$, so that the second factor also vanishes. Therefore
+\[
+  \Omega\wedge d\Omega=0 .
+\]
+
+\item Since $u_\flat=-u_0\Omega$, we can rewrite this equation in terms of $u_\flat$ in the following way
+\[
+  u_\flat\wedge du_\flat=u_0\Omega\wedge\left(du_0\wedge\Omega+u_0d\Omega\right)=u_0^2\left(\Omega\wedge d\Omega\right)=0 .
+\]
+
+\item In summary, the necessary condition for the congruence to admit a notion of simultaneity is that the one-form $u_\flat$ satisfies
+\[
+  u_\flat\wedge du_\flat=0
+\]
+
+\item One-forms satisfying this equation are called \textbf{integrable}.
+
+\item Frobenius' theorem states that this condition we have obtained is not only necessary but also sufficient.
+
+\item More precisely, in the case at hand the theorem states that an integrable one-form $\Omega$ of the form $\Omega=-dy^0+\omega_idy^i$ is necessarily of the form $\Omega=-dy^0+\partial_iY^0dy^i=-d(y^0-Y^0)$.
+
+\item Therefore, the one-form $u_\flat=u_0d(y^0-Y^0)$.
+
+\item If we perform the change of coordinates $y^0=\bar y^0+Y^0(y^i)$, we have $u_\flat=u_0d\bar y^0$. Moreover, the coordinates $\{\bar y^0,y^i\}$ are still adapted, since
+\[
+  \partial_{\bar y^0}=\frac{\partial y^0}{\partial\bar y^0}\partial_{y^0}+\frac{\partial y^i}{\partial\bar y^0}\partial_{y^i}=\partial_{y^0} .
+\]
+
+\item Since in the coordinates $\{\bar y^0,y^i\}$ $u_\flat$ has no component in $y^i$, the component $g_{0i}$ of the metric vanishes, and we arrive at the result that a congruence admits a notion of simultaneity (i.e.\ it is integrable) if and only if there exists a system of adapted coordinates (we drop the bar) in which the metric takes the form
+\[
+  ds^2=g_{00}(dy^0)^2+g_{ij}dy^idy^j,
+\]
+i.e.\ without a cross term $g_{0i}$.
+
+\item As an example of all the above, we can consider a disc rotating in Minkowski space-time.
+
+\item In cylindrical coordinates associated with the reference frame in which the centre of the disc is at rest, the Minkowski metric is
+\begin{equation}
+  g_{\mathrm{Mk}}=-c^2dt^2+dr^2+r^2d\phi^2+dz^2 .
+\end{equation}
+
+\item The trajectories of the fixed points on the disc define a congruence of timelike curves and therefore an observer.
+
+\item If the disc moves with angular velocity $\omega$, the trajectory of the points of the disc is $\phi=\Phi+\omega t$. The coordinates $\{T,R,Z,\Phi\}$ defined by $\{t=T,r=R,z=Z,\phi=\Phi+\omega T\}$ are coordinates adapted to the observer. The trajectories of the congruence are defined by the curves $\{t=t,r=R,z=Z,\phi=\Phi+\omega t\}$ with $R,Z$ and $\Phi$ constant.
+
+\item Its tangent vector is
+\[
+  v=\partial_t+\omega\partial_\phi .
+\]
+The normalised field $u$ defining the observer is, taking into account that $g_{\mathrm{Mk}}(v,v)=-c^2+\omega^2r^2$,
+\[
+  u=\frac{1}{\sqrt{1-\frac{\omega^2r^2}{c^2}}}\left(\partial_t+\omega\partial_\phi\right).
+\]
+
+\item The one-form $u_\flat$ is, lowering the indices with the metric (5),
+\[
+  u_\flat=\frac{1}{\sqrt{1-\frac{\omega^2r^2}{c^2}}}\left(-c^2dt+\omega r^2d\phi\right)
+\]
+
+\item We can express this one-form in the coordinates adapted to the congruence $\{T,R,Z,\Phi\}$ using $d\phi=d\Phi+\omega dT$, and we obtain
+\[
+  u_\flat=\frac{1}{\sqrt{1-\frac{\omega^2R^2}{c^2}}}\left(-c^2\left(1-\frac{\omega^2R^2}{c^2}\right)dT+\omega R^2d\Phi\right).
+\]
+
+\item The simultaneous events in the reference frame of the rotating disc are defined by the condition
+\[
+  u_\alpha dy^\alpha=0\qquad\Longleftrightarrow\qquad dT=\frac{\omega R^2d\Phi}{c^2\left(1-\frac{\omega^2R^2}{c^2}\right)}
+\]
+
+\item When we go once around the disc (with $R=\text{const}$ and $Z=\text{const}$) and return to the starting point, we obtain that the initial point is not simultaneous with itself, so this reference frame does not admit the concept of simultaneity.
+
+\item Let us obtain the spatial metric $h$ for this observer. We want to obtain this tensor in the coordinate system adapted to the congruence. First we write the space-time metric in the coordinates adapted to the congruence
+\begin{align*}
+  ds^2&=-c^2dT^2+dR^2+dZ^2+R^2\left(d\Phi+\omega dT\right)^2\\
+  &=-c^2\left(1-\frac{\omega^2R^2}{c^2}\right)dT^2+dR^2+dZ^2+R^2d\Phi^2+2\omega R^2dTd\Phi
+\end{align*}
+
+\item Next we compute $h_{\alpha\beta}:=g_{\alpha\beta}+\frac{1}{c^2}u_\alpha u_\beta$, i.e.
+\begin{align*}
+  h=ds^2+\frac{1}{c^2}u_\flat\otimes u_\flat&=-c^2\left(1-\frac{\omega^2R^2}{c^2}\right)dT^2+dR^2+dZ^2+R^2d\Phi^2+2\omega R^2dTd\Phi\\
+  &\quad+\frac{1}{c^2}\left(\frac{1}{\sqrt{1-\frac{\omega^2R^2}{c^2}}}\left(-c^2\left(1-\frac{\omega^2R^2}{c^2}\right)dT+\omega R^2d\Phi\right)\right)^2\\
+  &=dR^2+dZ^2+\frac{R^2}{1-\frac{\omega^2R^2}{c^2}}d\Phi^2 .
+\end{align*}
+
+\item Note that a circle $R=R_0$ has radius $R_0$ and perimeter
+\[
+  L=\frac{2\pi R_0}{\sqrt{1-\frac{\omega^2R^2}{c^2}}}
+\]
+which agrees exactly with the expression we obtained heuristically from the Lorentz contraction.
+\end{points}
+
+\section{Locally inertial reference frames}
+
+\begin{points}
+\item Let us consider an event $p$ in a space-time $(M,g)$. We want to construct a freely falling reference frame around $p$. Let us fix a timelike vector $u\in T_pM$.
+
+\item Let us consider the set of spacelike geodesics that emanate from $p$ and have as tangent vector a vector $v$ that is unitary and orthogonal to $u$.
+
+\item The set of points reached by these geodesics forms a three-dimensional space $\Sigma$. We can define a unit vector $u$ at each point of $\Sigma$ by parallel transport of $u|_p$ along the spacelike geodesics that generate $\Sigma$.
+
+\item Since parallel transport preserves the modulus of vectors, all the vectors $u|_\Sigma$ are timelike and unitary.
+
+\item The vectors $u$ therefore define initial directions that are all parallel to $u|_p$.
+
+\item Since the inertial reference frame must be formed by geodesic trajectories, for each point $q\in\Sigma$ we can now consider the geodesics starting at $q$ with tangent vector $u|_q$.
+
+\item The set of curves constructed in this way are all geodesic and timelike. Moreover, they are all parallel to the geodesic passing through $p$ at a given moment (more precisely, at the set of events lying on $\Sigma$).
+
+\item This congruence of geodesics defines an observer in a sufficiently small neighbourhood around $p$.
+
+\item As time goes by along the geodesics, the gravitational field makes the trajectories of the clocks of this observer cease to be parallel, but for a short lapse of time (close to $\Sigma$) they define a reference frame that is a good candidate for a locally inertial reference frame near $p$.
+
+\item Next we construct a coordinate system adapted to this observer.
+
+\item First, we choose the origin of all the clocks of the congruence so that they mark $t_0$ when they pass through the events on $\Sigma$, and we also choose all the clocks to mark proper time. This condition is based on the fact that inertial reference frames in Minkowski space-time have this property, and we want to keep as many properties of these frames as possible.
+
+\item To complete the adapted coordinate system, we must label each of the clocks of the congruence uniquely.
+
+\item For this it is enough to label the events lying on $\Sigma$.
+
+\item For each $q\in\Sigma$ there is a unique spacelike geodesic parametrised by arc length (i.e.\ whose tangent vector is unitary) joining $q$ with $p$. We call $v_q$ the tangent vector to this geodesic at $p$. By construction this vector is unitary and orthogonal to $u|_p$.
+
+\item We choose a basis $\{e_i\}$ of vectors of the orthogonal space $E_u|_p$.
+
+\item Since we want to construct reference frames as similar as possible to inertial frames in Minkowski space-time, and we want $\{e_i\}$ to define axes similar to the Cartesian axes of the inertial reference frames in Minkowski space-time, it is convenient to impose the condition that the vectors $\{e_i\}$ be unitary and orthogonal.
+
+\item Therefore we can decompose $v_q$ uniquely in the basis $\{e_i\}$ by means of a decomposition of the following form
+\[
+  v_q=\sin\theta\cos\phi\,e_1+\sin\theta\sin\phi\,e_2+\cos\theta\,e_3 .
+\]
+
+\item Moreover, the point $q$ is reached along the spacelike geodesic from $p$ when the arc-length parameter takes a specific value, which we call $r$.
+
+\item More specifically, if $\gamma(s)$ is the geodesic satisfying $\gamma|_{s=0}=p$ and $\dot\gamma|_{s=0}=v_q$, the point $q$ is reached when $s=r$, i.e.\ $\gamma|_{s=r}=q$.
+
+\item For each $q\in\Sigma$ we have defined three quantities $\{r,\theta,\phi\}$ that, by construction, are similar to the spherical coordinates of Euclidean space. We can therefore define coordinates $\{x,y,z\}$ on $\Sigma$ by
+\[
+  \left.\begin{array}{l}x=r\sin\theta\cos\phi\\ y=r\sin\theta\sin\phi\\ z=r\cos\theta\end{array}\right\}
+\]
+
+\item The set of coordinates adapted to the congruence is the proper time $\tau$ constructed above and the labels $\{x,y,z\}$ of the clocks of the congruence.
+
+\item By construction the tangent vector to the congruence is $u=\partial_\tau$. Moreover, the vector field $u$ is geodesic and affinely parametrised, so that it satisfies the equation $u^\alpha\nabla_\alpha u^\beta=0$. Using the fact that the components of $u$ in these coordinates are simply $u^\alpha=\delta^\alpha_0$, these equations take the following form
+\[
+  u^\alpha\partial_\alpha u^\beta+\Gamma^\alpha_{\beta\mu}u^\beta u^\mu=\partial_\tau\delta^\beta_0+\Gamma^\alpha_{\tau\tau}=\Gamma^\alpha_{\tau\tau}=0
+\]
+
+\item Moreover, at $\tau=0$ the vector $u$ is parallelly transported along the spacelike geodesic emanating from $p$ with tangent vector $e_i$. The vector $e_i|_p$ coincides with the vector $\partial_{x^i}$, where we write $\{x^i\}=\{x,y,z\}$, as is usual. Therefore
+\[
+  \nabla_{e_i}u|_p=\nabla_{\partial_i}\partial_\tau|_p=\Gamma^\mu_{i\tau}\partial_\mu=0\qquad\Longrightarrow\qquad\Gamma^\mu_{i\tau}|_p=0
+\]
+\end{points}
+
+\textbf{Exercise 2.} \emph{Prove that in the coordinates $\{\tau,x,y,z\}$ we have $\Gamma^\mu_{ij}|_p=0$.}
+
+\begin{points}
+\item Therefore all the Christoffel symbols $\Gamma^\alpha_{\beta\mu}|_p$ evaluated at $p$ vanish.
+
+\item Moreover, given the orthogonality relations $u\cdot u=-c^2$, $u\cdot e_i=0$ and $e_i\cdot e_j=\delta_{ij}$, and taking into account that $u=\partial_\tau$ and $e_i=\partial_{x^i}|_p$, the coefficients of the metric at $p$ take the following form
+\begin{align*}
+  g_{00}|_p&=g(\partial_\tau,\partial_\tau)|_p=-c^2,\\
+  g_{0i}|_p&=g(\partial_\tau,\partial_{x^i})|_p=0,\\
+  g_{ij}|_p&=g(\partial_{x^i},\partial_{x^j})|_p=\delta_{ij},
+\end{align*}
+so that the metric at $p$ in these coordinates is
+\[
+  ds^2|_p=-c^2d\tau^2+dx^2+dy^2+dz^2 .
+\]
+
+\item This form of the metric at $p$, together with the property $\Gamma^\alpha_{\beta\mu}|_p=0$, are the fundamental properties defining a locally inertial reference frame at $p$.
+
+\item In any coordinate system $\{x^\alpha\}$ with these properties, the geodesic equations are
+\[
+  \frac{d^2x^\alpha}{d\sigma^2}+\Gamma^\alpha_{\beta\mu}\frac{dx^\mu}{d\sigma}\frac{dx^\nu}{d\sigma}=0\qquad\Longrightarrow\qquad\left.\frac{d^2x^\alpha}{d\sigma^2}\right|_p=0
+\]
+so that the geodesic curves are, sufficiently close to $p$ and in these coordinates, straight trajectories. This agrees with the defining property of inertial reference frames in special relativity as those in which free particles follow straight trajectories.
+
+\item Naturally, as soon as we move away from $p$ the trajectories cease to be straight. Therefore ``locally'' means in a neighbourhood sufficiently close to $p$ that the terms of order $\sigma^3$ in the geodesic equation are negligible (or, equivalently, that the terms in first derivatives of $\Gamma$, or second derivatives of the metric, are negligible).
+
+\item Note that the geodesic equation in an arbitrary coordinate system $\{x^\alpha\}$ is
+\[
+  \frac{d^2x^\alpha}{d\sigma^2}+\Gamma^\alpha_{\beta\mu}\frac{dx^\mu}{d\sigma}\frac{dx^\nu}{d\sigma}=0 .
+\]
+These equations can be interpreted in terms of acceleration $=$ force per unit mass, i.e.\ they take a form similar to Newton's laws. With this interpretation, the Christoffel symbols play the role of forces per unit mass caused by the gravitational field, and therefore correspond to the gravitational field.
+
+\item From the expression of the Christoffel symbols in terms of the metric
+\[
+  \Gamma^\alpha_{\mu\nu}=\frac12g^{\alpha\beta}\left(\partial_\mu g_{\beta\nu}+\partial_\nu g_{\beta\mu}-\partial_\beta g_{\mu\nu}\right)
+\]
+we conclude that $g$ plays the role of gravitational potential. That is, the space-time metric plays a role analogous to that of the Newtonian gravitational potential $\Phi$ in Newtonian gravitation.
+
+\item The fact that we can make $\Gamma^\alpha_{\mu\nu}$ vanish at a fixed (but arbitrary) event by a suitable choice of coordinate system means that we can eliminate the gravitational field at one place and instant of time by placing ourselves in a suitable reference frame (in free fall).
+
+\item The Christoffel symbols at a point depend on the reference frame, and they are unable to distinguish gravitational effects from effects due to the reference frame itself (inertial effects). This inability to distinguish between the two is what allows us to cancel gravitational effects (locally) by placing ourselves in a suitable frame.
+
+\item It is necessary to ask which property of a space-time distinguishes between a real gravitational field and an accelerated reference frame in Minkowski space-time.
+
+\item The following fundamental theorem of differential geometry provides the answer
+\end{points}
+
+\textbf{Theorem 1.} \emph{The necessary and sufficient condition for there to exist, in a space-time $(M,g)$ and at any point $p\in M$, a neighbourhood $U$ of $p$ and a coordinate system $\{x^\alpha\}$ in which the metric is the Minkowski one
+\[
+  g=\eta_{\alpha\beta}dx^\alpha dx^\beta=-(dx^0)^2+(dx^1)^2+(dx^2)^2+(dx^3)^2
+\]
+is that the Riemann tensor $R^\alpha{}_{\beta\mu\nu}$ of $g$ vanishes, $R^\alpha{}_{\beta\mu\nu}=0$.}
+
+\begin{points}
+\item A gravitational field is distinguished from purely inertial effects by means of the curvature tensor of the metric $g$.
+
+\item Note that the curvatures are derivatives of $\Gamma^\alpha_{\mu\nu}$, i.e.\ they correspond to first derivatives of the gravitational field.
+
+\item In Newtonian gravitation the derivative of the field appears in the tidal forces. The value of the gravitational field is totally irrelevant for the tidal forces, which are only caused by variations of the field.
+
+\item We must see what this property translates into in the context of general relativity.
+\end{points}
+
+\section{Tidal forces and geodesic deviation.}
+
+\begin{points}
+\item Let us consider a geodesic observer, i.e.\ a timelike unit field $u$ satisfying the geodesic equation $u^\alpha\nabla_\alpha u^\beta=0$.
+
+\item We can consider a one-parameter family of geodesics in the congruence. That is, we consider a set of curves $\phi^\alpha(\tau,s)$ depending on a parameter $s$ and such that, for each constant $s$, the curve it defines belongs to the congruence of curves of $u$. That is,
+\[
+  \frac{\partial\phi^\alpha}{\partial\tau}=u^\alpha|_{\phi(\tau,s)} .
+\]
+
+\item At each point $\phi(\tau,s)$ we can define the vector
+\[
+  Y^\alpha:=\frac{\partial\phi^\alpha}{\partial s} .
+\]
+
+\item This vector represents the separation vector between the geodesic $s$ and the geodesic $s+ds$ or, more precisely, the separation of the events with identical proper time $\tau$ on each of the curves. Indeed, if we Taylor-expand $\phi^\alpha(t,s)$ with respect to $s$,
+\begin{align*}
+  \phi^\alpha(\tau,s')&=\phi^\alpha(\tau,s)+\partial_s\phi^\alpha|_{(\tau,s)}(s'-s)+O((s'-s)^2)\\
+  &=\phi^\alpha(\tau,s)+Y^\alpha|_{(\tau,s)}(s'-s)+O((s'-s)^2)
+\end{align*}
+
+\item $dsY^\alpha$ measures the position of the clock with label $s'=s+ds$ at proper time $\tau$ with respect to the clock with label $s$ at the same proper time.
+
+\item The (covariant) derivative of $Y$ along $u$, which we denote by $\frac{\nabla Y}{d\tau}$, measures the relative velocity between the two clocks (at that instant), and the second derivative with respect to $u$, which we denote by $\frac{\nabla^2Y}{d\tau^2}$, measures the relative acceleration.
+
+\item We can obtain an expression for the relative acceleration in the following way. By definition $\frac{\nabla Y^\alpha}{d\tau}=u^\nu\nabla_\nu Y^\alpha$, and the relative acceleration is
+\begin{equation}
+  \frac{\nabla^2Y^\alpha}{d\tau^2}=u^\mu\nabla_\mu\left(u^\nu\nabla_\nu Y^\alpha\right)
+\end{equation}
+
+\item In the coordinates $\{\tau,s\}$ identifying the points on the two-dimensional surface generated by all the geodesic trajectories $\{\phi^\alpha(\tau,s)\}$, the vectors $u$ and $Y$ are written simply as $u=\partial_\tau$ and $Y=\partial_s$.
+
+\item Since the Lie bracket $[\partial_u,\partial_s]$ vanishes, we also have $[u,Y]=0$. This property translates into
+\[
+  0=[u,Y]^\alpha=u^\beta\partial_\beta Y^\alpha-Y^\beta\partial_\beta u^\alpha=u^\beta\nabla_\beta Y^\alpha-Y^\beta\nabla_\beta u^\alpha
+\]
+where we have been able to replace partial derivatives by covariant derivatives because the connection has no torsion, and the additional terms we have introduced in the last expression cancel each other. Substituting $u^\nu\nabla_\nu Y^\alpha$ in (6) by $Y^\nu\nabla_\nu u^\alpha$ we can write
+\begin{align*}
+  \frac{\nabla^2Y^\alpha}{d\tau^2}&=u^\mu\nabla_\mu\left(Y^\nu\nabla_\nu u^\alpha\right)=\left(u^\mu\nabla_\mu Y^\nu\right)\nabla_\nu u^\alpha+Y^\nu u^\mu\nabla_\mu\nabla_\nu u^\alpha\\
+  &=\left(Y^\mu\nabla_\mu u^\nu\right)\nabla_\nu u^\alpha+Y^\nu u^\mu\nabla_\mu\nabla_\nu u^\alpha\\
+  &=\left(Y^\nu\nabla_\nu u^\mu\right)\nabla_\mu u^\alpha+Y^\nu u^\mu\nabla_\mu\nabla_\nu u^\alpha\\
+  &=Y^\nu\left(\nabla_\nu\left(u^\mu\nabla_\mu u^\alpha\right)-u^\mu\nabla_\nu\nabla_\mu u^\alpha+u^\mu\nabla_\mu\nabla_\nu u^\alpha\right)\\
+  &=Y^\nu u^\mu\left(\nabla_\mu\nabla_\nu u^\alpha-\nabla_\nu\nabla_\mu u^\alpha\right)
+\end{align*}
+where in the last equality we have used that $u$ is geodesic. If we now take into account the Ricci identity, we arrive at
+\begin{equation}
+  \frac{\nabla^2Y^\alpha}{d\tau^2}=Y^\nu u^\mu R^\alpha{}_{\beta\mu\nu}u^\beta\qquad\Longleftrightarrow\qquad\frac{\nabla^2Y^\alpha}{d\tau^2}+R^\alpha{}_{\beta\mu\nu}u^\beta Y^\mu u^\nu=0
+\end{equation}
+which is known as the \textbf{geodesic deviation equation}.
+
+\item This equation states that the relative acceleration between geodesics is due to the Riemann tensor. Only in the case $R^\alpha{}_{\beta\mu\nu}=0$, i.e.\ when the space-time metric is Minkowski's, does the relative acceleration of all nearby geodesics vanish.
+
+\item In Newtonian gravitation, the relative acceleration between freely falling particles is due to the tidal forces of the field, so that equation (7) is also known as the \textbf{tidal force equation}.
+
+\item We can conclude from all this the correspondence:
+\begin{align*}
+  g_{\alpha\beta}&\longleftrightarrow\Phi &&\text{Gravitational potential}\\
+  \Gamma^\alpha_{\beta\mu}&\longleftrightarrow\vec g=-\vec\nabla\Phi &&\text{Gravitational field}\\
+  R^\alpha{}_{\beta\mu\nu}&\longleftrightarrow\vec\nabla\vec g &&\text{Tidal force}
+\end{align*}
+\end{points}
+
+\begin{carroll}[: geodesic deviation in pictures]
+Consider a one-parameter family of geodesics $\gamma_s(\tau)$: $s$ labels the geodesic and $\tau$ is the affine parameter along each of them. $u=\partial_\tau$ is the tangent vector and $Y=\partial_s$ the deviation vector, pointing from one geodesic to its neighbour.
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \foreach \s in {0,0.8,1.6,2.4}{\draw[thick,gray!70!black] (\s,0) .. controls (\s+0.6,1.5) and (\s+0.35*\s+0.5,3) .. (\s+0.5*\s+1.2,4.2);}
+  \node[above] at (3.6,4.2) {$\gamma_s(\tau)$};
+  \draw[->,very thick,blue!70!black] (1.07,1.6) -- (1.3,2.4) node[left] {$u$};
+  \draw[->,very thick,red!70!black] (1.07,1.6) -- (1.9,1.6) node[below right] {$Y$};
+  \draw[->,thick] (-0.8,0.5) -- (-0.6,2.0) node[above] {$\tau$};
+  \draw[->,thick] (0.2,-0.5) -- (2.5,-0.5) node[right] {$s$};
+\end{tikzpicture}
+\end{center}
+In flat space-time the deviation vector grows at most linearly, $\frac{\nabla^2Y}{d\tau^2}=0$ (initially parallel geodesics remain parallel). Curvature produces a relative acceleration. In the Newtonian limit (see Chapter~5), with $u^\mu\simeq(c,\vec0)$ and $g_{00}\simeq-(1+2\Phi/c^2)$, one finds $R^i{}_{0j0}\simeq\frac{1}{c^2}\partial_i\partial_j\Phi$, and the geodesic deviation equation reduces to
+\[
+  \frac{d^2Y^i}{dt^2}=-\partial_i\partial_j\Phi\,Y^j ,
+\]
+which is exactly the Newtonian tidal acceleration of Chapter~1 (with $\vec f=0$). This makes the correspondence ``Riemann tensor $\leftrightarrow$ tidal force'' quantitative.
+\end{carroll}
+
+
+\section{Principle of general covariance.}
+
+\begin{points}
+\item So far we have formulated a theory of gravity that incorporates Einstein's equivalence principle, and we have seen that gravity is indistinguishable from a non-inertial reference frame at sufficiently small scales.
+
+\item This equivalence between non-inertial reference frames and gravitational fields ceases to exist at larger scales, at which tidal effects begin to be relevant, i.e.\ at scales at which the curvature tensor of space-time begins to have effects.
+
+\item An essential question is how the presence of a gravitational field affects the rest of the laws of physics, such as the physics of fluids, electromagnetism or any other.
+
+\item We can assume that we know these laws in the context of special relativity, i.e.\ that they are known in Minkowski space-time and in Minkowskian coordinates.
+
+\item We need a method to extend these physical laws to non-inertial reference frames and to reference frames in the presence of gravitational fields.
+
+\item Because of the geometric character of general relativity, in which the gravitational field is described by a space-time $(M,g)$, there is no limitation as to which reference frames or coordinate systems we can use.
+
+\item On a pseudo-Riemannian manifold the natural language is that of differential geometry, which involves tensor fields, metrics, covariant derivatives, Lie derivatives, etc. That is, geometric objects whose existence is independent of the coordinate system. It is reasonable to think that the laws of physics must also be expressed in that language. In general relativity this hypothesis is raised to a postulate of physics:
+\end{points}
+
+\textbf{Postulate 3} (Principle of general covariance)\textbf{.} \emph{The laws of physics are expressed by means of tensor equations, also called covariant equations.}
+
+\begin{points}
+\item It is important to stress that this principle does not establish any invariance property of physics. In special relativity, one of the fundamental postulates states that the laws of physics are completely identical in all inertial reference frames. This is a principle of \textbf{invariance}, and it states that it is impossible by physical processes to distinguish whether we are in one inertial reference frame or in another.
+
+\item The principle of general covariance does not state that physics is identical in all reference frames; it simply establishes how the laws of physics transform from one reference frame to another.
+
+\item The principle of general covariance has several consequences:
+\end{points}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item First, it allows us to extend the laws of physics from inertial reference frames to non-inertial ones. The procedure consists simply in writing the law in question by means of objects that are tensors with respect to changes of inertial reference frame, and covariantising all the partial derivatives. In this way tensor equations valid in all accelerated reference frames in Minkowski space-time are obtained.
+\end{enumerate}
+\begin{points}
+\item As an example, we can consider the motion of a free particle in special relativity. Its motion is rectilinear, so that it satisfies the equation
+\[
+  \vec x(t)=\vec vt+\vec x_0
+\]
+where the coordinates $\{t,\vec x\}$ are Cartesian. We define $\{x^\alpha\}=\{c\,t,\vec x\}$ and introduce the proper time along the trajectory $d\tau=\sqrt{1-\frac{\vec v^2}{c^2}}\,dt$. The equation of the trajectory in terms of the parameter $\tau$ is
+\[
+  \frac{d^2x^\alpha}{d\tau^2}=0 .
+\]
+
+\item The quantity $\frac{dx^\alpha}{d\tau}$ is a vector in Minkowski space-time (a four-vector in the language of special relativity). Covariantising the previous equation we arrive at
+\[
+  \frac{\nabla^2x^\alpha}{d\tau^2}=0 .
+\]
+This is the geodesic equation, and it can be expressed in any reference frame or even coordinate system.
+\end{points}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,start=2]
+\item Second, in combination with Einstein's equivalence principle, it allows us to extend the laws of physics to frames with arbitrary gravitational fields, i.e.\ to extend the laws of special relativity to general relativity.
+\end{enumerate}
+\begin{points}
+\item First we place ourselves in a locally inertial reference frame around an event $p$ (i.e.\ one in which $g_p=\eta|_p$ and $\Gamma|_p=0$). In this reference frame the laws of physics must take the same form as the corresponding laws in special relativity (by Einstein's equivalence principle). If we write them in covariant form, the principle of general covariance extends them to any reference frame or coordinate system of space-time.
+
+\item It is important to stress that the second application (ii) is different from the first (i). For example, let us consider a law asserting that the motion of a free particle in a gravitational field is governed by the equation
+\[
+  \frac{\nabla^2x^\alpha}{d\tau^2}+R\frac{\nabla x^\alpha}{d\tau}=0
+\]
+where $R$ is the curvature scalar. This equation is covariant, since it involves exclusively tensors, and moreover it reduces to the correct equation in Minkowski space-time (because $R=0$), but it does not satisfy Einstein's equivalence principle, because it does not reduce to $\frac{d^2x^\alpha}{d\tau^2}=0$ in a locally inertial reference frame in the space-time $(M,g)$.
+\end{points}
+
+\section{Electromagnetism in general relativity.}
+
+\begin{points}
+\item In special relativity the electromagnetic field is described by an antisymmetric matrix $F$ constructed from the electric field $\vec E=(E^x,E^y,E^z)$ and the magnetic field $\vec B=(B^x,B^y,B^z)$ in an inertial reference frame
+\[
+  (F_{\alpha\beta})=\left(\begin{array}{cccc}0&-\frac{E^x}{c}&-\frac{E^y}{c}&-\frac{E^z}{c}\\ \frac{E^x}{c}&0&B^z&-B^y\\ \frac{E^y}{c}&-B^z&0&B^x\\ \frac{E^z}{c}&B^y&-B^x&0\end{array}\right).
+\]
+
+\item This object is a tensor under Poincaré transformations and is known as the electromagnetic field tensor, or also the Faraday tensor.
+
+\item In terms of $F_{\alpha\beta}$, Maxwell's equations in vacuum take the form
+\begin{gather*}
+  \partial_\alpha F_{\beta\gamma}+\partial_\beta F_{\gamma\alpha}+\partial_\gamma F_{\alpha\beta}=0,\\
+  \partial_\alpha F^{\mu\alpha}=\frac1cj^\mu .
+\end{gather*}
+where the indices are raised with the Minkowski metric, $j^\mu=(\rho,\vec j)$ is an electromagnetic four-current, $\rho$ is the charge density and $\vec j$ is the current density.
+
+\item The action of an electromagnetic field on a point particle of charge $q$ consists in exerting a (four-)force known as the \textbf{Lorentz force}. If the particle follows a trajectory $x^\mu(\tau)$, where $\tau$ is the proper time, the Lorentz force is
+\[
+  \mathcal F^\mu:=qF^\mu{}_\nu\frac{dx^\nu}{d\tau} .
+\]
+
+\item If no force other than the Lorentz force acts on the particle, the four-acceleration is determined by $ma^\mu=\mathcal F^\mu$, where $m$ is the proper mass of the particle, and the equation of motion is
+\begin{equation}
+  m\frac{d^2x^\mu}{d\tau^2}=qF^\mu{}_\nu\frac{dx^\nu}{d\tau}
+\end{equation}
+
+\item To extend the laws of electromagnetism to general relativity, we decree that $F_{\alpha\beta}$ and $j^\alpha$ are tensors under arbitrary coordinate transformations.
+
+\item We covariantise the equations and obtain
+\begin{gather*}
+  \nabla_\alpha F_{\beta\gamma}+\nabla_\beta F_{\gamma\alpha}+\nabla_\gamma F_{\alpha\beta}=0\\
+  \nabla_\alpha F^{\mu\alpha}=\frac1cj^\mu
+\end{gather*}
+
+\item In fact, since $F_{\alpha\beta}$ is antisymmetric, it defines a 2-form. If we compute its exterior derivative we obtain
+\[
+  (dF)_{\alpha\beta\gamma}=\partial_\alpha F_{\beta\gamma}+\partial_\beta F_{\gamma\alpha}+\partial_\gamma F_{\alpha\beta}=\nabla_\alpha F_{\beta\gamma}+\nabla_\beta F_{\gamma\alpha}+\nabla_\gamma F_{\alpha\beta}
+\]
+where the last equation is valid because the connection has no torsion. Therefore the first pair of Maxwell's equations can be written in the form $dF=0$.
+\end{points}
+
+\textbf{Exercise 3.} \emph{Prove that, in an arbitrary coordinate system in a space-time $(M,g)$, the second pair of Maxwell's equations can be written as
+\[
+  \partial_\alpha\left(\sqrt{-\det g}\,F^{\beta\alpha}\right)=\frac1c\sqrt{-\det g}\,j^\beta
+\]
+where $\det g$ is the determinant of the matrix $(g_{\alpha\beta})$ in those coordinates. Deduce from this expression that the electromagnetic current vector $j$ satisfies the conservation equation
+\[
+  \nabla_\alpha j^\alpha=0 .
+\]}
+
+\begin{points}
+\item The equation of motion of a particle of mass $m$ and charge $q$ on which only the electromagnetic field acts (in addition to the gravitational field, naturally) is obtained by covariantising (8). The result is
+\[
+  m\nabla_{\dot\gamma}\dot\gamma^\mu=qF^\mu{}_\nu\dot\gamma^\nu
+\]
+where $\gamma(\tau)$ is the trajectory of the particle, $\tau$ is the proper time and $\dot\gamma^\mu$ is the four-velocity of the particle.
+
+\item In special relativity the electromagnetic field has energy density, linear-momentum density, energy current and linear-momentum current in each reference frame.
+
+\item The set of all of them forms a symmetric object $T_{\alpha\beta}$ which turns out to be a tensor with respect to Poincaré transformations. Its explicit expression is
+\[
+  T_{\alpha\beta}=c\left(F_{\alpha\rho}F_\beta{}^\rho-\frac14\eta_{\alpha\beta}F_{\rho\sigma}F^{\rho\sigma}\right).
+\]
+This tensor is known as the energy--momentum tensor of the electromagnetic field.
+
+\item The explicit expression of the components in a Minkowskian reference frame is
+\begin{align*}
+  T^{00}&=\frac{1}{2c}\left(\vec E^2+c^2\vec B^2\right) &&\text{energy density}\\
+  T^{i0}&=(\vec E\times\vec B)^i &&\text{energy flux in the direction }i\text{ (Poynting vector)}\\
+  T^{0i}&=(\vec E\times\vec B)^i &&\text{linear-momentum density in the direction }i\\
+  T^{ij}&=-\frac1c\left(E_iE_j+c^2B_iB_j-\frac12\delta_{ij}(\vec E^2+c^2\vec B^2)\right)
+\end{align*}
+\hspace*{3cm}flux in the direction $i$ of the density of the $j$ component of linear momentum (Maxwell stress tensor)
+
+\item In addition to its physical meaning, the fundamental properties of this object are that it is symmetric and that, in the absence of charges, it satisfies the equation
+\[
+  \partial_\alpha T^{\alpha\beta}=0,\qquad\text{Conservation equation.}
+\]
+
+\item By the equivalence principle and the principle of general covariance, the electromagnetic field $F_{\alpha\beta}$ in an arbitrary space-time $(M,g)$ also has an associated energy--momentum tensor, whose expression is
+\[
+  T_{\alpha\beta}=F_{\alpha\rho}F_\beta{}^\rho-\frac14g_{\alpha\beta}F_{\rho\sigma}F^{\rho\sigma}
+\]
+and in which the indices have been raised and lowered by means of the metric $g_{\alpha\beta}$ and its contravariant version $g^{\alpha\beta}$.
+
+\item By the same principles of covariance and equivalence, the energy--momentum tensor of $F_{\alpha\beta}$ in a general space-time must satisfy the following equation
+\[
+  \nabla_\alpha T^{\alpha\beta}=0 .
+\]
+
+\item We can check the validity of this equation directly from the covariant Maxwell laws (in the absence of charges):
+\begin{align*}
+  \nabla_\alpha T^{\alpha\beta}&=\nabla_\alpha\left(F^{\alpha\rho}F^\beta{}_\rho-\frac14g^{\alpha\beta}F^{\rho\sigma}F_{\rho\sigma}\right)=(\nabla_\alpha F^{\alpha\rho})F^\beta{}_\rho+F^{\alpha\rho}\nabla_\alpha F^\beta{}_\rho-\frac12(\nabla^\beta F_{\rho\sigma})F^{\rho\sigma}\\
+  &=F^{\alpha\rho}\left(\nabla_\alpha F^\beta{}_\rho-\frac12\nabla^\beta F_{\alpha\rho}\right)=\frac12F_{\alpha\rho}\left(\nabla^\alpha F^{\beta\rho}+\nabla^\beta F^{\rho\alpha}+\nabla^\rho F^{\alpha\beta}\right)=0 .
+\end{align*}
+\end{points}
+
+\section{Energy--momentum tensor and covariant conservation equation.}
+
+\begin{points}
+\item In special relativity, each physical field has an associated energy--momentum tensor with the following physical interpretation (in Minkowskian coordinates)
+\begin{align*}
+  T^{00}&=\text{energy density},\\
+  T^{i0}&=\text{energy flux in the direction }i\\
+  T^{0i}&=\text{linear-momentum density in the direction }i,\\
+  T^{ij}&=\text{flux along the direction }i\text{ of the linear momentum in the direction }j
+\end{align*}
+
+\item The flux (or current) of a quantity in a direction $\vec n$ is the amount of that physical quantity crossing a unit surface perpendicular to $\vec n$ per unit time.
+
+\item If no external forces act on the system, the total four-momentum must be conserved. This physical property translates into the conservation law
+\[
+  \partial_\alpha T^{\alpha\beta}=0
+\]
+which, in components, is
+\begin{gather*}
+  \partial_tT^{00}+\partial_iT^{i0}=0,\\
+  \partial_tT^{0j}+\partial_iT^{ij}=0 .
+\end{gather*}
+
+\item Expressed in words, these equations state that the time derivative of the density of the quantity in question plus the divergence of the flux of that quantity vanishes.
+
+\item For $\beta=0$ the quantity is the energy; for $\beta=j$ the quantity is the linear momentum in the direction $e_j$.
+
+\item Let us take $\beta=0$ for concreteness (the rest of the cases are similar). The physical interpretation of this equation is that the change in time of the total energy in a given volume coincides with the total flux of energy that has escaped through the boundary of that volume in that same time.
+
+\item The equation therefore indeed describes a law of conservation of energy and linear momentum.
+
+\item By the principle of general covariance, any field in general relativity will have an associated energy--momentum tensor $T^{\alpha\beta}$ with the same interpretation.
+
+\item Suppose that the field is isolated, in the sense that it does not interact with any other field. In these conditions the conservation law is satisfied in the context of special relativity, and its covariant version in general relativity must be
+\[
+  \nabla_\mu T^{\mu\nu}=0 .
+\]
+
+\item This equation is known as the \textbf{covariant conservation equation}.
+
+\item It is important to stress that the gravitational field appears in this equation, through the Christoffel symbols.
+\begin{equation}
+  \partial_\mu T^{\mu\nu}+\Gamma^\mu_{\mu\alpha}T^{\alpha\nu}+\Gamma^\nu_{\mu\alpha}T^{\mu\alpha}=0 .
+\end{equation}
+
+\item The first term still has the same interpretation as before, but now new terms appear.
+
+\item To interpret them, let us consider the case in which the fields are defined in Minkowski space-time but are no longer isolated, i.e.\ external forces act on them. In this case, the form taken by the conservation equation turns out to look similar to (9). For example, if we consider a charged fluid in the presence of an electromagnetic field, the energy--momentum tensor of the fluid satisfies the equation
+\[
+  \partial_\alpha T^{\alpha\beta}+F^{\beta\alpha}j_\alpha=0
+\]
+
+\item The second term is the Lorentz force density acting on each element of the fluid.
+
+\item By comparison, we must interpret the terms $\Gamma T$ in the covariant conservation equation as forces. This interpretation is consistent with the idea that the metric corresponds to the gravitational field, and therefore the Christoffel symbols correspond to the gravitational force per unit mass. The terms $\Gamma T$ correspond to a force density, since we are multiplying the force per unit mass by the mass per unit volume.
+
+\item The covariant conservation equation therefore does not establish any conservation, but rather a balance. This is logical, since the gravitational field acts on any field (since, by the equivalence between mass and energy, every form of energy causes and feels the effects of the gravitational field). Consequently, no field can be totally isolated in general relativity, and it is not reasonable to expect that it can satisfy a true conservation equation.
+
+\item The covariant conservation equation actually describes the interaction between the energy of the field in question and the gravitational field itself.
+
+\item One might think that, to obtain a conservation equation, we should add the energy--momentum tensor of the gravitational field itself.
+
+\item However, the equivalence principle prevents the existence of a tensor describing the energy content of the gravitational field at each point. The energy--momentum tensor of a field is constructed algebraically from the first derivatives of the field. In the case of the gravitational field, the first derivatives are the Christoffel symbols. By the equivalence principle, at each point we can choose a reference frame in which the Christoffel symbols vanish, which prevents us from defining an energy--momentum tensor of the gravitational field itself.
+
+\item This does not mean that the gravitational field has no energy. It must necessarily have it, since there is exchange with other fields through the generalised conservation equation. What happens is that this energy (and momentum) cannot be localised at each point, but is associated with the field as a whole.
+\end{points}
+
+\section{Fluids in general relativity.}
+
+\begin{points}
+\item A particularly important type of matter in general relativity is that of a fluid.
+
+\item The fluid elements move along timelike trajectories and are therefore described by a timelike field $u$ (in the space-time region occupied by the fluid).
+
+\item In units $c=1$, this field is always unitary, i.e.\ it satisfies $g(u,u)=-1$, and it is called the four-velocity of the fluid.
+
+\item We have a completely general result:
+\end{points}
+
+Given an arbitrary two-covariant tensor $A_{\alpha\beta}$ and a timelike unit vector field $u^\alpha$, we can always decompose $A_{\alpha\beta}$ uniquely as the sum of four terms
+\begin{gather*}
+  A_{\alpha\beta}=Fu_\alpha u_\beta+q_\alpha u_\beta+u_\alpha w_\beta+C_{\alpha\beta},\qquad\text{with}\\
+  q_\alpha u^\alpha=0,\qquad w_\alpha u^\alpha=0,\qquad C_{\alpha\beta}u^\alpha=0,\qquad C_{\alpha\beta}u^\beta=0 .
+\end{gather*}
+
+\begin{points}
+\item The terms of this decomposition are called the tangent--tangent, tangent--normal, normal--tangent and normal--normal components with respect to the field $u$.
+\end{points}
+
+\textbf{Exercise 4.} \emph{Prove the existence of this decomposition, as well as the explicit formulae
+\[
+  F=A_{\alpha\beta}u^\alpha u^\beta,\quad q_\alpha=-h^\mu{}_\alpha u^\beta A_{\mu\beta}\quad w_\alpha=-u^\mu h^\beta{}_\alpha A_{\mu\beta}\quad C_{\alpha\beta}=h^\beta{}_\alpha h^\nu{}_\beta A_{\mu\nu}
+\]
+where $h^\beta{}_\alpha$ is the orthogonal projector onto $u$.}
+
+\begin{points}
+\item If we apply this result to the energy--momentum tensor of a fluid with four-velocity $u$ we obtain
+\[
+  T_{\alpha\beta}=(\rho+p)u_\alpha u_\beta+q_\alpha u_\beta+q_\beta u_\alpha+pg_{\alpha\beta}+\Pi_{\alpha\beta}
+\]
+where the tensor $\Pi_{\alpha\beta}$ is symmetric and traceless, $\Pi^\alpha_\alpha=0$ (as well as orthogonal to $u$).
+
+\item Each of these terms has a physical interpretation: $\rho$ is the energy density of the fluid, $p$ is the (isotropic) pressure of the fluid, $q_\alpha$ is the heat flux and $\Pi_{\alpha\beta}$ is the anisotropic stress (pressure) tensor.
+
+\item A particular type of fluid is the so-called \textbf{perfect fluid}, defined by the condition that both the heat flux and the anisotropic stresses vanish, $q_\alpha=0$, $\Pi_{\alpha\beta}=0$.
+
+\item The energy--momentum tensor of a perfect fluid is
+\[
+  T^{\mathrm{PF}}_{\alpha\beta}=(\rho+p)u_\alpha u_\beta+pg_{\alpha\beta} .
+\]
+
+\item To complete the physical description of a perfect fluid it is necessary to specify an equation of state.
+
+\item The general form of this equation is $p=p(\rho,s)$, where $s$ is the \textbf{specific entropy}, i.e.\ the entropy of the fluid per unit volume.
+
+\item A particular case of interest is when the specific entropy of the fluid is constant throughout the fluid. In that case we can ignore $s$ and the equation of state takes the form $p=p(\rho)$.
+
+\item Equations of state of this type are called \textbf{barotropic equations of state}. Some examples are:
+\begin{points}
+\item $p=0$. In this case the fluid elements exert no force on each other (apart from the mutual gravitational force, naturally). This type of fluid is called \textbf{dust}.
+\item $p=\frac13\rho$. This is the equation of state describing fluids formed by ultrarelativistic particles in incoherent motion (i.e.\ with velocities close to that of light and with random microscopic motions). An example is a gas of photons. This equation of state is called \textbf{radiation}.
+\item $p=\rho$. In this case matter is extremely rigid, in the sense that the speed of sound in this fluid coincides with that of light. This type of fluid is called a ``stiff fluid''.
+\end{points}
+
+\item The equations of motion of a perfect fluid are the \textbf{continuity equation} and the \textbf{Euler equation}.
+
+\item These equations turn out to be equivalent to the covariant conservation equation of the energy--momentum tensor. To obtain them we compute explicitly $\nabla_\alpha T^{\alpha\beta}=0$.
+\begin{align}
+  \nabla_\alpha T^{\alpha\beta}&=\nabla_\alpha\left((\rho+p)u^\alpha u^\beta+pg^{\alpha\beta}\right)\nonumber\\
+  &=\nabla_\alpha(\rho+p)u^\alpha u^\beta+(\rho+p)(\nabla_\alpha u^\alpha)u^\beta+(\rho+p)u^\alpha\nabla_\alpha u^\beta+\nabla^\beta p\nonumber\\
+  &=\left(\dot\rho+\dot p\right)u^\beta+(\rho+p)\theta u^\beta+(\rho+p)a^\beta+\nabla^\beta p=0
+\end{align}
+where a dot means derivative along $u$ (i.e.\ $u^\alpha\nabla_\alpha$), $a^\alpha$ is the four-acceleration of the fluid and $\theta=\nabla_\alpha u^\alpha$ is the so-called expansion of the fluid.
+
+\item We want to decompose this equation into a component tangent to $u$ and a component orthogonal to $u$. To obtain the component tangent to $u$ we simply multiply by $u_\beta$.
+
+\item We use that the four-acceleration of a vector field of constant modulus (in particular a timelike unit field) is always perpendicular to the field itself. Indeed, let $v^\alpha$ be a field with constant modulus along $v$. Then
+\[
+  0=v^\alpha\nabla_\alpha\left(v^\beta v_\beta\right)=2v_\beta v^\alpha\nabla_\alpha v^\beta=2v_\beta a^\beta .
+\]
+
+\item Multiplying (10) by $u_\beta$ we obtain
+\[
+  -(\dot\rho+\dot p)-(\rho+p)\theta+\dot p=0\qquad\Longleftrightarrow\qquad\dot\rho+\theta(\rho+p)=0 .
+\]
+
+\item This is the continuity equation, which establishes the ``conservation'' (better said, balance) of energy in the fluid.
+
+\item To obtain the orthogonal component of (10) we contract with the projector $h^\mu{}_\beta$. The resulting equation is
+\[
+  (\rho+p)a^\mu=-h^\mu{}_\beta\nabla^\beta p .
+\]
+
+\item This is the Euler equation, and physically it corresponds to Newton's equation for the fluid. Indeed, this equation states that the acceleration of the fluid multiplied by the energy density of the fluid coincides with the (non-gravitational) force acting on the fluid, which is caused by the pressure gradients in it.
+
+\item In arbitrary units, in which $u^\alpha u_\alpha=-c^2$, these equations are
+\begin{gather*}
+  \dot\rho+\left(\rho+\frac{p}{c^2}\right)\theta=0\\
+  \left(\rho+\frac{p}{c^2}\right)a_\mu=-h^\beta{}_\mu\nabla_\beta p .
+\end{gather*}
+
+\item The explicit expression of the expansion $\theta$ can be obtained from the identity
+\[
+  \Gamma^\alpha_{\alpha\mu}=\frac{1}{\sqrt{-\det g}}\partial_\mu\left(\sqrt{-\det g}\right)
+\]
+which implies
+\begin{align*}
+  \theta=\nabla_\alpha u^\alpha=\partial_\alpha u^\alpha+\Gamma^\mu_{\mu\alpha}u^\alpha&=\partial_\alpha u^\alpha+\frac{1}{\sqrt{-\det g}}\partial_\alpha\sqrt{-\det g}\,u^\alpha\\
+  &=\frac{1}{\sqrt{-\det g}}\partial_\alpha(\sqrt{-\det g}\,u^\alpha).
+\end{align*}
+
+\item In the limit in which there is no gravitational field, the metric is Minkowski's. If we use Minkowskian coordinates $\{x^0=ct,x^i\}$, we have $-\det g=1$. The four-velocity is $u^\alpha=(\gamma_vc,\gamma_v\vec v)$, with $\gamma_v=\frac{1}{\sqrt{1-\frac{v^2}{c^2}}}$, and the expansion takes the form
+\[
+  \theta=\partial_\alpha u^\alpha=\partial_{x^0}(\gamma_vc)+\partial_{x^i}(\gamma_vv^i)=\partial_t\gamma_v+\partial_i(\gamma_vv^i).
+\]
+In the non-relativistic limit we have $\gamma_v=1$, so that the expansion simplifies to $\theta=\partial_iv^i$, and the continuity equation takes the form
+\[
+  \dot\rho+\rho\partial_iv^i=\partial_t\rho+v^i\partial_i\rho+\rho\partial_iv^i=\partial_t\rho+\partial_i(\rho v^i)=0 .
+\]
+
+\item This is the standard continuity equation for non-relativistic fluids, and it states that the matter density of the fluid changes because of the flux of matter leaving the infinitesimal volume used to compute the density.
+\end{points}
+
+\section{Stationary and static space-times.}
+
+\begin{points}
+\item An important subset of gravitational fields are those describing equilibrium situations, i.e.\ that do not depend on time.
+
+\item In Newtonian gravitation this concept has a perfectly clear meaning, because an absolute notion of time is available. In general relativity there is no absolute time, and in fact there are many different ways of measuring time.
+
+\item Therefore, we must find a suitable way of defining this concept.
+
+\item We start by defining the notion of \textbf{isometry}. This concept is applicable to any pseudo-Riemannian manifold (of any signature).
+
+\item Let $(M,g)$ be a pseudo-Riemannian manifold and $\Phi$ a diffeomorphism of $M$, $\Phi:M\longrightarrow M$.
+
+\item The diffeomorphisms of a manifold are also called \textbf{transformations}.
+
+\item Since the metric is a covariant tensor, we can transform it by means of the pull-back by $\Phi$. We obtain a metric $\Phi^\star(g)$ on $M$ which, in general, is completely different from $g$ (we can think that the points of $M$ have been moved from one place to another in $M$, so that their respective distances have changed).
+\end{points}
+
+\section{Isometries and Killing vectors.}
+
+\begin{points}
+\item An important type of transformations are those satisfying
+\[
+  \Phi^\star(g)=g,
+\]
+i.e.\ those that leave the metric invariant. These transformations are called \textbf{isometries}. They have the algebraic structure of a group.
+
+\item Recall that a group is a set $G$ with a binary operation, usually denoted by $\cdot$, with the following properties:
+
+(i) associativity $a\cdot(b\cdot c)=(a\cdot b)\cdot c$,
+
+(ii) existence of a neutral element: there exists $e\in G$ such that $e\cdot a=a\cdot e=a$, for every $a\in G$,
+
+(iii) existence of an inverse: for every $a\in G$ there exists another element (denoted by $a^{-1}$ and called the inverse of $a$) satisfying $a\cdot a^{-1}=a^{-1}\cdot a=e$ (one can show that the neutral element and the inverse are unique).
+
+\item The set of isometries of a pseudo-Riemannian manifold forms a group with respect to the operation of composition of transformations.
+
+\item In local coordinates $\{x^\alpha\}$ of a chart $U_p$ containing $p\in M$ and local coordinates $\{x^{\alpha'}\}$ of a chart $U'_p$ containing $\Phi(p)$, the transformation $\Phi$ is written by means of a set of $n$ functions of $n$ variables $x^{\alpha'}(x^\alpha)$ (we can assume that $\Phi(U_p)\subset U'_p$, since we can always restrict $U_p$ if necessary).
+
+\item The isometry condition in $U_p$ takes the following form
+\[
+  g_{\alpha'\beta'}(x'(x))\frac{\partial x^{\alpha'}}{\partial x^\alpha}\frac{\partial x^{\beta'}}{\partial x^\beta}=g_{\alpha\beta}(x).
+\]
+
+\item A particularly interesting type of isometries are the so-called \textbf{continuous isometries}. We must first define the concept of one-parameter group of transformations.
+\end{points}
+
+\textbf{Definition 2.} \emph{A \textbf{one-parameter group of transformations} is a differentiable map
+\begin{align*}
+  \Psi:\R\times M&\longrightarrow M\\
+  (s,p)&\longrightarrow\Psi(s,p):=\Psi_s(p)
+\end{align*}
+with the following properties: (i) $\Psi_t$ is a transformation of $M$ for every $s$, (ii) $\Psi_{s_1}\circ\Psi_{s_2}=\Psi_{s_1+s_2}$ for every $s_1,s_2\in\R$.}
+
+\begin{points}
+\item One-parameter groups of transformations are also denoted by $\{\Psi_s\}$.
+
+\item A one-parameter group of transformations defines a vector field $\xi$, called the \textbf{generator of the one-parameter group}, in the following way. Let $p\in M$ be any point. If we fix $p$ and let $s$ vary in $\Phi(s,p)$ we obtain a differentiable curve passing through $p$ at $s=0$ (why?). Therefore the tangent vector to this curve at $s=0$ defines a vector in $T_pM$. The set of vectors defined in this way at every $p\in M$ defines a vector field $\xi$ called the \textbf{generator of the one-parameter group}.
+
+\item Its explicit expression is
+\[
+  \xi|_p=\left.\frac{d\Psi(s,p)}{ds}\right|_{s=0} .
+\]
+
+\item Conversely, given a vector field $\xi$ on $M$, we can consider at each point $p\in M$ the integral curve of the field passing through $p$, i.e.\ the curve $\gamma_p(s)$ defined by the properties
+\[
+  \xi(\gamma_p(s))=\frac{d\gamma_p(s)}{ds},\qquad\gamma_p(s=0)=p .
+\]
+
+\item For each $p$ this expression defines a system of ordinary differential equations. By the theory of differential equations, there exists a maximal (i.e.\ not contained in a larger one) and unique interval of definition $I_p:=(-a_p,b_p)\in\R$, containing $s=0$, and a unique differentiable curve $\gamma_s:I_p\longrightarrow M$ that solves the previous equation and satisfies the initial condition. This curve is known as the \textbf{integral curve of $\xi$ at $p$}.
+
+\item The interval of definition $(-a_p,b_p)$ depends on $p$. When $I_p=(-\infty,\infty)$, the integral curve is called \textbf{complete}.
+
+\item If all the integral curves of a vector field are complete, the field $\xi$ itself is called \textbf{complete}.
+
+\item By the uniqueness of the solutions of differential equations we have the following property
+\[
+  \gamma_{\gamma_p(s_1)}(s_2)=\gamma_p(s_1+s_2)
+\]
+provided that $s_1\in I_p$ and $s_2\in I_{\gamma_p(s_1)}$. In other words, the integral curve starting at $\gamma_p(s_1)$ coincides with the integral curve passing through $p$, but with the origin of the parameter along the curve shifted.
+
+\item This means that the set of integral curves does not intersect at any point.
+
+\item Given a field $\xi$ and its integral curves $\gamma_p(s)$, we can define a map
+\[
+  \Psi(s,p):=\gamma_p(s).
+\]
+
+\item If we denote $\Psi(s,p):=\Psi_s(p)$, we have the property
+\[
+  \Psi_{s_1}(\Psi_{s_2}(p))=\Psi_{s_1+s_2}(p)
+\]
+which is the fundamental ingredient defining a one-parameter group of transformations.
+
+\item However, a vector field $\xi$ does not define a one-parameter group of transformations, because $\Psi_s(p)$ is not defined for every $s$, but only for $s\in I_p$. The set $\{\Psi_s\}$ is called the \textbf{local one-parameter group} generated by $\xi$ (note that $\Psi_s$ need not be defined on the whole of $M$ even for very small $s$).
+
+\item When the field $\xi$ is complete (and only in that case), the local one-parameter group that it generates turns out to be a one-parameter group of transformations.
+
+\item An expected property, but one worth stressing, is that if we start from a one-parameter group of transformations $\{\Psi_s\}$ and consider its generator $\xi$, the latter turns out to be a complete field, and the one-parameter group that we generate by means of its integral curves coincides with the original one-parameter group $\{\Psi_s\}$.
+
+\item A fundamental property of local one-parameter groups of transformations is that they provide an alternative definition of the Lie derivative.
+
+\item Let $T$ be a covariant field and $\xi$ a vector field on a manifold $M$. The following identity holds
+\[
+  (\mathcal L_\xi T)|_p=\lim_{s\to0}\frac{\Psi^\star_s(T)|_p-T|_p}{s}
+\]
+where $\{\Psi_t\}$ is the local one-parameter group generated by $\xi$.
+
+\item There is also an analogous identity for contravariant, or general, fields.
+
+\item We can now define a one-parameter group of isometries.
+\end{points}
+
+\textbf{Definition 3.} \emph{Let $(M,g)$ be a pseudo-Riemannian manifold. A continuous isometry or \textbf{one-parameter group of isometries} is a one-parameter group of transformations $\{\Phi_s\}$ such that $\Phi_s$ is an isometry of $g$ for every $s$.}
+
+\begin{points}
+\item If $\xi$ is the generator of a one-parameter group of isometries, then we have
+\[
+  \mathcal L_\xi g=\lim_{s\to0}\frac{\Psi^\star_s(g)|_p-g|_p}{s}=\lim_{s\to0}\frac{g|_p-g|_p}{s}=0 .
+\]
+
+\item A vector field $\xi$ satisfying the equation $\mathcal L_\xi g=0$ is called a \textbf{Killing field}.
+
+\item This equation can be written in an alternative way, as follows: recall that, if a connection has no torsion, the explicit expression of the Lie derivative can be written both with partial derivatives and with covariant derivatives. Therefore, for the Levi-Civita derivative $\nabla$ of the metric $g$ we have
+\begin{align*}
+  0=(\mathcal L_\xi g)_{\alpha\beta}&=\xi^\mu\partial_\mu g_{\alpha\beta}+g_{\alpha\mu}\partial_\beta\xi^\mu+g_{\mu\beta}\partial_\alpha\xi^\mu=\\
+  &=\xi^\mu\nabla_\mu g_{\alpha\beta}+g_{\alpha\mu}\nabla_\beta\xi^\mu+g_{\mu\beta}\nabla_\alpha\xi^\mu=\nabla_\beta(g_{\alpha\mu}\xi^\mu)+\nabla_\alpha(g_{\mu\beta}\xi^\mu)\\
+  &=\nabla_\alpha\xi_\beta+\nabla_\beta\xi_\alpha .
+\end{align*}
+
+\item The equation $\nabla_\alpha\xi_\beta+\nabla_\beta\xi_\alpha=0$ is called the \textbf{Killing equation}, and its solutions are the Killing vectors.
+
+\item Given a Killing vector $\xi$, the local one-parameter group that it generates satisfies the property $\Psi^\star_s(g)=g$ and therefore defines a local one-parameter group of isometries.
+
+\item Killing vectors allow us to impose geometrically the condition that a certain metric is constant along a certain direction (the one defined by the field).
+
+\item When the vector field is timelike (i.e.\ $g(\xi,\xi)<0$), its integral curves are timelike and the parameter along each integral curve measures time (not necessarily proper time) along that curve. Therefore, a timelike vector field carries with it a way of measuring time. If the field is Killing, the metric is invariant with respect to that time.
+
+\item This allows us to translate the physical condition of ``time independence'' into a geometric condition that, therefore, makes sense in general relativity.
+\end{points}
+
+\textbf{Definition 4.} \emph{A space-time $(M,g)$ is called \textbf{``time-independent''} in an open set $U\subset M$ if there exists a Killing field $\xi$ on $M$ that is timelike in $U$ (the field $\xi$ is called a \textbf{stationary Killing field} in $U$).}
+
+\begin{points}
+\item We do not impose that $\xi$ be timelike everywhere, because it may happen that $\xi$ becomes spacelike (or null) in other regions of space-time.
+
+\item To convince ourselves that this definition adequately captures the condition of ``time independence'', note that in $U$ the field is timelike. Since it does not vanish at any point, there exist local coordinates $\{t,y^i\}$ around each point $p\in U$ in which $\xi=\partial_t$.
+
+\item If we write the metric in these coordinates, the condition $\mathcal L_\xi g=0$ takes the form (using $\xi^\mu=\delta^\mu_t$):
+\[
+  (\mathcal L_\xi g)_{\alpha\beta}=\xi^\mu\partial_\mu g_{\alpha\beta}+g_{\alpha\mu}\partial_\beta\xi^\mu+g_{\mu\beta}\partial_\alpha\xi^\mu=\delta^\mu_t\partial_\mu g_{\alpha\beta}+g_{\alpha\mu}\partial_\beta\delta^\mu_t+g_{\mu\beta}\partial_\alpha\delta^\mu_t=\partial_tg_{\alpha\beta}=0
+\]
+and the metric does not depend on the coordinate $t$.
+
+\item Since $\xi$ is timelike in $U$, in this open set $\xi$ defines a privileged observer from a physical point of view.
+
+\item Suppose that $\xi$ points towards the future (otherwise we take $-\xi$ instead of $\xi$). To define the corresponding unit vector $u$, we define $\lambda:=-g(\xi,\xi)$, which is positive in $U$ and which we call the \textbf{squared norm} of the vector $\xi$. The field
+\[
+  u:=\frac{c}{\sqrt\lambda}\xi
+\]
+is normalised (i.e.\ it satisfies $g(u,u)=-c^2$) and is future-directed.
+
+\item The spatial metric of this observer is
+\[
+  h_{\alpha\beta}=g_{\alpha\beta}+\frac{1}{c^2}u_\alpha u_\beta=g_{\alpha\beta}+\frac1\lambda\xi_\alpha\xi_\beta .
+\]
+
+\item In adapted coordinates $\{x^\alpha\}=\{c\,t,x^i\}$, in which $\xi=\partial_{x^0}=\frac1c\partial_t$, we have $g_{00}=g(\partial_{x^0},\partial_{x^0})=g(\xi,\xi)=-\lambda$, and the metric takes the form
+\begin{align*}
+  ds^2&=-\lambda(x^i)(dx^0)^2+2g_{0i}(x^j)dt\,dx^i+g_{ij}(x^l)dx^idx^j\\
+  &=-c^2\lambda(x^i)dt^2+2g_{0i}(x^j)dt\,dx^i+g_{ij}(x^l)dx^idx^j .
+\end{align*}
+
+\item In general $g_{0i}\neq0$, so that the observer defined by $\xi$ does not admit spaces of simultaneity.
+
+\item In any physical theory a stationary situation is one in which the relevant physical quantities do not depend on time, but this does not mean that there are no motions. A good example is a fluid. The particles of the fluid can be in motion and the configuration can still be stationary, in the sense that the velocity field does not depend on time at any point.
+
+\item A totally quiet fluid is a particular case of a stationary fluid and is naturally a much more restrictive situation. These configurations are called \textbf{static}.
+
+\item Another example is a star rotating with constant angular velocity. This is a stationary situation, whereas if the star does not rotate at all we have a static situation.
+
+\item We want to distinguish between both situations in general relativity. For this we must ask what essentially distinguishes a static physical situation from a stationary one.
+
+\item The fundamental distinction lies in the fact that, in a stationary situation, if we reverse the direction of time (i.e.\ we observe the system evolving towards the past) the evolution turns out to be different. On the other hand, in the static case, since nothing moves, the evolution towards the future is identical to that towards the past.
+
+\item We want to turn this physical idea into a geometric condition, so as to be able to impose it in the case of gravitational fields in general relativity.
+
+\item We first give the definition, and then we see that it does indeed capture this idea satisfactorily.
+\end{points}
+
+\textbf{Definition 5.} \emph{A space-time $(M,g)$ is called \textbf{static} in an open set $U\subset M$ if it is time-independent in $U$ and the stationary Killing vector $\xi$ is integrable, i.e.\ it satisfies
+\[
+  \xi_\flat\wedge d\xi_\flat=0
+\]
+(the field $\xi$ is called \textbf{static} in $U$).}
+
+\begin{points}
+\item We know that for an integrable timelike field there exists an adapted coordinate system $\{x^\alpha\}=\{ct,x^i\}$ in which $\xi=\partial_{x^0}$ and the metric takes the form
+\[
+  ds^2=-g_{00}(dx^0)^2+g_{ij}(x^l)dx^idx^j
+\]
+i.e.\ without a cross term $g_{0i}$.
+
+\item Note that the vector $\xi$ is perpendicular to the spaces $t=\text{const}$ (since $\partial_{x^i}$ is a basis of tangent vectors to this space and its scalar product with $\xi=\partial_t$ vanishes).
+
+\item The spaces $t=\text{const}$ are hypersurfaces, i.e.\ sets of points of $M$ which themselves have the structure of a differentiable manifold of dimension $n-1$.
+
+\item If, besides being integrable, the field $\xi$ is a Killing field, then the metric takes the form
+\[
+  ds^2=-c^2\lambda(x^i)dt^2+g_{ij}(x^l)dx^idx^j .
+\]
+
+\item We can now consider this metric evolving towards the past and study whether the metric turns out to be the same or is modified with respect to its evolution towards the future.
+
+\item For this we simply have to exchange $t$ for $-t$. The new metric is
+\[
+  (ds^2)'=-c^2\lambda(x^i)(-dt)^2+g_{ij}(x^l)dx^idx^j=-c^2\lambda(x^i)dt^2+g_{ij}(x^l)dx^idx^j
+\]
+which is identical to the previous one. Note that if the term $g_{0i}$ did not vanish, this property would no longer be true. Therefore the integrability condition of the Killing field adequately captures the physical notion of staticity.
+\end{points}
+
+\section{Killing fields and conserved quantities}
+
+\begin{points}
+\item To each Killing field $\xi$ in a space-time $(M,g)$ we can assign a constant of motion along geodesic trajectories. This property turns out to be very useful for integrating those equations. However, it is worth stressing that Killing fields are rare. A metric $g$ will typically not admit any Killing field (except the trivial one, $\xi=0$).
+
+\item Suppose that we have a Killing field $\xi$ and let us consider an affinely parametrised geodesic $\gamma(s)$, i.e.\ one whose tangent field $X:=\dot\gamma$ satisfies
+\[
+  X^\alpha\nabla_\alpha X^\beta=0 .
+\]
+
+\item An immediate consequence of this equation is that the squared modulus of $X$ is constant along the curve:
+\[
+  X^\alpha\nabla_\alpha(X^\mu X_\mu)=2(X^\alpha\nabla_\alpha X^\mu)X_\mu=0
+\]
+i.e.\ $g(X,X)=a$ is constant along $\gamma(s)$. We are not assuming any sign for $a$, so that the geodesic can be timelike ($a<0$), null ($a=0$) or spacelike ($a>0$).
+
+\item Note that $a$ provides a constant of motion. It is a first integral that it is always convenient to take into account when integrating the geodesic equations. This constant exists in any space-time, regardless of whether it admits Killing vectors or not.
+
+\item When we also have a Killing vector $\xi$, the scalar product $g(\xi,X)$ is also a constant of motion along the geodesics
+\[
+  X^\alpha\nabla_\alpha(X^\mu\xi_\mu)=(X^\alpha\nabla_\alpha X^\mu)\xi_\mu+X^\alpha X^\mu\nabla_\alpha\xi_\mu=\frac12X^\alpha X^\mu\left(\nabla_\alpha\xi_\mu+\nabla_\mu\xi_\alpha\right)=0
+\]
+where in the last equality we have used the Killing equation.
+
+\item An interesting example, which will turn out to be useful later, consists in studying causal geodesics in static space-times. We normalise the tangent field to the geodesic (which we denote by $u$) by $g(u,u)=-\kappa$, with $\kappa=0$ in the null case and $\kappa=1$ in the timelike case, and we use coordinates $\{x^0,x^i\}=\{c\,t,x^i\}$ adapted to the Killing $\xi$, so that $\xi=\partial_{x^0}$ and
+\[
+  ds^2=-\lambda(x^i)(dx^0)^2+g_{ij}(x^l)dx^idx^j .
+\]
+
+\item The affine parameter along the geodesic will be denoted by $\tau$ (when $\kappa=1$ this parameter is the proper time). The geodesic is a curve $x^\alpha(\tau)$, and we denote its tangent field by $u^\alpha=\frac{dx^\alpha(\tau)}{d\tau}$.
+
+\item The first integral associated with the Killing is
+\[
+  -E:=g(\xi,u)=g(\partial_{x^0},u^\alpha\partial_{x^\alpha})=u^0g_{00}=-\lambda\frac{dx^0}{d\tau}=-c\lambda\frac{dt}{d\tau}
+\]
+
+\item If both the field $\xi$ and $u$ are future-directed, we have $\frac{dt}{d\tau}>0$, and the constant of motion $E$ is necessarily positive.
+
+\item This property establishes that we can use $t$ instead of $\tau$ to parametrise the curve. The change of parameter satisfies
+\[
+  \frac{d\tau}{dt}=\frac{c\lambda}{E} .
+\]
+
+\item Note that the condition that the vector $u^\alpha=\frac{dx^\alpha}{d\tau}$ be normalised is
+\begin{align*}
+  -\lambda\left(\frac{dx^0}{d\tau}\right)^2+g_{ij}\frac{dx^i}{d\tau}\frac{dx^j}{d\tau}=-c^2\qquad&\Longleftrightarrow\qquad\left(-\lambda c^2+g_{ij}\frac{dx^i}{dt}\frac{dx^j}{dt}\right)\left(\frac{dt}{d\tau}\right)^2=-c^2\\
+  \Longleftrightarrow\qquad\lambda c^2-g_{ij}\frac{dx^i}{dt}\frac{dx^j}{dt}=c^2\left(\frac{d\tau}{dt}\right)^2&=\frac{c^4\lambda^2}{E^2}
+\end{align*}
+
+\item The action integral for a free massive particle is $S=\int\sqrt{-g_{\alpha\beta}\frac{dx^\alpha}{d\lambda}\frac{dx^\beta}{d\lambda}}\,d\lambda$. Since it is invariant under reparametrisation, we can use $t$ as the parameter and write
+\[
+  S=\int\sqrt{c^2\lambda-g_{ij}\dot x^i\dot x^j}\,dt
+\]
+where the dot means derivative with respect to $t$.
+
+\item To obtain the Euler--Lagrange equations we compute
+\begin{align*}
+  \frac{\partial L}{\partial\dot x^i}&=-\frac{g_{ij}\dot x^j}{\sqrt{c^2\lambda-g_{ij}\dot x^i\dot x^j}}=-\frac{Eg_{ij}\dot x^j}{c^2\lambda},\\
+  \frac{\partial L}{\partial x^i}&=\frac{1}{2\sqrt{c^2\lambda-g_{ij}\dot x^i\dot x^j}}\left(c^2\partial_i\lambda-2\partial_ig_{jl}\dot x^j\dot x^l\right)=\frac{E}{2c^2\lambda}\left(c^2\partial_i\lambda-2\partial_ig_{jl}\dot x^j\dot x^l\right)
+\end{align*}
+and the Euler--Lagrange equations are
+\[
+  \frac{d}{dt}\left(-\frac{Eg_{ij}\dot x^j}{c^2\lambda}\right)=\frac{E}{c^2\lambda}\left(\frac12c^2\partial_i\lambda-\partial_ig_{jl}\dot x^j\dot x^l\right)
+\]
+which can immediately be rewritten as
+\[
+  \frac{d^2x^j}{dt^2}-\frac{\partial_i\lambda}{\lambda}\frac{dx^i}{dt}\frac{dx^j}{dt}+\frac{c^2}{2}g^{ij}\partial_i\lambda+{}^3\Gamma^j_{il}\frac{dx^i}{dt}\frac{dx^l}{dt}=0
+\]
+where ${}^3\Gamma^i_{jl}$ are the Christoffel symbols of the three-dimensional metric $g_{ij}$.
+
+\item This equation takes the form of a Newton equation and allows us to obtain the Newtonian limit of general relativity (or, more generally, of any metric theory of gravity).
+\end{points}
+
+\begin{carroll}[: a first look at the Newtonian limit]
+Consider a static, weak field and slowly moving particles, $|\dot x^i|\ll c$. Then the terms quadratic in the velocities in the previous equation are negligible, and only the term $\frac{c^2}{2}g^{ij}\partial_i\lambda$ survives. With $g_{ij}\simeq\delta_{ij}$ and writing $\lambda=1+\frac{2\Phi}{c^2}$ (i.e.\ $g_{tt}=-c^2\lambda\simeq-(c^2+2\Phi)$),
+\[
+  \frac{d^2x^j}{dt^2}\simeq-\frac{c^2}{2}\partial_j\left(1+\frac{2\Phi}{c^2}\right)=-\partial_j\Phi ,
+\]
+which is Newton's equation of motion in a gravitational potential $\Phi$. In a static weak field, the Newtonian potential is therefore encoded in the time--time component of the metric, $g_{00}\simeq-\left(1+\frac{2\Phi}{c^2}\right)$. Gravity in the Newtonian limit is, to leading order, the curvature of \emph{time}: clocks at lower potential run slower, $d\tau=\sqrt{\lambda}\,dt\simeq(1+\Phi/c^2)\,dt$, which reproduces the gravitational redshift of Chapter~2.
+\end{carroll}
 
