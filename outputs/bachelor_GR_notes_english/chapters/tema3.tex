@@ -370,7 +370,7 @@ The components $\Omega_{\alpha\beta}$ satisfy $\Omega_{\alpha\beta}=-\Omega_{\be
 \item Since the indices $\alpha$ and $\beta$ are dummy indices we can write
 \begin{align*}
   \Omega=\Omega_{\alpha\beta}\,dx^\alpha\otimes dx^\beta&=\frac12\left(\Omega_{\alpha\beta}\,dx^\alpha\otimes dx^\beta+\Omega_{\alpha\beta}\,dx^\alpha\otimes dx^\beta\right)\\
-  &=\frac12\left(\Omega_{\alpha\beta}\,dx^\alpha\otimes dx^\beta+\Omega_{\beta\alpha}\,dx^\beta\otimes dx^\alpha\right)=\frac12\left(\Omega_{\alpha\beta}\,dx^\alpha\otimes dx^\beta-\Omega_{\alpha\beta}\,dx^\beta\otimes dx^\alpha\right)\\
+  &=\frac12\left(\Omega_{\alpha\beta}\,dx^\alpha\otimes dx^\beta+\Omega_{\beta\alpha}\,dx^\beta\otimes dx^\alpha\right)\\&=\frac12\left(\Omega_{\alpha\beta}\,dx^\alpha\otimes dx^\beta-\Omega_{\alpha\beta}\,dx^\beta\otimes dx^\alpha\right)\\
   &=\frac12\Omega_{\alpha\beta}\left(dx^\alpha\otimes dx^\beta-dx^\beta\otimes dx^\alpha\right).
 \end{align*}
 
@@ -1130,13 +1130,13 @@ where in the last equality we have used the symmetry of the partial derivatives 
   R(X,Y)Z+R(Y,Z)X+R(Z,X)Y&=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\\
   &\quad+\nabla_Y\nabla_ZX-\nabla_Z\nabla_YX-\nabla_{[Y,Z]}X\\
   &\quad+\nabla_Z\nabla_XY-\nabla_X\nabla_ZY-\nabla_{[Z,X]}Y\\
-  &=\nabla_X\left(\nabla_YZ-\nabla_ZY\right)+\nabla_Y\left(\nabla_ZX-\nabla_XZ\right)+\nabla_Z\left(\nabla_XY-\nabla_YX\right)\\
+  &=\nabla_X\left(\nabla_YZ-\nabla_ZY\right)+\nabla_Y\left(\nabla_ZX-\nabla_XZ\right)\\&\quad+\nabla_Z\left(\nabla_XY-\nabla_YX\right)\\
   &\quad-\nabla_{[X,Y]}Z-\nabla_{[Y,Z]}X-\nabla_{[Z,X]}Y.
 \end{align*}
 
 \item We use that the connection has no torsion, so that $\nabla_XY-\nabla_YX=[X,Y]$, and we obtain
 \begin{align*}
-  R(X,Y)Z+R(Y,Z)X+R(Z,X)Y&=\nabla_X[Y,Z]+\nabla_Y[Z,X]+\nabla_Z[X,Y]-\nabla_{[X,Y]}Z-\nabla_{[Y,Z]}X-\nabla_{[Z,X]}Y\\
+  R(X,Y)Z+R(Y,Z)X+R(Z,X)Y&=\nabla_X[Y,Z]+\nabla_Y[Z,X]+\nabla_Z[X,Y]\\&\quad-\nabla_{[X,Y]}Z-\nabla_{[Y,Z]}X-\nabla_{[Z,X]}Y\\
   &=[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0
 \end{align*}
 where in the second equality we have used again that the connection has no torsion, and in the last equality we have used the Jacobi identity.
@@ -1160,15 +1160,17 @@ where in the second equality we have used again that the connection has no torsi
 
 \item If we add three copies of this equation, after permuting the indices as they appear in the expression of the second Bianchi identity, we obtain
 \begin{align*}
-  \left(\nabla_\gamma R^\alpha{}_{\beta\mu\nu}+\nabla_\mu R^\alpha{}_{\beta\nu\gamma}+\nabla_\nu R^\alpha{}_{\beta\gamma\mu}\right)V^\beta&=\nabla_\gamma\nabla_\mu\nabla_\nu V^\alpha-\nabla_\gamma\nabla_\nu\nabla_\mu V^\alpha+\nabla_\mu\nabla_\nu\nabla_\gamma V^\alpha-\nabla_\mu\nabla_\gamma\nabla_\nu V^\alpha\\
-  &\quad+\nabla_\nu\nabla_\gamma\nabla_\mu V^\alpha-\nabla_\nu\nabla_\mu\nabla_\gamma V^\alpha-R^\alpha{}_{\beta\mu\nu}\nabla_\gamma V^\beta-R^\alpha{}_{\beta\nu\gamma}\nabla_\mu V^\beta-R^\alpha{}_{\beta\gamma\mu}\nabla_\nu V^\beta
+  &\left(\nabla_\gamma R^\alpha{}_{\beta\mu\nu}+\nabla_\mu R^\alpha{}_{\beta\nu\gamma}+\nabla_\nu R^\alpha{}_{\beta\gamma\mu}\right)V^\beta\\
+  &\quad=\nabla_\gamma\nabla_\mu\nabla_\nu V^\alpha-\nabla_\gamma\nabla_\nu\nabla_\mu V^\alpha+\nabla_\mu\nabla_\nu\nabla_\gamma V^\alpha-\nabla_\mu\nabla_\gamma\nabla_\nu V^\alpha+\nabla_\nu\nabla_\gamma\nabla_\mu V^\alpha-\nabla_\nu\nabla_\mu\nabla_\gamma V^\alpha\\
+  &\qquad-R^\alpha{}_{\beta\mu\nu}\nabla_\gamma V^\beta-R^\alpha{}_{\beta\nu\gamma}\nabla_\mu V^\beta-R^\alpha{}_{\beta\gamma\mu}\nabla_\nu V^\beta
 \end{align*}
 
 \item We now use the Ricci identity applied to $\nabla_\mu V^\alpha$, $\nabla_\nu V^\alpha$ and $\nabla_\gamma V^\alpha$ and obtain
 \begin{align*}
-  \left(\nabla_\gamma R^\alpha{}_{\beta\mu\nu}+\nabla_\mu R^\alpha{}_{\beta\nu\gamma}+\nabla_\nu R^\alpha{}_{\beta\gamma\mu}\right)V^\beta&=R^\alpha{}_{\rho\gamma\mu}\nabla_\nu V^\rho-R^\rho{}_{\nu\gamma\mu}\nabla_\rho V^\alpha+R^\alpha{}_{\rho\mu\nu}\nabla_\gamma V^\rho-R^\rho{}_{\gamma\mu\nu}\nabla_\rho V^\alpha\\
-  &\quad+R^\alpha{}_{\rho\nu\gamma}\nabla_\mu V^\rho-R^\rho{}_{\mu\nu\gamma}\nabla_\rho V^\alpha-\left(R^\alpha{}_{\rho\mu\nu}\nabla_\gamma V^\rho+R^\alpha{}_{\rho\nu\gamma}\nabla_\mu V^\rho+R^\alpha{}_{\rho\gamma\mu}\nabla_\nu V^\rho\right)=\\
-  &=-\left(R^\rho{}_{\nu\gamma\mu}+R^\rho{}_{\gamma\mu\nu}+R^\rho{}_{\mu\nu\gamma}\right)\nabla_\rho V^\alpha=0
+  &\left(\nabla_\gamma R^\alpha{}_{\beta\mu\nu}+\nabla_\mu R^\alpha{}_{\beta\nu\gamma}+\nabla_\nu R^\alpha{}_{\beta\gamma\mu}\right)V^\beta\\
+  &\quad=R^\alpha{}_{\rho\gamma\mu}\nabla_\nu V^\rho-R^\rho{}_{\nu\gamma\mu}\nabla_\rho V^\alpha+R^\alpha{}_{\rho\mu\nu}\nabla_\gamma V^\rho-R^\rho{}_{\gamma\mu\nu}\nabla_\rho V^\alpha+R^\alpha{}_{\rho\nu\gamma}\nabla_\mu V^\rho-R^\rho{}_{\mu\nu\gamma}\nabla_\rho V^\alpha\\
+  &\qquad-\left(R^\alpha{}_{\rho\mu\nu}\nabla_\gamma V^\rho+R^\alpha{}_{\rho\nu\gamma}\nabla_\mu V^\rho+R^\alpha{}_{\rho\gamma\mu}\nabla_\nu V^\rho\right)\\
+  &\quad=-\left(R^\rho{}_{\nu\gamma\mu}+R^\rho{}_{\gamma\mu\nu}+R^\rho{}_{\mu\nu\gamma}\right)\nabla_\rho V^\alpha=0
 \end{align*}
 where in the last equality we have used the first Bianchi identity. Since $V^\beta$ is arbitrary, we conclude the validity of
 \[

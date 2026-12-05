@@ -1,1 +1,827 @@
+\chapter{Schwarzschild geometry}
+
+\begin{points}
+\item In any physical theory, spherically symmetric solutions are particularly relevant. In Newtonian gravitation, for example, the most general spherically symmetric gravitational potential outside the sources is given by
+\[
+  \Phi=-\frac{GM}{r}
+\]
+where $M$ is the mass and $r$ the distance to the centre. The uniqueness of this solution is a consequence of the divergence theorem.
+
+\item We want to find the most general solution of Einstein's equations outside the sources (i.e.\ in vacuum, and assuming that the cosmological constant vanishes) with spherical symmetry.
+
+\item We must first know how to impose the condition that a space-time has spherical symmetry.
+
+\item Suppose that we have a group $G$ acting on a Riemannian manifold $(M,g)$ as a group of isometries. In other words, we assume that there exists a map
+\begin{align*}
+  \Psi:G\times M&\longrightarrow M\\
+  (a,p)&\longrightarrow\Psi(a,p):=\Psi_a(p)
+\end{align*}
+such that (i) for every $a\in G$, $\Psi_a$ is a diffeomorphism of $M$, (ii) for every $a_1,a_2\in G$ we have $\Psi_{a_1}\cdot\Psi_{a_2}=\Psi_{a_1\cdot a_2}$, where $a_1\cdot a_2$ denotes the product of the group $G$, and (iii) $\Psi_a$ is an isometry of $(M,g)$, i.e.\ $\Psi^\star_a(g)=g$.
+
+\item If we only have conditions (i) and (ii), we say that $G$ acts on $M$ as a group of transformations.
+
+\item We define the \textbf{orbit} of the group at the point $p\in M$ as the following set of points
+\[
+  \mathcal O_p:=\{q\in M;\ \text{there exists }a\in G\text{ such that }\Psi_a(p)=q\}
+\]
+
+\item The orbit is the set of points of the manifold obtained by transforming $p$ by all the isometries associated with $G$.
+
+\item For example, if we have a one-parameter group of isometries with associated Killing field $\xi$, the orbit of the group at $p$ is the integral curve of $\xi$ passing through $p$.
+
+\item We can now define spherical symmetry.
+\end{points}
+
+\textbf{Definition 1.} \emph{A space-time $(M,g)$ of $n$ dimensions has spherical symmetry if the group $SO(n-1)$ acts on the manifold as a group of isometries and the orbits of the group at each point are spacelike submanifolds of dimension $n-2$, or isolated points.}
+
+\begin{points}
+\item To understand the definition, we must clarify what the group $SO(n-1)$ is and what the concept of ``submanifold'' and of being ``spacelike'' mean.
+
+\item The group $SO(n-1)$ is the group of square matrices with $n-1$ rows (and columns) with real coefficients satisfying the property
+\[
+  RR^T=\mathrm{Id}_{n-1}
+\]
+where $T$ denotes the transpose (and with $\det R=1$). It is immediate to check that this set forms a group with the product defined by matrix multiplication. Its relation with rotations of space comes from the fact that, if we act with it on a position vector $x$ in Euclidean space $g=\delta_{ij}dx^idx^j$, we obtain a vector $R(x)$ with the same modulus as $x$.
+
+\item A submanifold of a differentiable manifold is a subset $N$ of $M$ with the following properties:
+\end{points}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $N$ has the structure of a differentiable manifold.
+\item The map $i:N\longrightarrow M$ defined by $i(p)=p$ (called the \textbf{inclusion}) is a differentiable map.
+\item Any open set of $N$ can be obtained as the preimage of an open set of $M$.
+\end{enumerate}
+\begin{points}
+\item Since $N$ has the structure of a differentiable manifold, it admits a tangent space at each point, $T_pN$. This tangent space can be seen as a subset of the tangent space $T_pM$ of the whole manifold (also called the ``ambient manifold''). A submanifold is called \textbf{spacelike} if
+\[
+  g(X,X)>0\text{ for every }X\in T_pN\subset T_pM\text{ and every }p\in N\subset M
+\]
+
+\item The metric $g$ restricted to $T_pN$ is known as the \textbf{induced metric} on the submanifold.
+
+\item An example of submanifold is the hyperplane $z=0$ or the sphere $x^2+y^2+z^2=1$ in $\R^3$.
+
+\item An example of a subset satisfying (i) and (ii) but not (iii) is the curve $(\cos t,\sin t)$ with $t\in(0,2\pi)$ joined to the line $\{(1,t)\}$ with $t<0$. The submanifold is diffeomorphic to $(-\infty,2\pi)$, but the open set $(-\epsilon,\epsilon)$ cannot be obtained as the preimage of an open set of $\R^2$ (why?)
+
+\item Note that $SO(n-1)$ acts on $\R^{n-1}$ and its orbits are either spheres centred at the origin or the origin itself. The spheres are submanifolds of dimension $n-2$ in $\R^{n-1}$.
+
+\item The definition of spherical symmetry in a space-time captures these fundamental properties of the action of $SO(n-1)$ on $\R^{n-1}$ with the Euclidean metric.
+
+\item To avoid the difficulty of the gauge freedom under diffeomorphisms in the metric $g$, we must try to fix the coordinates beforehand as far as possible.
+
+\item In the spherically symmetric case, through each point $p\in M$ we have a submanifold of dimension $n-2$, which is the orbit of the group $SO(n-1)$ (the only exception are the points that remain fixed under the group of isometries, i.e.\ the centre of symmetry of the spherical symmetry).
+
+\item To fix ideas we shall assume from now on that $n=4$, although essentially everything that follows can be adapted to arbitrary dimension.
+
+\item Since the orbits of the group are two-dimensional and space-time has dimension four, we have a two-parameter family of orbits.
+
+\item We choose two functions $T,R$ on $M$ with the property that each orbit corresponds exactly to the set of points defined by $T=\text{const}$ and $R=\text{const}$. We denote these surfaces by $S_{T,R}$.
+
+\item The manifold $S_{T,R}$ endowed with the induced metric $g|_{S_{T,R}}$ is a positive-definite, two-dimensional Riemannian manifold, invariant under the isometry group $SO(3)$.
+
+\item A result of differential geometry that we shall not prove is that, under these circumstances, the metric must be proportional (with a constant) to the metric of the unit sphere, i.e.
+\[
+  ds^2|_{\mathbb S^2}=d\theta^2+\sin^2\theta d\phi^2
+\]
+
+\item Therefore the induced metric on $S_{T,R}$ must be
+\[
+  ds^2|_{S_{T,R}}=Y^2(T,R)\left(d\theta^2+\sin^2\theta d\phi^2\right).
+\]
+The function $Y$ may depend on $T$ and $R$ because the proportionality constant with the spherical metric may be different on each orbit.
+
+\item One can show that $\{T,R,\theta,\phi\}$ constitute a coordinate system on $M$ and that the space-time metric must take the form
+\[
+  ds^2=g_{AB}(x^C)dx^Adx^B+Y^2(T,R)\left(d\theta^2+\sin^2\theta d\phi^2\right)
+\]
+where $A,B,C=0,1$ and $x^A=T,R$. The two-dimensional metric $g_{AB}dx^Adx^B$ must be Lorentzian for the complete space-time metric to have Lorentzian signature.
+
+\item We denote by $D$ the Levi-Civita connection associated with $g_{AB}$.
+
+\item We have partially fixed the coordinates, but we still have the freedom to redefine $x^A=x^A(x^{B'})$ arbitrarily. This transformation corresponds to changing the labels of each of the surfaces $S_{T,R}$.
+
+\item We can exploit this additional freedom to simplify the metric. For this we must distinguish three cases.
+\end{points}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $(D_AY)D^AY=0$ in a domain
+\item $(D_AY)D^AY<0$ in a domain
+\item $(D_AY)D^AY>0$ in a domain (the indices $A,B$ are lowered and raised with $g_{AB}$ and its inverse).
+\end{enumerate}
+\begin{points}
+\item We are interested in solving Einstein's vacuum equations $R_{\alpha\beta}=0$. One can show that in case (i) there are no solutions of these equations.
+
+\item For cases (ii) and (iii), $Y$ necessarily has a non-vanishing gradient and can therefore be chosen as a coordinate, which we call $r$, i.e.\ $Y=r$.
+
+\item The two-dimensional metric can therefore be written as ($\{x^A=T,r\}$)
+\[
+  g_{AB}dx^Adx^B=A(dT+Cdr)^2+Bdr^2
+\]
+where $A,B,C$ are functions of $T,r$. We still have the freedom to change the coordinate $T$ by $T(t,r)$, with the only restriction that $\frac{\partial T}{\partial t}\neq0$.
+
+\item It is worth stressing that we are not assuming any specific sign for $A$ or $B$. The only condition they must satisfy is that $AB<0$, for the signature of the metric to be Lorentzian (in particular, neither of the two functions can vanish anywhere).
+
+\item This fact means, in particular, that we cannot and must not interpret $T$ as a measurement of time. The meaning of the coordinates is always imposed by the metric itself. The names of the coordinates have no intrinsic meaning.
+
+\item Under the change $T(t,r)$, the one-form $dT+Cdr$ transforms into
+\[
+  dT+Cdr=\frac{\partial T}{\partial t}dt+\frac{\partial T}{\partial r}dr+Cdr
+\]
+so that we can choose $T(t,r)$ satisfying the equation $\frac{\partial T}{\partial r}+C=0$. In the new coordinates the metric is (redefining $A\left(\frac{\partial T}{\partial t}\right)^2\to A$)
+\[
+  g_{AB}dx^Adx^B=Adt^2+Bdr^2
+\]
+and the space-time metric is
+\[
+  ds^2=Adt^2+Bdr^2+r^2\left(d\theta^2+\sin^2\theta d\phi^2\right).
+\]
+
+\item Note that the coordinate $r$ has an intrinsic geometric meaning, since the area of the two-dimensional surfaces $S_{t,r}$ is $4\pi r^2$. This coordinate is known as the ``areal radius'' coordinate.
+
+\item We want to obtain Einstein's equations explicitly for this metric.
+
+\item To obtain the Christoffel symbols, we write the energy Lagrangian for a particle and obtain the Euler--Lagrange equations. From these equations the Christoffel symbols can be obtained.
+
+\item The action is
+\begin{align*}
+  S=\int_a^bLds&=\int_a^b\frac12g_{\alpha\beta}(x(s))\dot x^\alpha\dot x^\beta ds\\
+  &=\int_a^b\frac12\left(A\dot t^2+B\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\dot\phi^2\right)ds
+\end{align*}
+and the Euler--Lagrange equations are
+\[
+  \frac{d}{ds}\left(\frac{\partial L}{\partial\dot x^\alpha}\right)=\frac{\partial L}{\partial x^\alpha}
+\]
+which explicitly are
+\begin{align*}
+  \frac{d}{ds}\left(A\dot t\right)&=\frac12\left(A_{,t}\dot t^2+B_{,t}\dot r^2\right)\\
+  \frac{d}{ds}\left(B\dot r\right)&=\frac12\left(A_{,r}\dot t^2+B_{,r}\dot r^2+2r\dot\theta^2+2r\sin^2\theta\dot\phi^2\right)\\
+  \frac{d}{ds}\left(r^2\dot\theta\right)&=\frac12\left(2r^2\sin\theta\cos\theta\dot\phi^2\right)\\
+  \frac{d}{ds}\left(r^2\sin^2\theta\dot\phi\right)&=0
+\end{align*}
+
+\item We expand the derivatives with respect to $s$ in the first terms and isolate the second derivatives
+\begin{align*}
+  \ddot t&=\frac12\left(-\frac{A_{,t}}{A}\dot t^2-2\frac{A_{,r}}{A}\dot t\dot r+\frac{B_{,t}}{A}\dot r^2\right)\\
+  \ddot r&=\frac12\left(\frac{A_{,r}}{B}\dot t^2-2\frac{B_{,t}}{B}\dot t\dot r-\frac{B_{,r}}{B}\dot r^2+\frac{2r}{B}\dot\theta^2+\frac{2r\sin^2\theta}{B}\dot\phi^2\right)\\
+  \ddot\theta&=\sin\theta\cos\theta\dot\phi^2-\frac2r\dot r\dot\theta\\
+  \ddot\phi&=-\frac2r\dot r\dot\phi-\frac{2\cos\theta}{\sin\theta}\dot\theta\dot\phi
+\end{align*}
+
+\item Comparing with $\ddot x^\alpha=-\Gamma^\alpha_{\mu\nu}\dot x^\mu\dot x^\nu$ we obtain
+\begin{gather*}
+  \Gamma^t_{tt}=\frac{A_{,t}}{2A},\qquad\Gamma^t_{tr}=\Gamma^t_{rt}=\frac{A_{,r}}{2A},\qquad\Gamma^t_{rr}=-\frac{B_{,t}}{2A},\\
+  \Gamma^r_{tt}=-\frac{A_{,r}}{2B},\qquad\Gamma^r_{tr}=\Gamma^r_{rt}=\frac{B_{,t}}{2B},\qquad\Gamma^r_{rr}=\frac{B_{,r}}{2B},\qquad\Gamma^r_{\theta\theta}=-\frac rB,\qquad\Gamma^r_{\phi\phi}=-\frac{r\sin^2\theta}{B}\\
+  \Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\frac1r,\qquad\Gamma^\theta_{\phi\phi}=-\sin\theta\cos\theta\\
+  \Gamma^\phi_{r\phi}=\Gamma^\phi_{\phi r}=\frac1r,\qquad\Gamma^\phi_{\theta\phi}=\Gamma^\phi_{\phi\theta}=\frac{\cos\theta}{\sin\theta}
+\end{gather*}
+and the rest are zero. Next we compute the Ricci tensor from the Riemann tensor. Contracting the expression of the Riemann tensor in terms of the Christoffel symbols we obtain the expression
+\begin{align*}
+  R_{\alpha\beta}&=\partial_\mu\Gamma^\mu_{\alpha\beta}-\partial_\beta\Gamma^\mu_{\mu\alpha}+\Gamma^\mu_{\mu\rho}\Gamma^\rho_{\alpha\beta}-\Gamma^\mu_{\rho\beta}\Gamma^\rho_{\mu\alpha}=\\
+  &=\partial_\mu\Gamma^\mu_{\alpha\beta}-\partial_\alpha\partial_\beta\left(\log\sqrt{|\det g|}\right)+\Gamma^\rho_{\alpha\beta}\partial_\rho(\log\sqrt{|\det g|})-\Gamma^\mu_{\rho\beta}\Gamma^\rho_{\mu\alpha}
+\end{align*}
+where in the second equality we have used the identity $\Gamma^\mu_{\mu\alpha}=\partial_\alpha\log\sqrt{|\det g|}$.
+
+\item Inserting the expressions of the Christoffel symbols and the expression $|\det g|=|AB|r^2\sin^2\theta$, a relatively long calculation gives the following result. The non-zero components of the Ricci tensor are
+\begin{align*}
+  R_{tt}&=AQ-\frac{A_r}{Br}\\
+  R_{rr}&=BQ+\frac{B_r}{Br}\\
+  R_{tr}&=\frac{B_t}{Br}\\
+  R_{\theta\theta}&=\frac{r}{2B}\left(\frac{B_r}{B}-\frac{A_r}{A}\right)+1-\frac1B\\
+  R_{\phi\phi}&=\sin^2\theta R_{\theta\theta}
+\end{align*}
+where $Q$ is the following combination
+\[
+  Q=-\frac12\left(\frac{B_{tt}}{AB}+\frac{A_{rr}}{BA}\right)+\frac14\left(\frac{B_t^2}{AB^2}+\frac{A_tB_t}{A^2B}+\frac{A_r^2}{BA^2}+\frac{A_rB_r}{AB^2}\right).
+\]
+
+\item Next we solve Einstein's vacuum equations. From the equation $R_{tr}=0$ we obtain that $B$ cannot depend on $t$, so that $B(r)$. The combination $\frac1AR_{tt}-\frac1BR_{rr}=0$ gives
+\[
+  \frac{1}{rB}\left(\frac{A_{,r}}{A}+\frac{B_{,r}}{B}\right)=0\qquad\Longleftrightarrow\qquad(AB)_{,r}=0
+\]
+i.e.\ $A=\frac{-h^2(t)}{B(r)}$, where $h(t)$ is an integration function (the sign comes from the condition that the product $AB$ must be negative). The metric has been simplified to
+\[
+  ds^2=-\frac{h^2(t)}{B(r)}dt^2+B(r)dr^2+r^2\left(d\theta^2+\sin^2\theta d\phi^2\right).
+\]
+Redefining the coordinate $t$ by $h(t)dt=dt'$, this metric becomes
+\[
+  ds^2=-\frac{1}{B(r)}(dt')^2+B(r)dr^2+r^2\left(d\theta^2+\sin^2\theta d\phi^2\right).
+\]
+We can drop the prime and write simply
+\[
+  ds^2=-\frac{1}{B(r)}dt^2+B(r)dr^2+r^2\left(d\theta^2+\sin^2\theta d\phi^2\right),
+\]
+i.e.\ we conclude that there exist coordinates in which $A=-1/B$.
+
+\item Note that the first conclusion we draw is that $\xi=\partial_t$ is a Killing vector. Therefore, spherically symmetric vacuum solutions always admit an additional Killing vector, besides those associated with spherical symmetry. This result is known as \textbf{Birkhoff's theorem}, and it can be generalised to other types of matter.
+
+\item In the region in which $B>0$ the metric is static.
+
+\item We can continue with the integration of the equations. Substituting $B=-\frac1A$ in $R_{\theta\theta}$ we obtain
+\[
+  rA_{,r}+1+A=0
+\]
+which is a linear equation that can be integrated immediately. We write it as
+\[
+  (1+A)_{,r}=-\frac{1+A}{r}
+\]
+whose general solution is $1+A=\frac ar$, where $a$ is an arbitrary constant. It follows that $A=-1+\frac ar$ and $B=\frac{1}{1-\frac ar}$, and the metric takes the form
+\[
+  ds^2=-\left(1-\frac ar\right)dt^2+\frac{dr^2}{1-\frac ar}+r^2\left(d\theta^2+\sin^2\theta d\phi^2\right).
+\]
+
+\item It is easy to check that under these conditions $Q$ satisfies
+\[
+  AQ-\frac{A_r}{Br}=BQ+\frac{B_r}{Br}=0
+\]
+so that all the components of the Ricci tensor vanish and this metric satisfies Einstein's vacuum equations.
+
+\item This metric is known as the \textbf{Schwarzschild metric}, and it was obtained by Karl Schwarzschild in 1916, a few months after Einstein published the definitive version of the field equations.
+
+\item This metric includes the particular case of the Minkowski metric when $a=0$.
+
+\item This metric is regular when $r\neq a$. Therefore the range of variation of the coordinates is (with $(\theta,\phi)$ the usual coordinates on the sphere)
+\begin{align*}
+  &\text{If }a<0, &&\{r>0,-\infty<t<\infty\},\\
+  &\text{If }a>0, &&\left\{\begin{array}{ll}\text{either}&\{0<r<a,-\infty<t<\infty\},\\ \text{or}&\{a<r,-\infty<t<\infty\}.\end{array}\right.
+\end{align*}
+
+\item Note that in the first and last cases $t$ is a time coordinate (i.e.\ it measures time or, equivalently, the one-form $dt$ is timelike), whereas in the case $0<r<a$ the coordinate $r$ is the timelike one.
+
+\item The dimensions of $r$ are necessarily those of distance. Moreover, in the form in which it is written, the coordinate $t$ also has dimensions of distance. If we want it to have dimensions of time, the metric must be
+\[
+  ds^2=-c^2\left(1-\frac ar\right)dt^2+\frac{dr^2}{1-\frac ar}+r^2\left(d\theta^2+\sin^2\theta d\phi^2\right).
+\]
+
+\item To interpret the parameter $a$ physically we use the Newtonian limit. We know that in this limit $g_{00}=-c^2(1+\frac{2\Phi}{c^2})$ and that $\Phi/c^2$ must be a small quantity. This happens when $r\gg a$, and in this regime $t$ is the time coordinate associated with the static Killing $\xi=\partial_t$. Therefore we must compare the spherical Newtonian potential created by a source of mass $m$ at large distances with the component $g_{tt}$ of the Schwarzschild metric. We obtain
+\[
+  1+\frac{2\Phi}{c^2}=1-\frac ar\qquad\Longleftrightarrow\qquad-\frac{2GM}{rc^2}=-\frac ar
+\]
+i.e.
+\[
+  a=\frac{2GM}{c^2}:=r_S
+\]
+This parameter is called the Schwarzschild radius, and it is directly related to the mass (energy) of the source creating the field.
+
+\item If we compute the Schwarzschild radius of the Earth we obtain $r_S(\text{Earth})=1$\,cm. Therefore the condition that $r$ be larger than $r_S$ is satisfied in the case of the gravitational field of the Earth (inside the Earth there is matter, so the solution of the gravitational field there is no longer Schwarzschild's).
+
+\item Note that, when integrating Einstein's vacuum equations with spherical symmetry, we have obtained a family of solutions that depends on a single parameter, related to the mass. This result is totally analogous to Gauss' theorem for Newtonian gravitational fields.
+
+\item Since $a$ measures mass, for physical reasons we must impose the condition $r_S>0$.
+
+\item Recall that one of the astronomical observations in the Solar System that cannot be explained by Newtonian gravitation is the precession of the perihelion of Mercury.
+
+\item The Sun is very approximately spherically symmetric, so the metric it generates outside it can be described by the Schwarzschild metric.
+
+\item To study what prediction General Relativity makes about the motion of the perihelion of Mercury, we must study the motion of the planets in the Solar System.
+
+\item Since the mass of the planets is much smaller than that of the Sun, we can consider them as test particles in the geometry generated by the gravitational field of the Sun. We must therefore analyse the geodesics of the Schwarzschild metric.
+
+\item We have already obtained the geodesic equations in a spherically symmetric metric when obtaining the Euler--Lagrange equations of the energy functional of the particle. We simply have to substitute $A=-\frac1B=-\left(1-\frac{2m}{r}\right)$, where we choose units in which $G=c=1$ (so that $r_S=2m$).
+
+\item The equation for $\ddot\theta$ has the form
+\begin{equation}
+  \ddot\theta=\sin\theta\cos\theta\dot\phi^2-\frac2r\dot r\dot\theta
+\end{equation}
+
+\item Let $p\in M$ be the initial point of the geodesic, i.e.\ $p=\gamma(s=0)$, and let $u$ be the initial tangent vector to this curve.
+
+\item This point belongs to one of the spheres $S_{t,r}$ of the spherical symmetry. We can choose the coordinates $\{\theta,\phi\}$ on $S_{t,r}$ so that the point $p$ lies on the equator and, moreover, so that the projection onto the sphere of the tangent vector $u$ points in the direction of the equator.
+
+\item In terms of $\theta$, these choices mean that
+\[
+  \theta|_{s=0}=\frac\pi2\qquad\dot\theta|_{s=0}=0
+\]
+
+\item The constant function $\theta(s)=\frac\pi2$ solves equation (1) and satisfies these initial data. By the uniqueness of the solutions of differential equations, we conclude that the geodesic remains in the equatorial plane $\theta=\frac\pi2$ throughout the whole motion. In other words, geodesics in any spherically symmetric metric are contained in a two-dimensional plane, which we can choose as the equatorial plane by a suitable choice of spherical coordinates.
+
+\item The geodesic equations are of second order for $t(s),r(s),\phi(s)$. However, $\xi=\partial_t$ and $\eta=\partial_\phi$ are Killing vectors and therefore provide conserved quantities.
+
+\item We denote these conserved quantities by $E=-g(\xi,u)$ and $L=g(\eta,u)$.
+
+\item Writing $u=\dot t\partial_t+\dot r\partial_r+\dot\phi\partial_\phi$ and using the explicit form of the Schwarzschild metric, the conserved quantities are
+\begin{align*}
+  E&=-g(\partial_t,u)=\left(1-\frac{2m}{r}\right)\dot t\\
+  L&=g(\partial_\phi,u)=\dot\phi r^2\sin^2\theta=\dot\phi r^2 .
+\end{align*}
+
+\item In the case of timelike or null geodesics in the region $r>2m$, the scalar product $g(\xi,u)$ must be negative and we have $E>0$.
+
+\item The constant $E$ is called the \textbf{specific energy} of the particle and $L$ is the \textbf{specific angular momentum}.
+
+\item In addition to these constants, we know that the scalar product $g(u,u)$ is constant along any affinely parametrised geodesic. We call this constant $-\kappa$ ($\kappa>0$ corresponds to timelike geodesics, $\kappa=0$ to null ones and $\kappa<0$ to spacelike ones).
+
+\item The conserved quantity is
+\[
+  -\left(1-\frac{2m}{r}\right)\dot t^2+\frac{\dot r^2}{1-\frac{2m}{r}}+r^2\dot\phi^2=-\kappa
+\]
+From $E$ and $L$ we can obtain $\dot t$ and $\dot\phi$ by
+\[
+  \dot t=\frac{E}{1-\frac{2m}{r}},\qquad\dot\phi=\frac{L}{r^2},
+\]
+which, substituted into $g(u,u)=-\kappa$, give
+\[
+  -\frac{E^2}{1-\frac{2m}{r}}+\frac{\dot r^2}{1-\frac{2m}{r}}+\frac{L^2}{r^2}=-\kappa\qquad\Longleftrightarrow\qquad\dot r^2+\left(\frac{L^2}{r^2}+\kappa\right)\left(1-\frac{2m}{r}\right)=E^2 .
+\]
+
+\item Recall that in the Newtonian case $\Phi=-\frac mr$ and the equation of motion in spherical coordinates is
+\[
+  \frac12\dot r^2+\frac{L^2}{2r^2}-\frac mr=\epsilon
+\]
+where $\epsilon$ is the total specific energy of the system. The effective potential $U_{\mathrm{ef}}$ in the Newtonian case is $U_{\mathrm{ef}}=\frac{L^2}{2r^2}-\frac mr$. When $\epsilon>0$ the orbit is a hyperbola, when $\epsilon=0$ a parabola and when $\epsilon<0$ an ellipse.
+
+\item In the Schwarzschild case we define
+\[
+  V(r):=\left(\frac{L^2}{r^2}+\kappa\right)\left(1-\frac{2m}{r}\right)
+\]
+so that the radial part of the motion is described by the differential equation
+\[
+  \dot r^2+V(r)=E^2
+\]
+
+\begin{carroll}[: Newtonian versus Schwarzschild effective potentials]
+It is instructive to compare the Newtonian effective potential with the relativistic one. Writing the Schwarzschild radial equation as $\frac12\dot r^2+V_{\rm eff}(r)=\frac12(E^2-\kappa)$, with
+\[
+  V_{\rm eff}(r)=\frac12V(r)-\frac\kappa2=-\kappa\frac mr+\frac{L^2}{2r^2}-\frac{mL^2}{r^3},
+\]
+we see that the relativistic potential is the Newtonian one, $-\frac mr+\frac{L^2}{2r^2}$ (for $\kappa=1$), plus the new term $-\frac{mL^2}{r^3}$. At large $r$ this term is negligible, but at small $r$ it dominates over the centrifugal barrier and makes the potential go to $-\infty$: in General Relativity a particle with enough energy can overcome the centrifugal barrier and fall into $r=2m$, which never happens in Newtonian gravity (for $L\neq0$). The figure shows the timelike case for several values of $\ell=|L|/m$ (in units of $m$): for $\ell^2<12$ there are no extrema; for $\ell^2>12$ there is a maximum at $r_-$ (unstable circular orbit) and a minimum at $r_+$ (stable circular orbit).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.48\textwidth,height=5.2cm,xmin=0,xmax=30,ymin=-0.12,ymax=0.06,
+  xlabel={$r/m$},ylabel={$V_{\rm eff}$},title={\small Newtonian},samples=200,domain=2:30,restrict y to domain=-1:1,
+  axis lines=left,ylabel style={yshift=-6pt},tick label style={font=\scriptsize}]
+  \addplot[thick,blue!70!black] {-1/x+16/(2*x^2)};
+  \addplot[thick,red!70!black] {-1/x+9/(2*x^2)};
+  \addplot[thick,green!50!black] {-1/x+20/(2*x^2)};
+  \addplot[gray,dashed] {0};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=0.48\textwidth,height=5.2cm,xmin=0,xmax=30,ymin=-0.12,ymax=0.06,
+  xlabel={$r/m$},title={\small Schwarzschild},samples=300,domain=2:30,restrict y to domain=-1:1,
+  axis lines=left,tick label style={font=\scriptsize},legend style={font=\scriptsize,at={(0.98,0.02)},anchor=south east}]
+  \addplot[thick,blue!70!black] {-1/x+16/(2*x^2)-16/x^3};
+  \addlegendentry{$\ell=4$}
+  \addplot[thick,red!70!black] {-1/x+9/(2*x^2)-9/x^3};
+  \addlegendentry{$\ell=3$}
+  \addplot[thick,green!50!black] {-1/x+20/(2*x^2)-20/x^3};
+  \addlegendentry{$\ell=\sqrt{20}$}
+  \addplot[gray,dashed] {0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(For $\ell=4$ the maximum sits at $r=4m$ with $V_{\rm eff}=0$, i.e.\ $V_-=1$, and the minimum at $r=12m$, as found above; for $\ell=3<2\sqrt3$ the potential is monotonic.)
+\end{carroll}
+
+
+\item To give a qualitative description of the motion we must analyse the effective potential $V(r)$. We define the dimensionless variable $x=\frac rm$ and the dimensionless parameter
+\[
+  \ell=\frac{|L|}{m}
+\]
+so that the potential is $V(x)=\left(1-\frac2x\right)\left(\kappa+\frac{\ell^2}{x^2}\right)$.
+
+\item The limit of $V(x)$ as $r\to\infty$ and as $r\to2m$ is
+\[
+  \lim_{x\to\infty}V(x)=\kappa,\qquad\lim_{x\to2}V(x)=0 .
+\]
+
+\item We obtain the extrema of $V(x)$. The derivative is
+\[
+  \frac{dV}{dx}=\frac{2}{x^2}\left(\kappa+\frac{\ell^2}{x^2}\right)-\frac{2\ell^2}{x^3}\left(1-\frac2x\right)=\frac{2}{x^4}\left(\kappa x^2-\ell^2x+3\ell^2\right)
+\]
+
+\item We must distinguish the cases $\kappa>0$ (timelike geodesics) and $\kappa=0$ (null geodesics).
+
+\item We restrict ourselves first to the timelike case. We can choose the parameter of the geodesic to be the proper time, which corresponds to $\kappa=1$.
+
+\item For the derivative of the potential $V(x)$ to vanish at some point it is necessary that the discriminant of the second-order polynomial be positive, i.e.
+\[
+  \ell^2\left(\ell^2-12\right)\geq0\qquad\Longleftrightarrow\qquad\ell^2\geq12\qquad\Longleftrightarrow\qquad L\geq2\sqrt3m
+\]
+and in this case the extremal values of $x$ are
+\[
+  x_\pm:=\frac\ell2\left(\ell\pm\sqrt{\ell^2-12}\right).
+\]
+
+\item When $\ell^2<12$ the potential is strictly increasing and therefore has no extrema.
+
+\item When $\ell^2\geq12$ the potential $V(x)$ is increasing in $x<x_-$ and in $x>x_+$, whereas it is decreasing in $x_-<x<x_+$.
+
+\item Therefore, when $\ell^2>12$ we have that $x_-$ is a maximum and $x_+$ is a minimum.
+
+\item When $\ell^2=12$, $x_-=x_+$ is a saddle (inflection) point.
+
+\item We want to study the dependence of $x_\pm$ on $\ell$. For this we restrict ourselves to the values $\ell^2>12$ and define $y>0$ by
+\[
+  1-\frac{12}{\ell^2}=y^2 .
+\]
+Note that the range of variation of $y$ is $y\in[0,1)$ and that $\frac{dy}{d\ell}>0$.
+
+\item In terms of $y$ we can write
+\[
+  x_\pm=\frac{6}{1\mp y} .
+\]
+
+\item Since
+\[
+  \frac{dx_\pm}{d\ell}=\frac{\pm6}{(1\mp y)^2}\frac{dy}{d\ell}
+\]
+we obtain that $x_-$ is decreasing as a function of $\ell$, whereas $x_+$ is increasing.
+
+\item Evaluating $x_\pm$ in the limits $\ell^2\longrightarrow12$ and $\ell^2\longrightarrow\infty$ we obtain the range of variation
+\begin{align*}
+  x_-&\in(3,6]&&\Longleftrightarrow&&r_-\in(3m,6m]\\
+  x_+&\in[6,\infty)&&\Longleftrightarrow&&r_+\in[6m,\infty)
+\end{align*}
+
+\item The value of the potential at $x_\pm$ is
+\[
+  V_\pm:=V(x_\pm)=\frac{2(2\pm y)^2}{9(1\pm y)} .
+\]
+
+\item The derivative of $V_\pm$ with respect to $y$ is
+\[
+  \frac{dV_\pm}{dy}=\frac{2y\left(2\pm y\right)}{9\left(1\pm y\right)^2}>0
+\]
+so that both $V_+$ and $V_-$ are increasing as functions of $\ell$. At $\ell=2\sqrt3$ (where both $x_\pm=6$) the value is $V_\pm=\frac89$. At the other end
+\[
+  \lim_{\ell\to\infty}V_+=\lim_{y\to1}V_+=1,\qquad\lim_{\ell\to\infty}V_-=\lim_{y\to1}V_-=+\infty .
+\]
+Since the value of $V$ at infinity is $\lim_{x\to\infty}V=1$, it is relevant to know when the local maximum of $V$ is larger or smaller than this value. We must obtain the value of $\ell$ that solves $V_-=1$. We obtain $y=\frac12$, or equivalently $\ell=4$. For this value of the angular momentum, the values of $x_-$ and $x_+$ are
+\[
+  r_-(\ell=4)=4m,\qquad r_+(\ell=4)=12m .
+\]
+
+\item We can summarise the qualitative properties of the orbit in the following way
+\end{points}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item When $0\leq\ell<2\sqrt3$, the potential is increasing and has limit 1 as $r\to\infty$. Therefore, if $E^2\geq1$ the particle comes from infinity and reaches $r=2m$ in a finite proper time. Note that at $r=2m$ the Schwarzschild form of the metric ceases to be valid and, a priori, we do not know what happens to the particle from that moment on. If $0<E^2<1$, the orbit has an apastron (if initially it was moving away from the origin), and when it comes back it continues its way until it reaches $r=2m$.
+\item When $2\sqrt3\leq\ell\leq4$. If $E^2>1$ the particle comes from infinity and necessarily reaches $r=2m$. When $0<E^2<1$ and moreover $E^2<V_-$, i.e.\ smaller than the maximum value of the potential, the orbit is bounded, with a periastron and an apastron. If $V_-<E^2<1$, then the orbit has an apastron (if initially it was moving away), but when it comes back it overcomes the barrier and falls to $r=2m$.
+\item When $4<\ell$. If $0<E^2<1$ we have bounded orbits. If $1\leq E^2<V_-$ the particle comes from infinity, reaches its periastron and escapes again to infinity. Finally, if $E^2>V_-$ the particle comes from infinity and reaches $r=2m$.
+\end{enumerate}
+\begin{points}
+\item We can ask whether free particles can follow circular orbits, i.e.\ orbits satisfying $r=\text{const}$. We know that these orbits can only occur at the extrema of the potential $V$. At $r=r_-$ we have local maxima, so the circular orbits there are unstable. The possible values for these orbits are $(3m,6m]$, with the lower value when $\ell\to\infty$ and the upper value when $\ell=2\sqrt3$.
+
+\item The stable circular orbits occur at $r=r_+$ and lie in $[6m,\infty)$. The value $r=6m$ corresponds to $\ell=2\sqrt3$, and $r_0\to\infty$ when $\ell\to\infty$.
+
+\item If we perturb an unstable circular orbit inwards, the particle falls irremediably to $r=2m$. If we perturb it outwards, the behaviour depends on $E$. If $E^2>1$ the particle escapes to infinity. If $E^2<1$ the motion depends on $\delta E$. If the perturbation decreases the energy (and we assume for simplicity that $\delta\ell=0$), the particle follows a bounded motion. On the contrary, if $\delta E>0$ (and $\delta\ell=0$) the particle reaches an apastron and, when it comes back, it overcomes the maximum and reaches $r=2m$.
+
+\item Having discussed the radial motion qualitatively, we now study the shape of the orbits.
+
+\item We assume that $L\neq0$, since otherwise the motion is simply radial and therefore rectilinear.
+
+\item From the equations
+\begin{align*}
+  \dot r^2+\left(\frac{L^2}{r^2}+1\right)\left(1-\frac{2m}{r}\right)&=E^2\\
+  \dot\phi&=\frac{L}{r^2}
+\end{align*}
+we obtain a differential equation for $r(\phi)$
+\[
+  \frac{1}{r^4}\left(\frac{dr}{d\phi}\right)^2=\frac{\dot r^2}{r^4\dot\phi^2}=\frac{E^2}{L^2}-\left(\frac{1}{r^2}+\frac{1}{L^2}\right)\left(1-\frac{2m}{r}\right).
+\]
+
+\item We perform the change of variable $r=\frac1u$ and obtain
+\[
+  \left(\frac{du}{d\phi}\right)^2=\frac{E^2-1}{L^2}-u^2+\frac{2mu}{L^2}+2mu^3:=P_3(u).
+\]
+The polynomial $P_3(u)$ is of degree 3. Two things can happen: either it has three real roots, or one real root and two complex ones, conjugate to each other.
+
+\item Let us consider the case $E^2<1$ and restrict ourselves to the case of bounded motion (which requires $\ell>2\sqrt3$ and $V_+\leq E^2\leq V_-$). Since the motion is bounded, there are two turning points, i.e.\ $P_3(u)$ has two real roots and therefore, necessarily, a third one. We order the roots as $u_1\leq u_2\leq u_3$.
+
+\item From the shape of the effective potential we know that the motion takes place between the two zeros of $r$ furthest to the right, i.e.\ between $u_1$ and $u_2$.
+
+\item We define two real parameters $p>0$ and $0\leq\epsilon<1$ by
+\[
+  u_1=\frac{1-\epsilon}{p},\qquad u_2=\frac{1+\epsilon}{p} .
+\]
+
+\item By analogy with Keplerian motion, the parameter $\epsilon$ is called the eccentricity and $p$ the semi-latus rectum. The former is dimensionless whereas the latter has dimensions of length.
+
+\item From the decomposition $P_3(u)=2m(u-u_1)(u-u_2)(u-u_3)$ and from the fact that the coefficient of $u^2$ in $P_3(u)$ is $-1$, it follows that
+\[
+  u_1+u_2+u_3=\frac{1}{2m}
+\]
+and therefore the third root is $u_3=\frac{1}{2m}-\frac2p$.
+
+\item The condition $u_2<u_3$ imposes the condition
+\[
+  \frac{1+\epsilon}{p}\leq\frac{1}{2m}-\frac2p\qquad\Longleftrightarrow\qquad\mu:=\frac mp\leq\frac{1}{2(3+\epsilon)}
+\]
+and in terms of $\mu$ we can write $u_3=\frac{1}{2m}(1-4\mu)$.
+
+\item Expanding the product $2m(u-u_1)(u-u_2)(u-u_3)$ and equating coefficients with $P_3(u)$, we obtain the following expressions for $E^2$ and $L^2$ in terms of $p$ and $\mu$
+\begin{align*}
+  \frac{1-E^2}{L^2}&=\frac{1}{m^2}\mu^2(1-4\mu)(1-\epsilon^2),\\
+  \frac{m^2}{L^2}&=\mu\left(1-(3+\epsilon^2)\mu\right).
+\end{align*}
+
+\item We know that in the Newtonian limit the orbits are ellipses with semi-latus rectum $p$ and eccentricity $\epsilon$, with $r=0$ at one of the foci of the ellipse. In fact, the equation of the orbit in this limit is
+\[
+  u=\frac1p\left(1+\epsilon\cos(\phi-\phi_0)\right).
+\]
+
+\item The semi-major axis $a$ and semi-minor axis $b$ of the ellipse are related to the values of $p$ and $\epsilon$ by
+\[
+  a=\frac{p}{1-\epsilon^2},\qquad b=\frac{p}{\sqrt{1-\epsilon^2}}
+\]
+Note that the periastron and the apastron of the ellipse are located respectively at $r_p=\frac{p}{1+\epsilon}$ and $r_a=\frac{p}{1-\epsilon}$, which are precisely the expressions that allowed us to define $\epsilon$ and $p$ in the relativistic case.
+
+\item Consequently, we can look for the orbit equation in the relativistic case by making the change
+\[
+  u=\frac1p\left(1+\epsilon\cos\chi(\phi)\right).
+\]
+where $\chi(\phi)$ is a function to be determined.
+
+\item When $\chi=0$ we are at the periastron, and when $\chi=\pi$ at the apastron.
+
+\item We want to obtain the differential equation satisfied by $\chi(\phi)$. For this we compute $\frac{du}{d\phi}$ and substitute into the differential equation of the orbit
+\[
+  \left(\frac{du}{d\phi}\right)^2=\left(-\frac\epsilon p\sin\chi\frac{d\chi}{d\phi}\right)^2=\frac{\epsilon^2}{p^2}\sin^2\chi\left(\frac{d\chi}{d\phi}\right)^2=2m(u-u_1)(u-u_2)(u-u_3).
+\]
+From the expression for $u_1$ and $u_2$ we have
+\[
+  u-u_1=\frac\epsilon p\left(\cos\chi-1\right),\qquad u-u_2=\frac\epsilon p\left(\cos\chi+1\right),
+\]
+and therefore $(u-u_1)(u-u_2)=-\frac{\epsilon^2}{p^2}\sin^2\chi$.
+
+\item In the case $\epsilon=0$ the orbit is simply circular, so we can assume $\epsilon\neq0$. Simplifying we arrive at
+\[
+  \left(\frac{d\chi}{d\phi}\right)^2=-2m(u-u_3)=-2m\left(\frac\mu m\left(1+\epsilon\cos\chi\right)-\frac{1}{2m}\left(1-4\mu\right)\right)=1-2\mu\left(3+\epsilon\cos\chi\right).
+\]
+
+\item If we choose $\phi=\phi_0$ at the periastron (i.e.\ when $\chi=0$), we obtain an integral expression for $\chi(\phi)$ (or rather for its inverse)
+\[
+  \phi-\phi_0=\int_0^\chi\frac{d\chi}{\sqrt{1-2\mu\left(3+\epsilon\cos\chi\right)}}
+\]
+This integral can be expressed in terms of elliptic functions.
+
+\item Note that the denominator is positive in the whole range of $\chi$ thanks to the condition $\mu<\frac{1}{2(3+\epsilon)}$. In the case of equality we have $u_2=u_3$ and the turning point at the periastron is at a maximum of the potential, so that the motion is no longer periodic.
+
+\item To compute the precession of the orbit in the case of Mercury we can make an approximate calculation, since the Schwarzschild radius of the Sun is $2m=3$\,km, whereas the semi-latus rectum, which is approximately equal to the semi-major axis of the orbit, is of order $p\approx10^6$\,km. Consequently $\mu\ll1$ for the planet Mercury and for all the planets of the Solar System.
+
+\item Expanding the integral to first order in $\mu$ we obtain that the variation of $\phi$ between periastron and periastron is
+\begin{align*}
+  \Delta\phi=\int_0^{2\pi}\frac{d\chi}{\sqrt{1-2\mu\left(3+\epsilon\cos\chi\right)}}&=\int_0^{2\pi}\left(1+\mu\left(3+\epsilon\cos\chi\right)\right)d\chi+O(\mu^2)\\
+  &=\left(1+3\mu\right)2\pi+O(\mu^2)
+\end{align*}
+
+\item The precession of the perihelion is, therefore,
+\[
+  \delta\phi:=\Delta\phi-2\pi=6\mu\pi=6\pi\frac mp
+\]
+which, in terms of the semi-major axis and the eccentricity of the ellipse, takes the form
+\begin{equation}
+  \delta\phi:=\frac{6\pi m}{a(1-\epsilon^2)}+O\left(\left(\frac ma\right)^2\right)
+\end{equation}
+
+\item For the planets of the Solar System, the values of this precession caused by an effect of General Relativity are (using data from 2008)
+\begin{center}
+\begin{tabular}{l|l|l}
+Planet & GR prediction & Observation (arcsec/century)\\\hline
+Mercury & $42.98$ & $42.9\pm0.1$\\
+Venus & $8.6247$ & $8.6247\pm0.0005$\\
+Earth & $3.8387$ & $3.8387\pm0.0004$
+\end{tabular}
+\end{center}
+and they agree perfectly with the observed residual precession, once the perturbative effects of the other planets are subtracted.
+
+\item This prediction of the theory constitutes the first of the three classical tests of General Relativity.
+
+\item Formula (2) can be rewritten in terms of the period of the motion using Kepler's law (with $G=1$)
+\[
+  \frac{T^2}{a^3}=\frac{4\pi^2}{m+m_0}\approx\frac{4\pi^2}{m}
+\]
+where $m$ is the total mass of the source of the gravitational field.
+
+\item In general units, the quantity $m$ in (2) must be replaced by $m\to\frac{Gm}{c^2}$, and the final result is
+\[
+  \delta\phi=\frac{24\pi^3a^2}{c^2T^2(1-\epsilon^2)} .
+\]
+
+\item This formula is called \textbf{Einstein's formula} for the precession of the perihelion. It was published by Einstein on 25 November 1915 in an article entitled ``Explanation of the perihelion motion of Mercury from the General Theory of Relativity''. This article was sent for publication a week before Einstein presented the definitive version of his equations, and before Schwarzschild obtained the solution we have used to derive it. In this version of the theory the condition was imposed that the metric had determinant equal to one, and the equations were covariant under changes of coordinates preserving this condition, provided that the energy--momentum tensor had zero trace (in vacuum this condition is automatic, naturally). He used a perturbative method to find a (particular) solution of his equations under the conditions (i) that, at zeroth order, the metric is the Minkowski one, (ii) that the metric does not depend (at any order) on $t$, (iii) the solution has spherical symmetry, (iv) the components $g_{ti}$ vanish identically and (v) the metric tends to the Minkowski metric as $r\to\infty$. The calculation at first order gives the Newtonian approximation, so Einstein had to go up to second order. The calculation of the geodesics in this approximation corresponds to the calculation carried out above under the approximation $\mu\ll1$.
+\end{points}
+
+\begin{carroll}[: the precessing ellipse]
+To first order in $\mu$ the solution of the orbit equation is $u\simeq\frac1p\left(1+\epsilon\cos\left[(1-3\mu)(\phi-\phi_0)\right]\right)$: the orbit is an ellipse whose major axis rotates by $\delta\phi=6\pi\mu$ in the direction of motion at each revolution. The figure shows such an orbit with an enormously exaggerated precession.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis equal,hide axis,width=7cm,height=7cm]
+  \addplot[thick,blue!70!black,samples=1200,domain=0:6*360,variable=\t]
+    ({ (1/(1+0.5*cos(0.92*\t)))*cos(\t) },{ (1/(1+0.5*cos(0.92*\t)))*sin(\t) });
+  \addplot[only marks,mark=*,mark size=3pt,orange] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{carroll}
+
+
+\section*{Null geodesics and the second classical test}
+
+\begin{points}
+\item Next we analyse null geodesics in the Schwarzschild geometry.
+
+\item In this case $\kappa=0$ and the equations to be solved take the form
+\[
+  \dot t=\frac{E}{1-\frac{2m}{r}},\qquad\dot\phi=\frac{L}{r^2}\qquad\dot r^2+\frac{L^2}{r^2}\left(1-\frac{2m}{r}\right)=E^2
+\]
+where the dot means derivative with respect to the affine parameter of the geodesic, which we call $\lambda$. Note that in the null case we cannot normalise the tangent vector $\dot x^\alpha$, so we have the freedom of rescaling $\lambda=a\lambda'$ with $a$ a positive constant.
+
+\item We shall assume that the geodesic is not radial, i.e.\ that $L\neq0$. In the radial case, solving the equations is much easier.
+
+\item We define $b=\frac{|L|}{E}$, which allows us to write the equations as
+\[
+  \frac{1}{|L|}\dot t=\frac{1}{b\left(1-\frac{2m}{r}\right)},\qquad\frac1L\dot\phi=\frac{1}{r^2}\qquad\frac{1}{L^2}\dot r^2+\frac{1}{r^2}\left(1-\frac{2m}{r}\right)=\frac{1}{b^2}
+\]
+
+\item The parameter $b$ is called the \textbf{impact parameter}, for reasons that will be understood later.
+
+\item By means of the rescaling $|L|\lambda=\lambda'$ and a change of orientation of $\phi$ we could make $L$ disappear, so we can conclude that null geodesics depend only on the parameter $b$.
+
+\item The effective potential is
+\[
+  \mathcal U=\frac{1}{r^2}\left(1-\frac{2m}{r}\right).
+\]
+
+\item We have the following limits: $\lim_{r\to\infty}\mathcal U=0$, $\lim_{r\to2m}\mathcal U=0$ and $\lim_{r\to0}\mathcal U=-\infty$.
+
+\item Since $\frac{d\mathcal U}{dr}=-\frac{2}{r^3}+\frac{6m}{r^4}$, the only extremum occurs at $r=3m$. This value is a maximum, since $\mathcal U|_{r=3m}=\frac{1}{27m^2}>0$.
+
+\item The fact that the potential has a maximum means that there exist unstable circular orbits. That is, a photon can orbit around the source of the field. Although this motion is unstable, it shows clearly that the curvature of space-time affects the motion of massless particles (e.g.\ photons). In contrast, the Newtonian theory of gravity predicts that photons, having no (inertial) mass, are not affected by the gravitational field.
+
+\item From the radial equation of motion
+\[
+  \frac{1}{L^2}\frac{dr}{d\lambda}^2+\mathcal U=\frac{1}{b^2}
+\]
+we conclude that circular motion can only occur when $b^2=27m^2$, i.e.\ $|L|=3\sqrt3Em$.
+
+\item When $b<3\sqrt3m$ the particle either escapes to infinity (if initially $\dot r>0$) or reaches $r=2m$ if initially $\dot r<0$.
+
+\item On the other hand, when $b>3\sqrt3m$, if the particle is at a larger distance from the centre than the potential barrier, the particle has a scattering motion (it comes from infinity, reaches a turning point and escapes again to infinity). If the particle is inside the potential barrier, it necessarily came from $r=2m$ and returns to $r=2m$ after reaching a turning point.
+
+\item When $b=3\sqrt3m$ the particle can have three motions: either a (unstable) circular motion at $r=3m$, or the particle comes from infinity and approaches $r=3m$ asymptotically, or the particle comes from $r=2m$ and approaches $r=3m$ asymptotically.
+
+\item The orbit equation $r(\phi)$ takes the following form
+\[
+  \frac{1}{r^4}\left(\frac{dr}{d\phi}\right)^2=\frac{\dot r^2}{r^4\dot\phi}=\frac{1}{b^2}-\frac{1}{r^2}\left(1-\frac{2m}{r}\right)
+\]
+which, in terms of $u=\frac1r$, becomes
+\[
+  \left(\frac{du}{d\phi}\right)^2=\frac{1}{b^2}-u^2+2mu^3 .
+\]
+
+\item We study first the case $b=3\sqrt3m$. In this case
+\[
+  \left(\frac{du}{d\phi}\right)^2=2m\left(u+\frac{1}{6m}\right)\left(u-\frac{1}{3m}\right)^2
+\]
+
+\item One solution is $u=\frac{1}{3m}$, which corresponds to circular motion. To obtain the rest of the solutions we make the change of variables
+\[
+  u=-\frac{1}{6m}+\frac{1}{2m}f^2
+\]
+Since $u_\phi=\frac1mff_\phi$, we obtain the following equation for $f(\phi)$
+\begin{align*}
+  \frac{f^2}{m^2}\left(\frac{df}{d\phi}\right)^2=2m\frac{f^2}{2m}\left(\frac{1}{2m}\left(f^2-1\right)\right)^2\qquad&\Longleftrightarrow\qquad\left(\frac{df}{d\phi}\right)^2=\frac14\left(f^2-1\right)^2\\
+  &\Longleftrightarrow\qquad\frac{df}{d\phi}=\frac\epsilon2(1-f^2)
+\end{align*}
+where $\epsilon=\pm1$. The solution depends on whether initially $f^2>1$ (which corresponds to the case $u>\frac{1}{3m}$) or $f^2<1$ (which corresponds to the case $u<\frac{1}{3m}$). We analyse the second case, in which the particle comes from infinity.
+
+\item The solution in this case is
+\[
+  f=\tanh\left(\frac{\epsilon(\phi-\phi_0)}{2}\right)
+\]
+where $\phi_0$ is an integration constant. The particle approaches $r=3m$ asymptotically, i.e.\ $u=\frac{1}{3m}$, which corresponds to the value $f^2=1$. This value is reached when $\epsilon(\phi-\phi_0)\to\infty$, so that the particle makes infinitely many turns around $r=3m$.
+
+\item If $b$ is slightly larger or slightly smaller than $3\sqrt3m$, the particle will make a large number of turns around $r=3m$ before either escaping again to infinity (in the first case) or falling to $r=2m$ (in the second).
+
+\item An interesting case occurs for large values of $b$, compared with $m$. In this case the turning point occurs at a value of $r$ that is large compared with $m$. Therefore the whole motion of the null geodesic takes place in the region in which the metric is approximately Minkowskian.
+
+\item We define the dimensionless parameter $\nu=\frac{2m}{b}$, and introduce a dimensionless variable $\chi=bu$. The differential equation takes the form
+\[
+  \left(\frac{d\chi}{d\phi}\right)^2=1-\chi^2+\nu\chi^3:=P_3(\chi)
+\]
+
+\item This polynomial has three roots in the case in which $\nu$ is sufficiently small, specifically when $b\geq3\sqrt3m$ (recall that in this case the motion had two turning points, one inside the potential barrier and the other outside, and if a polynomial of degree three has two real zeros, then it necessarily has three). The range $b\geq3\sqrt3m$ corresponds to $\nu\leq\frac{2}{3\sqrt3}$.
+
+\item For this range of $\nu$ we call $\chi_0$ the smallest positive root. This root exists because the effective potential has two positive turning points. We are interested in the motion in the range $0\leq\chi\leq\chi_0$.
+
+\item We want to find the deflection angle of the particle, i.e.\ the angle of deviation between the (approximately straight) outgoing trajectory and the incoming trajectory.
+
+\item If there were no deflection of any kind, the trajectory of the particle would be rectilinear, and the incoming and outgoing angles would differ by $\pi$.
+
+\item If we call $\Delta\phi$ the difference of angles between when the particle comes from infinity and when it returns to infinity, the deflection angle is $\delta\phi=\Delta\phi-\pi$.
+
+\item Since the orbit is described by
+\[
+  \frac{d\chi}{d\phi}=\pm\sqrt{1-\chi^2+\nu\chi^3}
+\]
+the angle $\Delta\phi$ is obtained by the integral
+\[
+  \Delta\phi=2\int_0^{\chi_0}\frac{d\chi}{\sqrt{1-\chi^2+\nu\chi^3}}\qquad\Longrightarrow\qquad\delta\phi=2\int_0^{\chi_0}\frac{d\chi}{\sqrt{1-\chi^2+\nu\chi^3}}-\pi
+\]
+
+\item This formula is exact and can be written explicitly in terms of elliptic functions.
+
+\item Recall that $\chi_0$ is the smallest positive root of $P_3(\chi)$. This root naturally depends on $\nu$.
+
+\item To obtain the deflection angle of the light coming from distant stars caused by the Sun, we must take into account that we cannot observe any star lying exactly behind the Sun. Therefore the minimum value of $r$ allowed on the trajectory of a ray that we can see is the radius of the Sun, which is much larger than the Schwarzschild radius of the Sun (which, let us recall, is 3\,km). Therefore $b$ is very large, i.e.\ $\nu\ll1$, and we can make a perturbative calculation, with $\nu$ as the perturbation parameter.
+
+\item In principle we could make a Taylor expansion of the exact expression of $\delta\phi$. However, the fact that the integrand diverges at one of the limits of integration makes the calculation delicate.
+
+\item A good alternative is to solve the differential equation perturbatively
+\[
+  \frac{d\chi}{d\phi}=\sqrt{1-\chi^2+\nu\chi^3},\qquad\chi(\phi=0)=0
+\]
+where we have chosen the angle $\phi$ so that $\phi=0$ corresponds to the direction from which the particle approaches from infinity.
+
+\item We look for a solution of the type $\chi(\phi)=\chi^{(0)}(\phi)+\nu\chi^{(1)}(\phi)+O(\nu^2)$.
+
+\item The zeroth-order function satisfies
+\[
+  \frac{d\chi^{(0)}}{d\phi}=\sqrt{1-\chi^2},\qquad\chi(\phi=0)=0,
+\]
+whose solution is $\chi^{(0)}=\sin\phi$. This solution corresponds to $r=\frac1u=\frac b\chi=\frac{b}{\sin\phi}$. This orbit is a straight line with impact parameter $b$. This is the reason why $b$ receives this name.
+
+\item The equation satisfied by $\chi^{(1)}$ is obtained by making a Taylor expansion of the equation in $\nu$
+\[
+  \frac{d\chi}{d\phi}=\sqrt{1-\chi^2}+\nu\frac{\chi^3}{2\sqrt{1-\chi^2}}+O(\nu^2),
+\]
+substituting $\chi=\chi^{(0)}+\nu\chi^{(1)}+O(\nu^2)$ and keeping the linear order
+\begin{align*}
+  \frac{d\chi^{(0)}}{d\phi}+\nu\frac{d\chi^{(1)}}{d\phi}&=\sqrt{1-\chi^{(0)2}-2\nu\chi^{(0)}\chi^{(1)}}+\nu\frac{\chi^{(0)3}}{2\sqrt{1-\chi^{(0)2}}}+O(\nu^2)\\
+  &=\sqrt{1-\chi^{(0)2}}-\nu\frac{\chi^{(0)}\chi^{(1)}}{\sqrt{1-\chi^{(0)2}}}+\nu\frac{\chi^{(0)3}}{2\sqrt{1-\chi^{(0)2}}}+O(\nu^2)
+\end{align*}
+
+\item The first-order term in $\nu$ gives, if we substitute $\chi^{(0)}=\sin\phi$,
+\[
+  \frac{d\chi^{(1)}}{d\phi}=\frac{\sin^3\phi}{2\cos\phi}-\frac{\sin\phi}{\cos\phi}\chi^{(1)}
+\]
+together with the initial condition $\chi^{(1)}=0$. To obtain the solution we use that the homogeneous equation has the solution $C\cos\phi$. By variation of constants we obtain the equation
+\[
+  \frac{dC}{d\phi}=\frac{\sin^3\phi}{2\cos^2\phi},\qquad\Longrightarrow\qquad C=C_0+\frac{1+\cos^2\phi}{2\cos\phi}
+\]
+where $C_0$ is an arbitrary constant. Therefore the solution for $\chi^{(1)}$ is
+\[
+  \chi^{(1)}=C_0\cos\phi+\frac{1+\cos^2\phi}{2} .
+\]
+The condition $\chi^{(1)}(\phi=0)=0$ imposes $C_0=-1$, and we conclude that
+\[
+  \chi^{(1)}=\frac{\left(1-\cos\phi\right)^2}{2},
+\]
+and the perturbed solution is
+\[
+  \chi=\sin\phi+\nu\frac{\left(1-\cos\phi\right)^2}{2}+O(\nu^2).
+\]
+
+\item The particle returns to infinity when $\chi(\phi)=0$. We look for the solution of this equation close to $\phi=\pi$, i.e.\ we look for a solution of the type $\phi=\pi+a\nu+O(\nu^2)$.
+
+\item Substituting into $\chi(\phi)$ and keeping first order
+\[
+  \sin(\pi+a\nu)+\nu\frac{\left(1-\cos\pi\right)^2}{2}=-a\nu+2\nu+O(\nu^2)=0
+\]
+and we finally obtain $a=2$, i.e.
+\[
+  \Delta\phi=\pi+2\nu+O(\nu^2)\qquad\delta\phi=2\nu=\frac{4m}{b} .
+\]
+
+\item This formula was obtained by Einstein in the same 1915 article ``Explanation of the perihelion motion of Mercury from the General Theory of Relativity'' mentioned above. In fact, Einstein had obtained in 1911 an incorrect formula (a factor 2 smaller) using the Newtonian approximation, under the assumption (which he made for several years) that in the Newtonian limit the spatial part of the metric remained invariant and was still flat. This deflection is the one that a massive particle moving at the speed of light (at infinity) would undergo when deflected by a spherically symmetric massive object. It can therefore be considered a Newtonian prediction, under the only additional assumption that the gravitational field affects light in the same way as it would affect massive objects.
+
+From the form of the Schwarzschild metric we check that the Newtonian limit in General Relativity also affects the spatial part of the metric, and this difference makes the Newtonian prediction different from the one made by General Relativity. Consequently, an experimental verification of this deflection of light rays constitutes a test for General Relativity.
+
+\item For the mass of the Sun and an impact parameter $b$ equal to the radius of the Sun (when the effect is largest), the deflection angle of light is $\delta\phi=1.74''$.
+
+\item Note that the angle is positive, so that the apparent position of the stars moves away from the source, which is consistent with the fact that gravity must be attractive (when $m>0$).
+
+\item To observe this effect it is necessary to know the position of the stars in a certain region of the sky and to observe how their apparent position changes when the Sun is in front of them.
+
+\item If we want to make the observation in the visible spectrum, we must take into account that the Sun prevents us from seeing the rest of the stars, so it is necessary to make the measurement during a solar eclipse.
+
+\item In 1919 the English astronomer A.~Eddington and his collaborators organised an expedition to the island of Príncipe, in the Gulf of Guinea, where a total solar eclipse was going to occur on 29 May. It was a double expedition. In addition to the one to Príncipe, Crommelin went to Sobral, in the north of Brazil, to minimise atmospheric problems that could prevent the observation. Despite the good weather, this second expedition did not manage to observe anything because of an instrument failure. Eddington's expedition met with torrential rain, a thunderstorm and thick clouds. However, he was able to take measurements later in the afternoon through the clouds that had cleared.
+
+\item The measurement of the deflection of light was $\delta\phi=1.98''\pm0.16''$. The compatibility with the theoretical prediction was a resounding success for the theory.
+
+\item This fact gave a great boost to the theory of General Relativity. In fact, this news crossed the boundaries of science and reached the general public, appearing on the front pages of newspapers. Overnight Albert Einstein became a celebrity and made the theory of General Relativity famous.
+
+\item However, it is worth stressing that the instruments used by Eddington do not seem to have allowed the announced precision, so that from a strictly scientific point of view Eddington's expedition cannot be taken as a definitive confirmation of this prediction of the theory of General Relativity. However, from a historical point of view this measurement was fundamental.
+
+\item Subsequently these observations have been repeated on numerous occasions (and at other frequencies of the electromagnetic spectrum), and this prediction of General Relativity has been conclusively established.
+\end{points}
+
+\begin{carroll}[: geometry of light deflection]
+The impact parameter $b$ is the distance between the centre of attraction and the straight line that the photon would follow in the absence of gravity. In flat space the photon would go from $\phi=0$ to $\phi=\pi$; in the Schwarzschild geometry it goes from $\phi=0$ to $\phi=\pi+\delta\phi$, with $\delta\phi=\frac{4GM}{c^2b}$, i.e.\ twice the value obtained by treating light as Newtonian corpuscles moving at speed $c$. An observer sees the source displaced \emph{away} from the deflecting mass.
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \fill[orange] (0,0) circle (0.35);
+  \node[below] at (0,-0.4) {$M$};
+  \draw[dashed,gray] (-5,1.4) -- (5,1.4);
+  \draw[gray,<->] (0.6,0) -- (0.6,1.4);
+  \node[right] at (0.6,0.7) {$b$};
+  \draw[very thick,blue!70!black] (-5,1.4) -- (-1.2,1.33) .. controls (-0.5,1.22) and (0.5,1.0) .. (1.2,0.86) -- (5,0.15);
+  \draw[->,very thick,blue!70!black] (3.5,0.43) -- (3.7,0.39);
+    \draw[thin,->] (3.9,1.4) arc (0:-10.5:2.2);
+  \node[right] at (3.95,1.15) {$\delta\phi$};
+  \node[left] at (-5,1.4) {\small source};
+  \node[right] at (5,0.15) {\small observer};
+  \draw[thick,densely dotted,blue!50] (5,0.15) -- (-2.8,2.2);
+  \node[blue!60!black,font=\scriptsize,above left] at (-2.8,2.2) {apparent direction};
+\end{tikzpicture}
+\end{center}
+The deflection of light by the Sun was the second classical test of General Relativity; the third one (gravitational redshift, discussed in Chapter~2, or the Shapiro time delay of radar signals) completes the set.
+\end{carroll}
 

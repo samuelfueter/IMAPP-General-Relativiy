@@ -8,3 +8,9 @@ Build (run twice for references/TOC):
 
     cd lecture_notes && pdflatex GR_Lecture_Notes.tex && pdflatex GR_Lecture_Notes.tex
     cd ../problems  && pdflatex GR_Problems_Solutions.tex && pdflatex GR_Problems_Solutions.tex
+
+## Bachelor Gravitation notes (English translation)
+
+- `bachelor_GR_notes_english/Gravitation_Notes_EN.tex` (+ `chapters/`): English translation of the Spanish bachelor notes in `Bachelor GR Notes/` (syllabus + Chapters 1-6), merged into one document, with complementary figures/explanations based on Carroll's lecture notes in teal boxes. Compiled: `Gravitation_Notes_EN.pdf`.
+
+    cd bachelor_GR_notes_english && pdflatex Gravitation_Notes_EN.tex && pdflatex Gravitation_Notes_EN.tex
