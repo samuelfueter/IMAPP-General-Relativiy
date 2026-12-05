@@ -1,1 +1,418 @@
+\chapter{Einstein's equations}
 
+\section{Newtonian limit}
+
+\begin{points}
+\item In Newtonian gravitation, changes in the sources are reflected instantaneously in the gravitational field. This behaviour cannot occur in General Relativity, since this theory generalises Special Relativity, one of whose fundamental points is that interactions propagate at finite speed.
+
+\item On the other hand, the Newtonian theory of gravity is a perfectly adequate theory to describe many physical phenomena, so it is necessary (for General Relativity to be an acceptable theory) that there exists some limit in which we recover Newtonian gravitation.
+
+\item We must look for a regime in which the infinite speed of propagation of Newtonian gravity is compatible with the finite speed of propagation of General Relativity. The most favourable situation is when there is no propagation of the gravitational field at all, i.e.\ when it is time-independent (stationary).
+
+\item Moreover, in Newtonian gravitation we have an absolute time and the notion of simultaneity. Static space-times are stationary and admit a notion of simultaneity, so it is reasonable to think that the Newtonian limit can be obtained more easily in the context of static space-times.
+
+\item General Relativity and Newtonian gravity make predictions about how massive particles move under the effect of the gravitational field.
+
+\item In Newtonian gravity the field is described by a scalar field $\Phi$, and Newton's equation for a particle of mass $m$ in Cartesian coordinates is
+\begin{equation}
+  \frac{d^2x^j}{dt^2}=-\nabla_j\Phi=-\delta^{jk}\partial_k\Phi
+\end{equation}
+
+\item On the other hand, a massive particle moving in a static space-time satisfies the equation of motion
+\begin{equation}
+  \frac{d^2x^j}{dt^2}=\left(\frac{\partial_l\lambda}{\lambda}\frac{dx^i}{dt}\right)\frac{dx^j}{dt}-\frac12g^{jk}\partial_k\lambda c^2-{}^3\Gamma^j_{kl}\frac{dx^k}{dt}\frac{dx^l}{dt}
+\end{equation}
+
+\item Both equations must coincide in some limit.
+
+\item Newtonian gravity is a non-relativistic theory (in the sense of special relativity), so it is only valid in the limit of small velocities $\frac{dx^i}{dt}\ll c$. Moreover, in the absence of gravity in General Relativity space-time is flat, so that in the limit $\Phi\to0$ in Newtonian gravity it must coincide with $\lambda=1$, $g_{ij}=\delta_{ij}$, which is indeed true if we compare (1) and (2) in that limit.
+
+\item Therefore we can consider $\frac{\Phi}{c^2}$, $\lambda-1$ and $g_{ij}-\delta_{ij}$ as small quantities, in order to try to find a regime in which both equations coincide. We have divided $\Phi$ by $c^2$ because the units of $\Phi$ are those of energy per unit mass, i.e.\ velocity squared. The quantity $\frac{\Phi}{c^2}$ is therefore dimensionless, and it makes sense to compare it with other dimensionless quantities, such as $\lambda-1$ or $g_{ij}-\delta_{ij}$.
+
+\item To impose the coincidence between (1) and (2) we can subtract both equations. We must look for a limit in which
+\begin{align*}
+  &\left(\frac{\partial_l\lambda}{\lambda}\frac{dx^i}{dt}\right)\frac{dx^j}{dt}-\frac12g^{jk}\partial_k\lambda c^2-{}^3\Gamma^j_{kl}\frac{dx^k}{dt}\frac{dx^l}{dt}+\partial_i\left(\frac{\Phi}{c^2}\right)c^2=0\qquad\Longleftrightarrow\\
+  &\left(\frac{\partial_i\lambda}{\lambda}\frac1c\frac{dx^i}{dt}\right)\frac1c\frac{dx^j}{dt}-\frac12g^{jk}\partial_k\lambda-{}^3\Gamma^j_{kl}\left(\frac1c\frac{dx^k}{dt}\right)\left(\frac1c\frac{dx^l}{dt}\right)+g^{jk}\partial_k\left(\frac{\Phi}{c^2}\right)=0
+\end{align*}
+
+\item In the limit of small velocities the terms $\frac1c\frac{dx^i}{dt}$ are negligible and we obtain, writing $g^{ij}=\delta^{ij}+O(\Phi/c^2)$ and neglecting second-order terms in $\Phi/c^2$,
+\[
+  \frac12\partial_k\lambda=\partial_k\left(\frac{\Phi}{c^2}\right),\qquad g_{ij}=\delta_{ij}+O\left(\frac{\Phi}{c^2}\right)
+\]
+
+\item We can integrate the first equation and, using that when $\Phi\to0$ we must have $\lambda\to1$, we obtain
+\[
+  \lambda=1+\frac{2\Phi}{c^2}+O\left(\frac{\Phi}{c^2}\right)^2,\qquad g_{ij}=\delta_{ij}+O\left(\frac{\Phi}{c^2}\right)
+\]
+
+\item It is important to stress that the equation of motion for particles does not allow us to obtain the form in which the spatial metric is modified by the presence of a gravitational field. On the other hand, the time component is indeed fixed in this limit.
+
+\item We can estimate the magnitude of $\Phi/c^2$ for different objects to determine the order of magnitude of the correction in the space-time metric.
+
+\item Let us consider a spherically symmetric object of mass $m$. The Newtonian potential $\Phi$ is $\Phi=-\frac{Gm}{r}$, where $r$ is the distance to the source.
+
+\item The value of $\frac{2\Phi}{c^2}$ for typical objects is
+\begin{center}
+\begin{tabular}{|l|l|}\hline
+Surface of a sphere of $10^3$\,kg, $R=1$\,m & $\approx-10^{-24}$\\\hline
+Surface of the Earth & $\approx-10^{-9}$\\\hline
+Surface of the Sun & $\approx-10^{-6}$\\\hline
+Surface of a white dwarf & $\approx-10^{-3}$\\\hline
+Surface of a neutron star & $\approx-1/3$\\\hline
+Surface of a black hole & $\approx-1$\\\hline
+\end{tabular}
+\end{center}
+
+\item We conclude that in ``normal'' situations the effect is very small and the Newtonian approximation is very good, but that on the other hand there exist astrophysical objects for which the Newtonian approximation ceases to be valid, even for objects at rest.
+\end{points}
+
+\section*{Einstein's field equations of the gravitational field}
+
+\begin{points}
+\item So far we have analysed the consequences of geometrising gravity by means of the space-time formulation. However, we have not discussed which are the equations that allow us to determine the gravitational field itself, described by a Lorentzian metric $g$.
+
+\item We know that in Newtonian gravity the gravitational potential obeys Poisson's equation
+\[
+  \Delta\Phi=4\pi G\rho
+\]
+where $\rho$ is the matter density. This equation is a second-order partial differential equation for the gravitational potential, with source given by the density of the matter present.
+
+\item If we want a theory that agrees with the principle of Special Relativity, we know that the matter density must be replaced by the energy density and this, in turn, by the energy--momentum tensor of the fields present (electromagnetic, perfect fluid, etc.)
+
+\item Moreover, the principle of general covariance requires the equations to be tensorial. We therefore look for equations of the form
+\begin{equation}
+  S_{\alpha\beta}=\chi T_{\alpha\beta}
+\end{equation}
+where $\chi$ is a constant, $T_{\alpha\beta}$ is the energy--momentum tensor of all the fields that are sources of the gravitational field, and $S_{\alpha\beta}$ is a tensor to be determined. The properties it must have are:
+\end{points}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $S_{\alpha\beta}$ is a symmetric two-covariant tensor.
+\item The covariant conservation equation $\nabla_\alpha T^{\alpha\beta}=0$ imposes $\nabla_\alpha S^{\alpha\beta}=0$.
+\end{enumerate}
+\begin{points}
+\item Equations (3) must recover Poisson's equation in a certain limit. The latter is a second-order equation, linear in the gravitational potential. Moreover, the space-time metric corresponds to the gravitational potential, so it is natural to impose that $S_{\alpha\beta}$ be linear in the second derivatives of the metric. The equation $\nabla_\alpha S^{\alpha\beta}=0$ is either an identity or an equation involving third derivatives of the metric. In the Newtonian limit we have no equation of this type, so we shall impose that
+\begin{equation}
+  \nabla_\alpha S^{\alpha\beta}=0
+\end{equation}
+be an identity.
+
+\item The Riemann tensor is the only tensor that can be constructed exclusively from the metric and its first and second derivatives and that is linear in the second derivatives.
+
+\item Therefore, $S_{\alpha\beta}$ must be linear in the Riemann tensor and involve only the Riemann tensor and the metric.
+
+\item The most general combination satisfying these conditions is
+\[
+  S_{\alpha\beta}=aR_{\alpha\beta}+bRg_{\alpha\beta}+\Lambda g_{\alpha\beta}
+\]
+where $a,b,\Lambda$ are constants.
+
+\item We impose that (4) be satisfied identically.
+\[
+  \nabla_\alpha S^{\alpha\beta}=a\nabla_\alpha R^{\alpha\beta}+b\nabla^\beta R=\left(\frac a2+b\right)\nabla^\beta R=0
+\]
+where in the second equality we have used the contracted second Bianchi identity $\nabla_\alpha R^{\alpha\beta}=\frac12\nabla^\beta R$.
+
+\item Since the scalar curvature need not be constant, we must choose the constant $b=-\frac12a$. Moreover, $a$ cannot be zero, because in that case we would no longer have a differential equation. Redefining the rest of the constants we can fix $a=1$, and the equation takes the form
+\[
+  R_{\alpha\beta}-\frac12Rg_{\alpha\beta}+\Lambda g_{\alpha\beta}=\chi T_{\alpha\beta}
+\]
+
+\item The dimensions of $R$ are $[L^{-2}]$. Therefore the constant $\Lambda$ (which is called the \textbf{cosmological constant}) also has dimensions of $[L^{-2}]$. As for $T_{\alpha\beta}$, in coordinates $\{x^\alpha\}$ with dimensions of length, we have that the coefficients $g_{\alpha\beta}$ are dimensionless and $T_{\alpha\beta}$ has dimensions of energy density, i.e.\ $[T_{\alpha\beta}]=ML^2/(T^2L^3)=ML^{-1}T^{-2}$. Therefore
+\[
+  [\chi]=\frac{[\Lambda]}{[T_{\alpha\beta}]}=L^{-2}L^1M^{-1}T^2=T^2M^{-1}L^{-1}
+\]
+
+\item From $G$ and $c$ we can construct the combination $\frac{G}{c^4}$, which has the same dimensions. Therefore $\chi=8\pi k\frac{G}{c^4}$, with $k$ a dimensionless constant.
+
+\item The equations are
+\[
+  R_{\alpha\beta}-\frac12Rg_{\alpha\beta}+\Lambda g_{\alpha\beta}=\frac{8\pi kG}{c^4}T_{\alpha\beta}
+\]
+and only $k$ remains to be determined. These equations (with the value of $k$ that we will determine below) are the so-called \textbf{Einstein equations}.
+
+\item We can obtain an equivalent form of these equations in the following way. We take the trace and obtain (in dimension $n=4$)
+\[
+  R-\frac n2R+4\Lambda=\frac{8\pi kG}{c^4}T\qquad\Longleftrightarrow\qquad R=4\Lambda-\frac{8\pi kG}{c^4}T
+\]
+where $T=T^\alpha{}_\alpha$. Inserting this expression for $R$ we arrive at the alternative form
+\[
+  R_{\alpha\beta}=\Lambda g_{\alpha\beta}+\frac{8\pi kG}{c^4}\left(T_{\alpha\beta}-\frac12Tg_{\alpha\beta}\right)
+\]
+
+\item The constant $k$ can be determined from the Newtonian limit of these equations. We know that the most favourable situation for the Newtonian limit is the static case.
+
+\item We impose that the metric has the form
+\begin{equation}
+  ds^2=-c^2\lambda dt^2+g_{ij}dx^idx^j
+\end{equation}
+and that the energy--momentum tensor is
+\[
+  T_{\alpha\beta}=\rho u_\alpha u_\beta
+\]
+which corresponds to a pressureless perfect fluid (dust).
+
+\item The trace of this tensor is
+\[
+  T=-\rho c^2
+\]
+and the corresponding Einstein equations are
+\begin{equation}
+  R_{\alpha\beta}=\Lambda g_{\alpha\beta}+\frac{8\pi kG}{c^4}\left(\rho u_\alpha u_\beta+\frac12c^2\rho g_{\alpha\beta}\right).
+\end{equation}
+
+\item We impose the condition that $u^\alpha$ be proportional to the Killing vector $\xi=\frac1c\partial_t$. Since it is also a normalised vector, it must be $u=\frac{1}{\sqrt\lambda}\partial_t$, and therefore $u_\flat=-c^2\sqrt\lambda\,dt$.
+
+\item The Newtonian limit obtained previously has fixed the time--time component of the metric. Therefore it is reasonable to study the form of the time--time component of equation (6). It is convenient to compute the equation in once-contravariant, once-covariant form.
+
+\item Since $u^tu_t=-c^2$, we have
+\begin{align*}
+  R^t{}_t&=\Lambda+\frac{8\pi kG}{c^4}\left(-\rho c^2+\frac12c^2\rho\right)\\
+  &=\Lambda-\frac{4\pi kG}{c^2}\rho .
+\end{align*}
+
+\item We want to compute $R^t_t$ for the metric
+\[
+  ds^2=-\left(1+\frac{2\Phi}{c^2}\right)c^2dt^2+\left(\delta_{ij}+O\left(\frac{\Phi}{c^2}\right)\right)dx^idx^j
+\]
+to first order in $\Phi/c^2$. The Christoffel symbols are linear in $\Phi/c^2$ (and its derivatives), so we can ignore the terms quadratic in $\Gamma$, and the Riemann tensor takes the form
+\[
+  R^\alpha{}_{\beta\mu\nu}=\partial_\mu\Gamma^\alpha_{\beta\nu}-\partial_\nu\Gamma^\alpha_{\beta\mu}+O(2)
+\]
+and the once-covariant, once-contravariant Ricci tensor is
+\[
+  R^\alpha{}_\mu=g^{\beta\nu}R^\alpha{}_{\beta\mu\nu}=g^{\beta\nu}\left(\partial_\mu\Gamma^\alpha_{\beta\nu}-\partial_\nu\Gamma^\alpha_{\beta\mu}\right)+O(2)=\eta^{\beta\nu}\left(\partial_\mu\Gamma^\alpha_{\beta\nu}-\partial_\nu\Gamma^\alpha_{\beta\mu}\right)+O(2)
+\]
+and the time--time component is
+\[
+  R^t{}_t=\eta^{\beta\nu}\left(\partial_t\Gamma^t_{\beta\nu}-\partial_\nu\Gamma^t_{\beta t}\right)+O(2)=-\eta^{\beta\nu}\partial_\nu\Gamma^t_{\beta t}+O(2)
+\]
+where we have used that the metric does not depend on the coordinate $t$. We computed the Christoffel symbols previously. The Christoffel symbols of (5) are
+\[
+  \Gamma^t_{tt}=0,\qquad\Gamma^t_{ij}=0,\qquad\Gamma^t_{ti}=\Gamma^t_{it}=\frac{1}{2\lambda}\partial_i\lambda=\frac{1}{c^2}\partial_i\Phi
+\]
+where in the last equality we have used $\lambda=1+\frac{2\Phi}{c^2}$. Therefore
+\[
+  R^t_t=-\delta^{ij}\partial_i\Gamma^t_{tj}=-\frac{1}{c^2}\delta^{ij}\partial_i\partial_j\Phi+O(2)=-\frac{1}{c^2}\Delta_{g_E}\Phi
+\]
+and the time--time component of Einstein's equation is
+\[
+  -\frac{1}{c^2}\Delta_{g_E}\Phi=\Lambda-\frac{4\pi kG}{c^2}\rho,
+\]
+i.e.
+\[
+  \Delta_{g_E}\Phi=4\pi kG\rho-\Lambda c^2 .
+\]
+To recover the Newtonian limit $\Delta_{g_E}\Phi=4\pi G\rho$ the constant $k$ must take the value $k=1$. As for the constant $\Lambda$, we deduce that $\Lambda\ll\frac{1}{c^2}\Delta_{g_E}\Phi$, or equivalently $\Lambda\ll\frac{G}{c^2}\rho$.
+
+\item The cosmological constant has had a history of appearances and disappearances. The first version of Einstein's equations was presented in November 1915, and the cosmological constant did not appear in it.
+
+\item Later Einstein tried to apply his equations to study the universe on large scales. At that time (the 1920s) it was taken for granted that the Universe was immutable, i.e.\ independent of time. However, Einstein found that his equations without a cosmological constant did not admit stationary solutions that could be interpreted as models of the universe (in particular, with matter everywhere). To remedy this fact he added the cosmological constant.
+
+\item It did not occur to him that perhaps the correct answer was that the Universe could not be stationary and must be dynamical. This idea was too revolutionary for the time, even for Einstein. Had he fully trusted his equations, he could have predicted that the Universe must evolve, which would have been an outstanding achievement of the theory.
+
+\item It is curious to note that the American astronomer Vesto Slipher had already discovered in 1912 that the light coming from the nebulae undergoes a redshift. Edwin Hubble in 1922 and 1923 made numerous observations of nebulae and concluded that the redshift was universal and that, in fact, the recession velocity of the nebulae was proportional to their distance (what is known today as Hubble's law).
+
+\item It follows, therefore, that the universe is not static, as had been thought until then.
+
+\item When Einstein became aware of this, he declared that having included the cosmological constant had been the ``biggest blunder of his life'', and he removed it from the equations.
+
+\item However, in the 1990s observations of type Ia supernovae (a type of supernova with very stable luminosity, so that they can be used as cosmological distance indicators) showed that the universe was not only expanding, as Hubble's law asserted, but that this expansion was accelerating. To explain this acceleration there are several hypotheses, the simplest of which is that the cosmological constant is different from zero.
+
+\item The observed value of this constant (by various methods) is $\Lambda=10^{-52}\,m^{-2}$, with an uncertainty of 4\%.
+
+\item This value is very small and compatible with the Newtonian limit obtained above. For example, at the centre of the Sun the value of $\frac{4\pi G}{c^2}\rho$ is approximately $10^{-21}\,m^{-2}$, which is much larger than the observed value of $\Lambda$. The mean density of any everyday object gives a value of $\frac{4\pi G}{c^2}\rho$ much larger than the value of the cosmological constant. Even very extended objects such as the solar system or the Galaxy have mean densities much smaller than those corresponding to $\Lambda$.\footnote{Translator's note: the original says ``much smaller''; as the following example shows, what is meant is that even these mean densities give values of $\frac{4\pi G}{c^2}\rho$ much larger than $\Lambda$.} For example, the mean density of the solar system is $\frac{4\pi G\rho_{\rm SS}}{c^2}=10^{-35}\,\mathrm m^{-2}$. The exception is the mean density of the universe itself, which gives a value comparable to that of $\Lambda$ and explains why the cosmological constant has relevant effects on the dynamics of the universe.
+
+\item Therefore, except in cosmological situations, it is a reasonable hypothesis to assume that $\Lambda=0$.
+
+\item In the case in which there are no self-gravitating fields (i.e.\ fields that are sources of the gravitational field), Einstein's equations are
+\[
+  G_{\alpha\beta}+\Lambda g_{\alpha\beta}=0
+\]
+where $G_{\alpha\beta}$ is the Einstein tensor of the metric.
+
+\item These equations are called Einstein's \textbf{vacuum} equations with cosmological constant. If $\Lambda=0$ the equations are
+\[
+  G_{\alpha\beta}=0\qquad\Longleftrightarrow\qquad R_{\alpha\beta}=0
+\]
+which we will simply call \textbf{Einstein's vacuum equations}.
+
+\item Einstein's equations are equations for the metric (i.e.\ for the geometry of space-time) in terms of the energy content. It is important to stress that they do \emph{not} determine the manifold a priori, so that determining the differentiable manifold on which the metric is defined is a different and usually complex problem.
+\end{points}
+
+\begin{carroll}[: counting equations, and the cosmological constant as vacuum energy]
+\textit{Counting.} Einstein's equations are ten coupled, non-linear, second-order partial differential equations for the ten components $g_{\alpha\beta}$ (both sides are symmetric). The contracted Bianchi identity $\nabla_\alpha G^{\alpha\beta}=0$ provides four differential identities among them, so that only six equations are independent. This matches the four-function freedom of choosing coordinates discussed at the end of this chapter: ten components of the metric, minus four coordinate functions, leave six physical functions to be determined by six independent equations.
+
+\textit{Vacuum energy.} Moving the cosmological-constant term to the right-hand side,
+\[
+  G_{\alpha\beta}=\frac{8\pi G}{c^4}\left(T_{\alpha\beta}+T^{(\mathrm{vac})}_{\alpha\beta}\right),\qquad T^{(\mathrm{vac})}_{\alpha\beta}=-\rho_{\mathrm{vac}}c^2\,g_{\alpha\beta},\qquad\rho_{\mathrm{vac}}c^2=\frac{\Lambda c^4}{8\pi G}.
+\]
+Comparing with the perfect-fluid tensor $T_{\alpha\beta}=(\rho+p)u_\alpha u_\beta+pg_{\alpha\beta}$ of Chapter~4, $\Lambda$ behaves as a fluid with energy density $\rho_{\mathrm{vac}}c^2$ and pressure $p_{\mathrm{vac}}=-\rho_{\mathrm{vac}}c^2$, the same in every reference frame (it is the only Lorentz-invariant energy--momentum tensor). For $\Lambda>0$ it has a \emph{negative pressure}, which is what drives the accelerated expansion of the Universe mentioned above. With $\Lambda\simeq10^{-52}\,\mathrm m^{-2}$ one finds $\rho_{\mathrm{vac}}\sim10^{-26}\,\mathrm{kg\,m^{-3}}$, a few hydrogen atoms per cubic metre.
+
+\textit{Vacuum equations.} Taking the trace of $R_{\alpha\beta}-\frac12Rg_{\alpha\beta}=0$ in four dimensions gives $-R=0$, hence the vacuum equations are equivalent to $R_{\alpha\beta}=0$. This does \emph{not} mean that the space-time is flat: the Riemann tensor (20 components) can be non-zero while its trace, the Ricci tensor (10 components), vanishes. The remaining part of the curvature (the Weyl tensor) describes the gravitational field outside the sources, e.g.\ the tidal field around the Sun or gravitational waves.
+\end{carroll}
+
+
+\section*{Einstein--Hilbert Lagrangian}
+
+\begin{points}
+\item All the fundamental theories of physics satisfy a principle of least action and are therefore Lagrangian theories.
+
+\item An important question is whether General Relativity also satisfies this property.
+
+\item The answer is yes, as we shall see below. In fact, the Lagrangian of General Relativity was found shortly before Einstein found the (Einstein) equations in November 1915. In the summer of 1915 the mathematician D.~Hilbert attended some seminars given by Einstein in which he explained his efforts to obtain the fundamental equations of gravity. After that, both scientists exchanged correspondence on the matter, and in fact a competition began (friendly, although intense and in any case fruitful) to find the fundamental equations of gravity.
+
+\item Five days before Einstein presented his equations at a seminar given at the Prussian Academy of Sciences in Berlin on 25 November 1915, D.~Hilbert sent for publication an article in which he proposed a Lagrangian for the equations of gravity. However, Hilbert did not dispute Einstein's authorship of the (Einstein) equations.
+
+\item In any case, the point of view of the two in approaching the problem was very different. Einstein relied fundamentally on physical considerations, and the (covariant) conservation of the energy--momentum tensor played a fundamental role in his derivation. Hilbert's point of view was naturally more mathematical and based on simplicity and naturalness.
+
+\item From this point of view, the question of which Lagrangian we can construct for gravity has a certainly natural answer. The following considerations use knowledge well established at present and do not intend to emulate the process followed by Hilbert himself.
+
+\item Since the theory is of second order, one might expect the Lagrangian we are looking for to be of first order. The Lagrangian density is an $n$-form, so it can be written as a scalar multiplied by the volume form. However, there is no scalar that can be constructed from the metric and its first derivatives. Therefore we must go at least up to order two. If we further impose that the Lagrangian be linear in the second derivatives, the only scalar we can construct from the metric is the scalar curvature. It is therefore natural to postulate the following Lagrangian for gravity
+\[
+  S_g=\frac{1}{2\chi}\int_VR\eta_g
+\]
+where $\chi$ is a coupling constant (its form has already been chosen so that it coincides, a posteriori, with the value of $\chi$ used previously). This is the Lagrangian proposed by Hilbert and called the \textbf{Einstein--Hilbert Lagrangian}. The integral is performed over $V$, which we assume to be a domain of the manifold $M$ with smooth boundary $\partial V$.
+
+\item We can also add a constant to this Lagrangian and obtain a version whose equations include the cosmological constant
+\[
+  S_g=\frac{1}{2\chi}\int_V(R-2\Lambda)\eta_g
+\]
+
+\item The total Lagrangian of the system will be that of gravity plus that of the matter fields that are sources of the gravitational field, i.e.
+\[
+  S=S_g+S_m=\frac{1}{2\chi}\int_V(R-2\Lambda)\eta_g+\int_V\mathcal L_m(\Psi,\partial\Psi)\eta_g
+\]
+
+\item We are going to derive the Euler--Lagrange equations and see that they coincide with Einstein's equations. For this we must compute the variation with respect to the metric $g_{\alpha\beta}$. The complicated term is
+\[
+  R\sqrt{|\det g|}=g^{\alpha\beta}R_{\alpha\beta}\sqrt{|\det g|}
+\]
+
+\item The variation of the contravariant metric is obtained from
+\begin{gather*}
+  g^{\alpha\mu}g_{\mu\nu}=\delta^\alpha_\nu\qquad\Longleftrightarrow\qquad(g^{\alpha\mu}+\delta g^{\alpha\mu})\left(g_{\mu\nu}+\delta g_{\mu\nu}\right)=\delta^\alpha_\nu+\delta g^{\alpha\mu}g_{\mu\nu}+g^{\alpha\mu}\delta g_{\mu\nu}+O(2)=\delta^\alpha_\nu\\
+  \Longrightarrow\qquad\delta g^{\alpha\beta}=-g^{\alpha\mu}g^{\beta\nu}\delta g_{\mu\nu}.
+\end{gather*}
+
+\item For the variation of the determinant we use the identity
+\[
+  \frac{\partial\det(g)}{\partial g_{\alpha\beta}}=\det(g)g^{\alpha\beta}
+\]
+which leads to
+\begin{gather*}
+  \delta\sqrt{\epsilon\det(g)}=\frac{1}{2\sqrt{\epsilon\det(g)}}\epsilon\,\delta\det(g)=\frac{1}{2\sqrt{\epsilon\det(g)}}\epsilon\det(g)g^{\alpha\beta}\delta g_{\alpha\beta}=\frac12\sqrt{\epsilon\det(g)}\,g^{\alpha\beta}\delta g_{\alpha\beta}\qquad\Longrightarrow\\
+  \delta\eta_g=\frac12g^{\alpha\beta}\delta g_{\alpha\beta}\eta_g,
+\end{gather*}
+where we have defined $\epsilon=\mathrm{sign}(\det g)$. In the Lorentzian case $\epsilon=-1$, but by introducing $\epsilon$ we arrive at completely general expressions.
+
+\item Finally, we must compute the variation of the Ricci tensor.
+\end{points}
+
+\textbf{Exercise 1.} \emph{Prove that, given two connections with connection symbols $\Gamma_1$ and $\Gamma_2$ on a differentiable manifold, the difference of both, $S^\alpha{}_{\mu\nu}:=\Gamma^\alpha_{1\,\beta\mu}-\Gamma^\alpha_{2\,\beta\mu}$, is a tensor.}
+
+As a consequence, if we have two metrics $g_{\alpha\beta}$ and $g_{\alpha\beta}+\delta g_{\alpha\beta}$, the difference of their Levi-Civita connections, which we will denote by $\delta\Gamma^\alpha{}_{\mu\nu}$, is also a tensor.
+
+\textbf{Exercise 2.} \emph{Let $(M,g)$ be a Riemannian manifold and $\delta g_{\alpha\beta}$ an infinitesimal variation of the metric. Then the variation of the Ricci tensor is
+\[
+  \delta R_{\alpha\beta}=\nabla_\mu\delta\Gamma^\mu{}_{\alpha\beta}-\nabla_\beta\delta\Gamma^\mu{}_{\alpha\mu}
+\]}
+
+\begin{points}
+\item We can now find the variation of the Einstein--Hilbert Lagrangian. Let us call $W^\mu:=\delta\Gamma^\mu{}_{\alpha\beta}g^{\alpha\beta}$ and $V_\alpha:=\delta\Gamma^\mu{}_{\alpha\mu}$, so that $g^{\alpha\beta}\delta R_{\alpha\beta}=\nabla_\mu(W^\mu-V^\mu)$.
+
+\item We obtain
+\begin{align*}
+  \delta S_g&=\frac{1}{2\chi}\int_V\delta\left(\left(g^{\alpha\beta}R_{\alpha\beta}-2\Lambda\right)\eta_g\right)\\
+  &=\int_V\frac{1}{2\chi}\left(-g^{\alpha\mu}g^{\beta\nu}R_{\alpha\beta}+\frac12Rg^{\mu\nu}-\Lambda g^{\mu\nu}\right)\delta g_{\mu\nu}\eta_g+\frac{1}{2\chi}\nabla_\mu\left(W^\mu-V^\mu\right)\eta_g\\
+  &=\int_V\frac{1}{2\chi}\left(-G^{\mu\nu}-\Lambda g^{\mu\nu}\right)\delta g_{\mu\nu}\eta_g+\frac{1}{2\chi}\int_{\partial V}\left(W^\mu-V^\mu\right)d\sigma_\mu
+\end{align*}
+
+\item where in the last equality we have used the covariant divergence theorem
+\[
+  \int_V\nabla_\mu X^\mu\eta_g=\int_{\partial V}X^\mu n_\mu d\sigma
+\]
+where $\partial V$ is the boundary of the domain $U$ (which we have assumed to be smooth), and $n_\mu$ is a one-form orthogonal to $\partial V$ and pointing outwards (in the sense that its contraction with any vector pointing out of $U$ is positive). The volume form $d\sigma$ is related to the choice of the one-form $n_\alpha$.
+
+\item We can prove the divergence theorem easily in the case in which $U$ can be covered by a single coordinate system. The coordinate expression of $\nabla_\alpha X^\alpha$ is
+\[
+  \nabla_\alpha X^\alpha=\frac{1}{\sqrt{|\det g|}}\partial_\alpha\left(\sqrt{|\det g|}X^\mu\right)
+\]
+so that
+\[
+  \int_V\nabla_\alpha X^\alpha\eta_g=\int_V\nabla_\alpha X^\alpha\sqrt{|\det g|}d^nx=\int_V\partial_\alpha\left(\sqrt{|\det g|}X^\alpha\right)d^nx=\int_{\partial V}X^\alpha n_\alpha d\sigma
+\]
+where in the last equality we have used the divergence theorem in $\R^n$.
+
+\item As for the variation of the matter term in the action, the definition of the energy--momentum tensor of a field
+\[
+  T^{\alpha\beta}:=\frac{2}{\sqrt{|\det g|}}\frac{\partial(\mathcal L_m\sqrt{|\det g|})}{\partial g_{\alpha\beta}}
+\]
+immediately gives
+\[
+  \delta S_m=\int_V\frac12T^{\alpha\beta}\delta g_{\alpha\beta}\eta_g
+\]
+and we arrive at the following identity
+\[
+  \delta(S_g+S_m)=\int_V\left(\frac{1}{2\chi}\left(-G^{\alpha\beta}-\Lambda g^{\alpha\beta}\right)+\frac12T^{\alpha\beta}\right)\delta g_{\alpha\beta}\eta_g+\frac{1}{2\chi}\int_{\partial V}\left(W^\mu-V^\mu\right)d\sigma_\mu
+\]
+
+\item We observe that the third derivatives have disappeared after using the divergence theorem.
+
+\item If we choose the variations such that both $\delta g_{\alpha\beta}=0$ and $\partial_\mu\delta g_{\alpha\beta}=0$ on $\partial V$, then $\delta\Gamma|_{\partial V}=0$ and consequently $W|_{\partial V}=V|_{\partial V}=0$, and the boundary term vanishes.
+
+\item We obtain the Euler--Lagrange equations of this action, which turn out to be Einstein's equations
+\[
+  G^{\alpha\beta}+\Lambda g^{\alpha\beta}=\chi T^{\alpha\beta} .
+\]
+\end{points}
+
+\begin{carroll}[: variations with respect to the inverse metric]
+It is often more convenient to vary the action with respect to the inverse metric $g^{\alpha\beta}$, as Carroll does. Using $\delta g^{\alpha\beta}=-g^{\alpha\mu}g^{\beta\nu}\delta g_{\mu\nu}$ and $\delta\sqrt{-g}=-\frac12\sqrt{-g}\,g_{\alpha\beta}\delta g^{\alpha\beta}$, the variation of the Einstein--Hilbert action reads
+\[
+  \frac{1}{\sqrt{-g}}\frac{\delta S_g}{\delta g^{\alpha\beta}}=\frac{1}{2\chi}\left(R_{\alpha\beta}-\frac12Rg_{\alpha\beta}+\Lambda g_{\alpha\beta}\right),
+\]
+and the definition of the energy--momentum tensor used above is equivalent to
+\[
+  T_{\alpha\beta}=-\frac{2}{\sqrt{-g}}\frac{\delta S_m}{\delta g^{\alpha\beta}} .
+\]
+\textit{Example.} For a scalar field with $\mathcal L_m=-\frac12g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi-V(\phi)$ (signature $(-,+,+,+)$),
+\[
+  T_{\alpha\beta}=\partial_\alpha\phi\,\partial_\beta\phi-g_{\alpha\beta}\left(\frac12g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi+V(\phi)\right),
+\]
+whose component $T_{00}=\frac12\dot\phi^2+\frac12(\nabla\phi)^2+V$ in Minkowski space (with $c=1$) is indeed the expected, positive energy density. Since $S_m$ is a scalar, invariant under diffeomorphisms, the energy--momentum tensor defined in this way is automatically covariantly conserved, $\nabla_\alpha T^{\alpha\beta}=0$, whenever the matter fields satisfy their equations of motion, in agreement with the contracted Bianchi identity of the left-hand side.
+\end{carroll}
+
+
+\section*{Covariance properties of Einstein's equations}
+
+\begin{points}
+\item For simplicity we restrict ourselves to the vacuum case. Einstein's equations have the peculiarity that they are not functionally independent, since the relation $\nabla_\alpha G^{\alpha\beta}=0$ is satisfied identically.
+
+\item Therefore we do not have enough equations to determine the ten functions $g_{\alpha\beta}$ that determine the metric.
+
+\item This fact reflects the property that the equations, being covariant, cannot determine the metric completely. This is because, if the ten functions $g_{\alpha\beta}(x)$ solve Einstein's equations, then the ten functions (different from the previous ones) defined by
+\[
+  g_{\alpha'\beta'}(x')=\frac{\partial x^\alpha}{\partial x^{\alpha'}}\frac{\partial x^\beta}{\partial x^{\beta'}}g_{\alpha\beta}(x(x'))
+\]
+also satisfy the same equations. Here $x^\alpha(x')$ are $n$ functions of $n$ variables defining an invertible change.
+
+\item From a physical point of view both solutions are equivalent, since they simply correspond to a change of coordinates, but from the point of view of partial differential equations, this freedom of change of coordinates tells us that the equations cannot have a unique solution.
+
+\item In more geometric terms, if a metric $g$ on a differentiable manifold $M$ satisfies Einstein's equations, the metric $\Phi^\star(g)$, where $\Phi$ is a diffeomorphism of $M$, also satisfies the same equations. The two metrics are different, although from a physical point of view they are totally equivalent, since the points of a space-time have no intrinsic meaning.
+
+\item In General Relativity it is the metric itself that gives physical meaning to the points. This is the fundamental content of the principle of general covariance, the one that cost Einstein the most to obtain, and it still causes great confusion today, even among physicists who work professionally on this theory.
+
+\item Although much more complex, the situation is, in a certain sense, analogous to electromagnetism, in which, if a vector potential $A_\alpha$ satisfies Maxwell's equations, then the vector potential $A'_\alpha=A_\alpha+\partial_\alpha f$ also satisfies them, where $f$ is an arbitrary function encoding the gauge freedom of electromagnetism, according to which the physical configuration described by $A$ is identical to that described by $A+df$.
+
+\item In General Relativity the gauge freedom is the set of diffeomorphisms of the theory. This set has a group structure and is in general extremely complex.
+
+\item In practical terms, this gauge freedom of General Relativity means that, if we are given two explicit solutions of Einstein's equations, we do not know a priori whether or not they represent the same physical configuration, i.e.\ we do not know whether there exists a change of coordinates transforming one metric into the other.
+
+\item Finding when this is the case is an important (and generally difficult) problem.
+
+\item Recall that, to solve Maxwell's equations in terms of the vector potential, we must consider fixing the gauge beforehand.
+
+\item Analogously, to solve Einstein's equations it is convenient to ``fix the gauge'', i.e.\ to choose a priori a ``privileged'' coordinate system. The problem is that ``privileged'' usually means that in those coordinates the metric has special properties. Since the metric is the unknown, the two problems are coupled and must be studied simultaneously.
+
+\item Understanding this problem is fundamental to address questions such as the predictive capability of the theory or, in other words, whether there exists (and what is) the set of initial data that determines a metric uniquely (except for diffeomorphisms or, in more practical terms, except for changes of coordinates).
+\end{points}
