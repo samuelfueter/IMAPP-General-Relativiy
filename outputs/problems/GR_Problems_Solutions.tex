@@ -11,7 +11,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\nouppercase{\leftmark}}
-\fancyhead[R]{\small General Relativity --- Problems and Solutions}
+\fancyhead[R]{\small GR --- Problems \& Solutions}
 \fancyfoot[C]{\thepage}
 
 \title{\Huge\bfseries General Relativity\\[0.4em]
@@ -181,7 +181,17 @@ A few examples:
   \Gamma_{r\theta\theta}&=\tfrac12\big(\underbrace{\pd_rg_{\theta\theta}}_{=2r}+\underbrace{\pd_\theta g_{\theta r}}_{=0}-\underbrace{\pd_\theta g_{r\theta}}_{=0}\big)=r,\\
   \Gamma_{\theta\theta r}&=\tfrac12\big(\underbrace{\pd_\theta g_{\theta r}}_{=0}+\underbrace{\pd_\theta g_{r\theta}}_{=0}-\underbrace{\pd_rg_{\theta\theta}}_{=2r}\big)=-r .
 \end{align*}
-\added{Systematically: a term $\pd_ag_{bc}$ is non-zero only if $b=c\in\{\theta,\phi\}$ and $a=r$, or $b=c=\phi$ and $a=\theta$. In $\Gamma_{ijk}$ the derivative appears as $\pd_ig_{jk}$ (needs $j=k$), $\pd_jg_{ki}$ (needs $k=i$) and $-\pd_kg_{ij}$ (needs $i=j$). Going through all index combinations:}
+\added{Systematically: a term $\pd_ag_{bc}$ is non-zero only if $b=c\in\{\theta,\phi\}$ and $a=r$, or $b=c=\phi$ and $a=\theta$. In $\Gamma_{ijk}$ the derivative appears as $\pd_ig_{jk}$ (needs $j=k$), $\pd_jg_{ki}$ (needs $k=i$) and $-\pd_kg_{ij}$ (needs $i=j$). Hence at least two of the three indices must be equal (and equal to $\theta$ or $\phi$), and the remaining one must be $r$ or $\theta$. All the candidates, computed one by one:
+\begin{align*}
+  \Gamma_{\theta r\theta}&=\tfrac12\big(\pd_\theta g_{r\theta}+\pd_rg_{\theta\theta}-\pd_\theta g_{\theta r}\big)=\tfrac12(0+2r-0)=r,\\
+  \Gamma_{r\phi\phi}&=\tfrac12\big(\pd_rg_{\phi\phi}+\pd_\phi g_{\phi r}-\pd_\phi g_{r\phi}\big)=\tfrac12(2r\sin^2\theta)=r\sin^2\theta,\\
+  \Gamma_{\phi r\phi}&=\tfrac12\big(\pd_\phi g_{r\phi}+\pd_rg_{\phi\phi}-\pd_\phi g_{\phi r}\big)=r\sin^2\theta,\\
+  \Gamma_{\phi\phi r}&=\tfrac12\big(\pd_\phi g_{\phi r}+\pd_\phi g_{r\phi}-\pd_rg_{\phi\phi}\big)=-r\sin^2\theta,\\
+  \Gamma_{\theta\phi\phi}&=\tfrac12\big(\pd_\theta g_{\phi\phi}+\pd_\phi g_{\phi\theta}-\pd_\phi g_{\theta\phi}\big)=\tfrac12\,2r^2\sin\theta\cos\theta=r^2\sin\theta\cos\theta,\\
+  \Gamma_{\phi\theta\phi}&=\tfrac12\big(\pd_\phi g_{\theta\phi}+\pd_\theta g_{\phi\phi}-\pd_\phi g_{\phi\theta}\big)=r^2\sin\theta\cos\theta,\\
+  \Gamma_{\phi\phi\theta}&=\tfrac12\big(\pd_\phi g_{\phi\theta}+\pd_\phi g_{\theta\phi}-\pd_\theta g_{\phi\phi}\big)=-r^2\sin\theta\cos\theta .
+\end{align*}
+Candidates such as $\Gamma_{\theta\theta\theta}=\frac12\pd_\theta g_{\theta\theta}=0$, $\Gamma_{\phi\phi\phi}=\frac12\pd_\phi g_{\phi\phi}=0$ or $\Gamma_{rr\theta}=-\frac12\pd_\theta g_{rr}=0$ vanish because $g_{\theta\theta}$ does not depend on $\theta$, nothing depends on $\phi$, and $g_{rr}=1$ is constant. Summary:}
 \begin{align*}
   \Gamma_{r\theta\theta}&=\Gamma_{\theta r\theta}=r, & \Gamma_{\theta\theta r}&=-r,\\
   \Gamma_{r\phi\phi}&=\Gamma_{\phi r\phi}=r\sin^2\theta, & \Gamma_{\phi\phi r}&=-r\sin^2\theta,\\
@@ -328,9 +338,9 @@ Since $v$ and $w$ are Killing vectors we have, multiplying by the constants (whi
   D^av^b+D^bv^a=0\ \Rightarrow\ D^a(\lambda v^b)+D^b(\lambda v^a)=0,\qquad
   D^aw^b+D^bw^a=0\ \Rightarrow\ D^a(\kappa w^b)+D^b(\kappa w^a)=0 .
 \]
-Adding, and using the linearity of $D$:
+Adding the two equations, and using the linearity of $D$ ($D^a(\lambda v^b)+D^a(\kappa w^b)=D^a(\lambda v^b+\kappa w^b)$, since $\lambda,\kappa$ are constants and $D^a\lambda=\pd^a\lambda=0$):
 \[
-  D^a\big(\lambda v^b+\kappa w^b\big)+D^b\big(\lambda v^a+\kappa w^a\big)=0 ,
+  D^a\big(\lambda v^b+\kappa w^b\big)+D^b\big(\lambda v^a+\kappa w^a\big)=\lambda\big(D^av^b+D^bv^a\big)+\kappa\big(D^aw^b+D^bw^a\big)=0 ,
 \]
 so $\lambda v^a+\kappa w^a$ is a Killing vector: Killing vectors form a vector space. \added{Example: for flat 2D space in Cartesian coordinates ($\Gamma=0$), the Killing equation $\pd_av_b+\pd_bv_a=0$ is solved by the two translations $(1,0)$, $(0,1)$ and the rotation $(-y,x)$, and by all their linear combinations with constant coefficients.}
 \end{solution}
@@ -648,7 +658,7 @@ Yes, because $r_s$ lies deep inside the Sun, and the signal never gets closer to
 \[
   r_s=\frac{2\GN M_\odot}{c^2}=\frac{2\times6.67\times10^{-11}\times1.99\times10^{30}}{(3.00\times10^8)^2}\,\mathrm m\simeq2.95\,\mathrm{km},\qquad R_\odot\simeq6.96\times10^5\,\mathrm{km},
 \]
-so $\delta\le\epsilon\le r_s/R_\odot\simeq4.2\times10^{-6}$. The neglected second-order terms are of order $\epsilon^2\sim10^{-11}$, completely negligible (they would contribute $\sim10^{-11}\times$ the travel time $\sim10^{-9}$\,s, to be compared with a relativistic delay of $\sim10^{-4}$\,s).}
+so $\delta\le\epsilon\le r_s/R_\odot\simeq4.2\times10^{-6}$. The neglected second-order terms are of order $\epsilon^2\sim10^{-11}$, completely negligible: multiplied by the one-way travel time ($\sim500$\,s) they would give corrections $\lesssim10^{-8}$\,s, to be compared with the first-order relativistic delay $\sim10^{-4}$\,s computed below.}
 
 \added{\textit{Derivation of (1.9).} To first order, $\frac{f(r)}{f(r_C)}=\frac{1-\delta}{1-\epsilon}\simeq1+\epsilon-\delta$, with $\epsilon-\delta=r_s\big(\frac1{r_C}-\frac1r\big)=\frac{r_s(r-r_C)}{rr_C}$. Hence
 \[
@@ -803,12 +813,14 @@ We have, from the matter side (Question 2.4):
 At the same time, from the general geometric expressions (2.4) we have:
 \begin{align*}
   \frac{R_{tt}}{A}+\frac{R_{rr}}{B}+\frac{2R_{\theta\theta}}{r^2}
-  &=\cancel{\frac{A''}{2AB}}+\bcancel{\frac{A'}{rAB}}-\xcancel{\frac{(A')^2}{4A^2B}}-\frac{A'B'}{4AB^2}
-  -\cancel{\frac{A''}{2AB}}+\frac{B'}{rB^2}+\xcancel{\frac{(A')^2}{4A^2B}}+\frac{A'B'}{4AB^2}\\
-  &\quad+\frac{2(B-1)}{r^2B}-\bcancel{\frac{2A'}{2rAB}}+\frac{2B'}{2rB^2}
-  =\frac{2B'}{rB^2}+\frac{2(B-1)}{r^2B}.\tag{II}
+  &=\underbrace{\frac{A''}{2AB}+\frac{A'}{rAB}-\frac{(A')^2}{4A^2B}-\frac{A'B'}{4AB^2}}_{R_{tt}/A}
+  \underbrace{-\frac{A''}{2AB}+\frac{B'}{rB^2}+\frac{(A')^2}{4A^2B}+\frac{A'B'}{4AB^2}}_{R_{rr}/B}\\
+  &\quad+\underbrace{\frac{2(B-1)}{r^2B}-\frac{A'}{rAB}+\frac{B'}{rB^2}}_{2R_{\theta\theta}/r^2}.
 \end{align*}
-(The terms $\pm\frac{A'B'}{4AB^2}$ cancel as well.) From (I) and (II):
+Now we collect the terms: $\frac{A''}{2AB}$ cancels against $-\frac{A''}{2AB}$; $-\frac{(A')^2}{4A^2B}$ against $+\frac{(A')^2}{4A^2B}$; $-\frac{A'B'}{4AB^2}$ against $+\frac{A'B'}{4AB^2}$; and $\frac{A'}{rAB}$ against $-\frac{A'}{rAB}$. All the terms containing $A$ disappear, and we are left with
+\begin{equation*}
+  \frac{R_{tt}}{A}+\frac{R_{rr}}{B}+\frac{2R_{\theta\theta}}{r^2}=\frac{2B'}{rB^2}+\frac{2(B-1)}{r^2B}.\tag{II}
+\end{equation*} From (I) and (II):
 \[
   \frac{B-1}{r^2B}+\frac{B'}{rB^2}=\kappa\rho\quad\Longrightarrow\quad\Big(1-\frac1B\Big)+\frac{rB'}{B^2}=\kappa r^2\rho .
 \]
