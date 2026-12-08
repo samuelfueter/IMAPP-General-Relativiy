@@ -65,7 +65,11 @@ For every metric $g_{\mu\nu}$ it is possible to find coordinates $x'$ (\emph{Rie
 \end{enumerate}
 \end{theorem}
 \begin{proofsketch}
-Expand the coordinate transformation around $P$: $x^\mu=\frac{\pd x^\mu}{\pd x'^\alpha}\big|_P x'^\alpha+\frac12\frac{\pd^2x^\mu}{\pd x'^\alpha\pd x'^\beta}\big|_P x'^\alpha x'^\beta+\frac16\frac{\pd^3 x^\mu}{\pd x'^\alpha\pd x'^\beta\pd x'^\gamma}\big|_P x'^\alpha x'^\beta x'^\gamma+\dots$ and use $g'_{\mu\nu}=\frac{\pd x^\alpha}{\pd x'^\mu}\frac{\pd x^\beta}{\pd x'^\nu}g_{\alpha\beta}$. Count the free parameters order by order (in 4D):
+Expand the coordinate transformation around $P$:
+\[
+  x^\mu=\frac{\pd x^\mu}{\pd x'^\alpha}\Big|_P x'^\alpha+\frac12\frac{\pd^2x^\mu}{\pd x'^\alpha\pd x'^\beta}\Big|_P x'^\alpha x'^\beta+\frac16\frac{\pd^3 x^\mu}{\pd x'^\alpha\pd x'^\beta\pd x'^\gamma}\Big|_P x'^\alpha x'^\beta x'^\gamma+\dots
+\]
+and use $g'_{\mu\nu}=\frac{\pd x^\alpha}{\pd x'^\mu}\frac{\pd x^\beta}{\pd x'^\nu}g_{\alpha\beta}$. Count the free parameters order by order (in 4D):
 \begin{itemize}[nosep]
 \item order 0: the $4\times4=16$ numbers $\pd x^\mu/\pd x'^\alpha|_P$ can be used to set the $10$ components of $g'_{\mu\nu}(P)$ to $\eta_{\mu\nu}$ (any symmetric non-degenerate matrix of signature $(+,-,-,-)$ can be brought to $\eta$); the $6$ remaining parameters are the Lorentz transformations, which preserve $\eta$;
 \item order 1: the $4\times10=40$ numbers $\pd^2x^\mu/\pd x'^\alpha\pd x'^\beta|_P$ (symmetric in $\alpha\beta$) can be used to cancel the $10\times4=40$ first derivatives $\pd'_\rho g'_{\mu\nu}(P)$;
